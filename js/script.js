@@ -1,3 +1,4 @@
+
 /*==========================================================
     ESCOLA BÍBLICA ATALAIA
     script.js
@@ -6,60 +7,100 @@
 "use strict";
 
 /*==========================================================
-    ELEMENTOS
+    ELEMENTOS PRINCIPAIS
 ==========================================================*/
 
 const cursos = document.querySelectorAll(".curso");
+const botoesCursos = document.querySelectorAll(".curso-btn");
 
-const botoes = document.querySelectorAll(".curso-btn");
+const barraProgresso = document.querySelector("#barraProgresso");
+const textoProgresso = document.querySelector("#textoProgresso");
+
 
 /*==========================================================
-    FECHAR TODOS OS CURSOS
+    ACORDEÃO DOS MÓDULOS
 ==========================================================*/
 
-function fecharTodos() {
+function fecharTodosOsCursos() {
 
     cursos.forEach((curso) => {
 
-        const licoes = curso.querySelector(".licoes");
+        curso.classList.remove("open");
 
-        licoes.style.display = "none";
+        const botao = curso.querySelector(".curso-btn");
+
+        if (botao) {
+            botao.setAttribute("aria-expanded", "false");
+        }
 
     });
 
 }
 
-/*==========================================================
-    ABRIR PRIMEIRO CURSO
-==========================================================*/
 
-fecharTodos();
+function abrirCurso(curso, rolar = false) {
 
-if (cursos.length > 0) {
+    if (!curso) return;
 
-    cursos[0].querySelector(".licoes").style.display = "block";
+    fecharTodosOsCursos();
+
+    curso.classList.add("open");
+
+    const botao = curso.querySelector(".curso-btn");
+
+    if (botao) {
+
+        botao.setAttribute("aria-expanded", "true");
+
+    }
+
+    const indice = Array.from(cursos).indexOf(curso);
+
+    if (indice !== -1) {
+
+        localStorage.setItem("cursoAberto", indice);
+
+    }
+
+    if (rolar && botao) {
+
+        setTimeout(() => {
+
+            botao.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        }, 150);
+
+    }
 
 }
 
+
 /*==========================================================
-    ACCORDION
+    EVENTOS DOS MÓDULOS
 ==========================================================*/
 
-botoes.forEach((botao) => {
+botoesCursos.forEach((botao) => {
 
     botao.addEventListener("click", () => {
 
-        const curso = botao.parentElement;
+        const curso = botao.closest(".curso");
 
-        const licoes = curso.querySelector(".licoes");
+        if (!curso) return;
 
-        const aberto = licoes.style.display === "block";
+        const jaEstaAberto = curso.classList.contains("open");
 
-        fecharTodos();
+        if (jaEstaAberto) {
 
-        if (!aberto) {
+            fecharTodosOsCursos();
 
-            licoes.style.display = "block";
+            localStorage.removeItem("cursoAberto");
+
+        } else {
+
+            abrirCurso(curso, true);
 
         }
 
@@ -67,32 +108,72 @@ botoes.forEach((botao) => {
 
 });
 
+
 /*==========================================================
-    SCROLL SUAVE AO ABRIR
+    RESTAURAR ÚLTIMO MÓDULO ABERTO
 ==========================================================*/
 
-botoes.forEach((botao) => {
+if (cursos.length > 0) {
 
-    botao.addEventListener("click", () => {
+    const cursoSalvo = localStorage.getItem("cursoAberto");
 
-        setTimeout(() => {
+    const indiceSalvo = Number(cursoSalvo);
 
-            botao.scrollIntoView({
+    if (
+        cursoSalvo !== null &&
+        Number.isInteger(indiceSalvo) &&
+        indiceSalvo >= 0 &&
+        indiceSalvo < cursos.length
+    ) {
 
-                behavior: "smooth",
+        abrirCurso(cursos[indiceSalvo]);
 
-                block: "start"
+    } else {
 
-            });
+        abrirCurso(cursos[0]);
 
-        }, 150);
+    }
 
-    });
+}
 
-});
 
 /*==========================================================
-    RODAPÉ
+    ACORDEÃO DAS LIÇÕES
+
+    As lições utilizam:
+    <details class="lesson-accordion">
+        <summary class="lesson-heading">
+==========================================================*/
+
+// O navegador controla automaticamente a abertura
+// e o fechamento das lições por meio de details/summary.
+
+
+/*==========================================================
+    ACORDEÃO DA AVALIAÇÃO
+==========================================================*/
+
+function toggleAssessment(button) {
+
+    if (!button) return;
+
+    const content = button.nextElementSibling;
+
+    if (!content) return;
+
+    const isOpen = content.classList.toggle("open");
+
+    button.setAttribute("aria-expanded", String(isOpen));
+
+}
+
+// Disponibiliza a função para chamadas pelo HTML:
+// onclick="toggleAssessment(this)"
+window.toggleAssessment = toggleAssessment;
+
+
+/*==========================================================
+    RODAPÉ — ANO AUTOMÁTICO
 ==========================================================*/
 
 const ano = new Date().getFullYear();
@@ -105,29 +186,6 @@ if (rodape) {
 
 }
 
-/*==========================================================
-    SALVAR ÚLTIMO CURSO ABERTO
-==========================================================*/
-
-botoes.forEach((botao, indice) => {
-
-    botao.addEventListener("click", () => {
-
-        localStorage.setItem("cursoAberto", indice);
-
-    });
-
-});
-
-const cursoSalvo = localStorage.getItem("cursoAberto");
-
-if (cursoSalvo !== null) {
-
-    fecharTodos();
-
-    cursos[cursoSalvo].querySelector(".licoes").style.display = "block";
-
-}
 
 /*==========================================================
     CAMPO DE PESQUISA
@@ -135,23 +193,75 @@ if (cursoSalvo !== null) {
 
 const pesquisa = document.querySelector("#pesquisa");
 
+const todasAsLicoes = document.querySelectorAll(
+    ".lesson-accordion"
+);
+
 if (pesquisa) {
 
-    pesquisa.addEventListener("keyup", () => {
+    pesquisa.addEventListener("input", () => {
 
-        const texto = pesquisa.value.toLowerCase();
+        const texto = pesquisa.value
+            .trim()
+            .toLocaleLowerCase("pt-BR");
 
-        document.querySelectorAll(".licao").forEach((licao) => {
+        // Quando a pesquisa estiver vazia,
+        // todas as lições voltam a aparecer.
 
-            const conteudo = licao.innerText.toLowerCase();
+        if (texto === "") {
 
-            if (conteudo.includes(texto)) {
+            todasAsLicoes.forEach((licao) => {
 
-                licao.style.display = "block";
+                licao.style.display = "";
 
-            } else {
+            });
 
-                licao.style.display = "none";
+            cursos.forEach((curso) => {
+
+                curso.style.display = "";
+
+            });
+
+            return;
+
+        }
+
+        cursos.forEach((curso) => {
+
+            const licoesDoCurso = curso.querySelectorAll(
+                ".lesson-accordion"
+            );
+
+            let encontrouLicao = false;
+
+            licoesDoCurso.forEach((licao) => {
+
+                const conteudo = licao.innerText
+                    .toLocaleLowerCase("pt-BR");
+
+                const encontrou = conteudo.includes(texto);
+
+                licao.style.display = encontrou ? "" : "none";
+
+                if (encontrou) {
+
+                    encontrouLicao = true;
+
+                    // Abre a lição encontrada.
+                    licao.open = true;
+
+                }
+
+            });
+
+            // Mostra somente os módulos que possuem
+            // pelo menos uma lição correspondente.
+
+            curso.style.display = encontrouLicao ? "" : "none";
+
+            if (encontrouLicao) {
+
+                abrirCurso(curso);
 
             }
 
@@ -161,6 +271,7 @@ if (pesquisa) {
 
 }
 
+
 /*==========================================================
     BOTÃO VOLTAR AO TOPO
 ==========================================================*/
@@ -169,19 +280,16 @@ const voltarTopo = document.querySelector("#voltarTopo");
 
 if (voltarTopo) {
 
-    window.addEventListener("scroll", () => {
+    function verificarScroll() {
 
-        if (window.scrollY > 300) {
+        voltarTopo.style.display =
+            window.scrollY > 300 ? "block" : "none";
 
-            voltarTopo.style.display = "block";
+    }
 
-        } else {
+    window.addEventListener("scroll", verificarScroll);
 
-            voltarTopo.style.display = "none";
-
-        }
-
-    });
+    verificarScroll();
 
     voltarTopo.addEventListener("click", () => {
 
@@ -197,37 +305,61 @@ if (voltarTopo) {
 
 }
 
+
 /*==========================================================
-    MARCAR LIÇÃO COMO CONCLUÍDA
+    LIÇÕES — MARCAR COMO CONCLUÍDAS
 ==========================================================*/
 
-const licoes = document.querySelectorAll(".licao");
+const licoes = document.querySelectorAll(
+    ".lesson-accordion"
+);
+
 
 licoes.forEach((licao, indice) => {
 
-    let botao = document.createElement("button");
+    const conteudo = licao.querySelector(".lesson-content");
 
-    botao.innerHTML = "✔ Concluir Aula";
+    if (!conteudo) return;
+
+    // Evita criar o botão mais de uma vez.
+    if (conteudo.querySelector(".btn-concluir")) return;
+
+    const botao = document.createElement("button");
+
+    botao.type = "button";
 
     botao.className = "btn-concluir";
 
-    licao.appendChild(botao);
+    const chave = "licao_" + indice;
 
-    if (localStorage.getItem("licao_" + indice)) {
+    const concluida = localStorage.getItem(chave) === "ok";
+
+    if (concluida) {
 
         botao.innerHTML = "✅ Aula Concluída";
 
         botao.disabled = true;
+
+        botao.classList.add("concluida");
+
+    } else {
+
+        botao.innerHTML = "✔ Concluir Aula";
 
     }
 
+    conteudo.appendChild(botao);
+
+
     botao.addEventListener("click", () => {
 
-        localStorage.setItem("licao_" + indice, "ok");
+        localStorage.setItem(chave, "ok");
 
         botao.innerHTML = "✅ Aula Concluída";
 
         botao.disabled = true;
+
+        botao.classList.add("concluida");
 
         atualizarProgresso();
 
@@ -235,8 +367,9 @@ licoes.forEach((licao, indice) => {
 
 });
 
+
 /*==========================================================
-    PROGRESSO GERAL
+    PROGRESSO GERAL DO CURSO
 ==========================================================*/
 
 function atualizarProgresso() {
@@ -247,7 +380,9 @@ function atualizarProgresso() {
 
     licoes.forEach((licao, indice) => {
 
-        if (localStorage.getItem("licao_" + indice)) {
+        const chave = "licao_" + indice;
+
+        if (localStorage.getItem(chave) === "ok") {
 
             concluidas++;
 
@@ -255,21 +390,27 @@ function atualizarProgresso() {
 
     });
 
-    const porcentagem = Math.round((concluidas / total) * 100);
+    const porcentagem = total > 0
+        ? Math.round((concluidas / total) * 100)
+        : 0;
 
-    const barra = document.querySelector("#barraProgresso");
 
-    const texto = document.querySelector("#textoProgresso");
+    if (barraProgresso) {
 
-    if (barra) {
+        barraProgresso.style.width = porcentagem + "%";
 
-        barra.style.width = porcentagem + "%";
+        barraProgresso.setAttribute(
+            "aria-valuenow",
+            porcentagem
+        );
 
     }
 
-    if (texto) {
 
-        texto.innerHTML = porcentagem + "% concluído";
+    if (textoProgresso) {
+
+        textoProgresso.textContent =
+            porcentagem + "% concluído";
 
     }
 
@@ -277,39 +418,134 @@ function atualizarProgresso() {
 
 atualizarProgresso();
 
+
 /*==========================================================
-    CONTINUAR ÁUDIO
+    ÁUDIOS — SALVAR E CONTINUAR DE ONDE PAROU
 ==========================================================*/
 
 const audios = document.querySelectorAll("audio");
 
+
 audios.forEach((audio, indice) => {
 
-    const tempo = localStorage.getItem("audio_" + indice);
+    const chave = "audio_" + indice;
 
-    if (tempo) {
+    const tempoSalvo = localStorage.getItem(chave);
 
-        audio.currentTime = tempo;
+
+    // Aguarda os metadados para restaurar o tempo.
+    function restaurarAudio() {
+
+        if (!tempoSalvo) return;
+
+        const tempo = Number(tempoSalvo);
+
+        if (
+            Number.isFinite(tempo) &&
+            tempo >= 0 &&
+            (
+                !Number.isFinite(audio.duration) ||
+                tempo < audio.duration
+            )
+        ) {
+
+            audio.currentTime = tempo;
+
+        }
 
     }
 
+
+    if (audio.readyState >= 1) {
+
+        restaurarAudio();
+
+    } else {
+
+        audio.addEventListener(
+            "loadedmetadata",
+            restaurarAudio,
+            { once: true }
+        );
+
+    }
+
+
+    // Salva a posição atual da reprodução.
     audio.addEventListener("timeupdate", () => {
 
-        localStorage.setItem(
+        if (Number.isFinite(audio.currentTime)) {
 
-            "audio_" + indice,
+            localStorage.setItem(
+                chave,
+                audio.currentTime
+            );
 
-            audio.currentTime
+        }
 
-        );
+    });
+
+
+    // Ao terminar, reinicia o ponto salvo.
+    audio.addEventListener("ended", () => {
+
+        localStorage.removeItem(chave);
 
     });
 
 });
 
+
 /*==========================================================
     FINAL
 ==========================================================*/
 
-console.log("Escola Bíblica Atalaia carregada com sucesso.");
+console.log(
+    "Escola Bíblica Atalaia carregada com sucesso."
+);
 
+
+
+
+
+/* =========================================
+   POPUP DA BIBLIOTECA
+========================================= */
+
+function abrirBiblioteca() {
+
+    const modal = document.getElementById("bibliotecaModal");
+
+    if (!modal) return;
+
+    modal.classList.add("ativo");
+    modal.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+
+    modal.querySelector(".biblioteca-fechar").focus();
+
+}
+
+
+function fecharBiblioteca() {
+
+    const modal = document.getElementById("bibliotecaModal");
+
+    if (!modal) return;
+
+    modal.classList.remove("ativo");
+    modal.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = "";
+
+}
+
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        fecharBiblioteca();
+    }
+
+});
