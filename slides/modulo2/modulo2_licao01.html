@@ -1,0 +1,1339 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061f39">
+<title>O Chamado de Jesus: Segue-me! | Ministério Atalaia</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #061f39;
+    --navy2: #102f4e;
+    --gold: #c9a45c;
+    --cream: #f7f2e8;
+    --white: #ffffff;
+    --muted: #c2ccd5;
+    --green: #237a4b;
+    --red: #a83232;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    background: #030f1c;
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+.apresentacao {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(circle at 80% 15%, rgba(201,164,92,.10), transparent 28%),
+        linear-gradient(135deg, #061f39, #030f1c);
+}
+
+.topbar {
+    height: 62px;
+    padding: 0 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(201,164,92,.22);
+    flex-shrink: 0;
+}
+
+.marca {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.marca small {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+    font-weight: 400;
+    margin-top: 3px;
+}
+
+.acoes-topo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.btn-roteiro,
+.btn-tela-cheia {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid rgba(201,164,92,.4);
+    padding: 8px 13px;
+    border-radius: 5px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-roteiro:hover,
+.btn-tela-cheia:hover {
+    background: rgba(201,164,92,.13);
+    border-color: var(--gold);
+}
+
+.area-slides {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 5%;
+}
+
+.slide {
+    width: min(1120px, 100%);
+    max-height: 100%;
+    overflow-y: auto;
+    display: none;
+    animation: aparecer .45s ease;
+    padding: 15px 10px 25px;
+}
+
+.slide.ativo {
+    display: block;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slide::-webkit-scrollbar {
+    width: 5px;
+}
+
+.slide::-webkit-scrollbar-thumb {
+    background: rgba(201,164,92,.45);
+    border-radius: 10px;
+}
+
+.etiqueta {
+    color: var(--gold);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+}
+
+h1 {
+    font-size: clamp(48px, 7vw, 88px);
+    line-height: .98;
+    color: var(--cream);
+    max-width: 900px;
+}
+
+h2 {
+    font-size: clamp(34px, 5vw, 57px);
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 25px;
+}
+
+h3 {
+    color: var(--gold);
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #e0e6eb;
+    font-size: clamp(15px, 1.5vw, 19px);
+    line-height: 1.75;
+    margin-bottom: 15px;
+}
+
+.subtitulo {
+    color: var(--muted);
+    font-size: clamp(17px, 2vw, 23px);
+    margin-top: 22px;
+    max-width: 780px;
+}
+
+.linha-dourada {
+    width: 90px;
+    height: 3px;
+    background: var(--gold);
+    margin: 25px 0;
+}
+
+.credito {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 45px;
+    text-transform: uppercase;
+}
+
+.texto-chave {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(25px, 3.3vw, 39px);
+    color: var(--cream);
+    line-height: 1.35;
+    max-width: 900px;
+}
+
+.referencia {
+    display: inline;
+    border: 0;
+    border-bottom: 1px dotted var(--gold);
+    color: var(--gold);
+    background: transparent;
+    font-size: inherit;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 0 1px;
+}
+
+.referencia:hover {
+    color: #f4d99e;
+    border-bottom-style: solid;
+}
+
+.lista {
+    display: grid;
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.item {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    padding: 15px 18px;
+    background: rgba(255,255,255,.045);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 7px 7px 0;
+}
+
+.numero {
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 700;
+    min-width: 28px;
+}
+
+.item p {
+    margin: 0;
+    font-size: 16px;
+}
+
+.colunas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.painel {
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(201,164,92,.22);
+    border-radius: 8px;
+    padding: 22px;
+}
+
+.painel p:last-child {
+    margin-bottom: 0;
+}
+
+.painel h3 {
+    font-size: 25px;
+}
+
+.destaque {
+    border-left: 4px solid var(--gold);
+    background: rgba(201,164,92,.09);
+    padding: 22px 25px;
+    margin: 25px 0;
+    border-radius: 0 8px 8px 0;
+}
+
+.destaque p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(23px, 3vw, 34px);
+    margin: 0;
+    color: var(--cream);
+}
+
+.centralizado {
+    text-align: center;
+}
+
+.centralizado .linha-dourada {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.frase-final {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(35px, 5vw, 62px);
+    line-height: 1.15;
+    color: var(--cream);
+    max-width: 900px;
+}
+
+.rodape {
+    min-height: 72px;
+    padding: 10px 4%;
+    border-top: 1px solid rgba(201,164,92,.22);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.navegacao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-btn {
+    background: var(--navy2);
+    border: 1px solid rgba(201,164,92,.4);
+    color: var(--cream);
+    padding: 10px 17px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.nav-btn:hover:not(:disabled) {
+    background: #1b4265;
+    border-color: var(--gold);
+}
+
+.nav-btn:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.contador {
+    color: var(--muted);
+    font-size: 12px;
+    min-width: 65px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.progresso-area {
+    height: 3px;
+    background: rgba(255,255,255,.10);
+    flex-shrink: 0;
+}
+
+.progresso {
+    height: 100%;
+    width: 0;
+    background: var(--gold);
+    transition: width .3s;
+}
+
+/* MODAL BÍBLICO */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0,0,0,.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.modal.aberto {
+    display: flex;
+}
+
+.modal-conteudo {
+    width: min(760px, 100%);
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--cream);
+    color: #243342;
+    border-radius: 10px;
+    padding: clamp(22px, 4vw, 38px);
+    position: relative;
+    box-shadow: 0 20px 70px rgba(0,0,0,.4);
+}
+
+.modal-conteudo h2 {
+    color: var(--navy);
+    font-size: 37px;
+    margin: 0 45px 10px 0;
+}
+
+.modal-conteudo p {
+    color: #344454;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.fechar-modal {
+    position: absolute;
+    right: 18px;
+    top: 16px;
+    border: 0;
+    background: transparent;
+    color: var(--navy);
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.texto-biblico {
+    background: #fff;
+    border-left: 4px solid var(--gold);
+    padding: 20px;
+    border-radius: 5px;
+    margin: 20px 0;
+    white-space: pre-line;
+    line-height: 1.85;
+    color: #253648;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+}
+
+.info-modal {
+    background: #eee7d9;
+    border-radius: 6px;
+    padding: 16px;
+    margin-top: 15px;
+}
+
+.info-modal strong {
+    display: block;
+    color: var(--navy);
+    margin-bottom: 6px;
+}
+
+.link-biblia {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 15px;
+    background: var(--navy);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.link-biblia:hover {
+    background: var(--navy2);
+}
+
+.carregando {
+    color: #6a7480;
+    font-style: italic;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #f2d18c;
+    outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+    .topbar {
+        height: 55px;
+        padding: 0 15px;
+    }
+
+    .marca {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .marca small {
+        font-size: 8px;
+    }
+
+    .btn-roteiro,
+    .btn-tela-cheia {
+        padding: 7px 9px;
+        font-size: 10px;
+    }
+
+    .area-slides {
+        padding: 20px 18px;
+        align-items: flex-start;
+    }
+
+    .slide {
+        padding-top: 20px;
+    }
+
+    .colunas {
+        grid-template-columns: 1fr;
+    }
+
+    .rodape {
+        padding: 10px 12px;
+        min-height: 65px;
+    }
+
+    .nav-btn {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    .contador {
+        min-width: 50px;
+        font-size: 10px;
+    }
+
+    .credito {
+        margin-top: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="apresentacao">
+
+<header class="topbar">
+    <div class="marca">
+        MINISTÉRIO ATALAIA
+        <small>PROCLAMANDO A VERDADE. FORMANDO DISCÍPULOS.</small>
+    </div>
+
+    <div class="acoes-topo">
+        <button class="btn-roteiro" type="button" id="abrirRoteiro">
+            ☷ Roteiro
+        </button>
+
+        <button class="btn-tela-cheia" type="button" id="telaCheia">
+            ⛶ Tela cheia
+        </button>
+    </div>
+</header>
+
+<main class="area-slides" id="areaSlides">
+
+<!-- SLIDE 1 -->
+<section class="slide ativo centralizado">
+    <div class="etiqueta">Escola Bíblica Atalaia • Curso 2</div>
+    <h1>O Chamado de Jesus: <span style="color:var(--gold)">Segue-me!</span></h1>
+    <div class="linha-dourada"></div>
+    <p class="subtitulo" style="margin-left:auto;margin-right:auto">
+        O início de uma jornada de fé, renúncia, obediência e compromisso com Cristo.
+    </p>
+    <p style="margin-top:35px">
+        <button class="referencia" data-ref="Mateus 4:18-22"
+        data-contexto="Este texto apresenta Jesus chamando os primeiros discípulos junto ao mar da Galileia."
+        data-aplicacao="O chamado de Cristo exige uma resposta concreta: ouvir Sua voz e colocar-se em movimento na direção dEle.">
+            Mateus 4:18-22
+        </button>
+    </p>
+    <div class="credito">Ministério Atalaia</div>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide">
+    <div class="etiqueta">Texto bíblico principal</div>
+    <h2>O convite que transforma destinos</h2>
+    <div class="destaque">
+        <p>“E disse-lhes: Vinde após mim, e eu vos farei pescadores de homens.”</p>
+    </div>
+    <p>
+        <button class="referencia" data-ref="Mateus 4:19"
+        data-contexto="Jesus chama Simão Pedro e André enquanto eles lançavam as redes ao mar."
+        data-aplicacao="O discipulado começa quando reconhecemos a autoridade de Jesus e aceitamos segui-lo.">
+            Mateus 4:19
+        </button> — Almeida Revista e Corrigida.
+    </p>
+    <p>O chamado de Jesus não é apenas um convite para conhecer uma religião. É um chamado para uma nova vida sob o senhorio de Cristo.</p>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide">
+    <div class="etiqueta">Objetivos do estudo</div>
+    <h2>O que precisamos compreender?</h2>
+    <div class="lista">
+        <div class="item"><span class="numero">01</span><p>Compreender que o chamado para o discipulado parte de Jesus.</p></div>
+        <div class="item"><span class="numero">02</span><p>Entender o significado de seguir a Cristo continuamente.</p></div>
+        <div class="item"><span class="numero">03</span><p>Reconhecer que seguir Jesus envolve prioridades e renúncias.</p></div>
+        <div class="item"><span class="numero">04</span><p>Aprender que Cristo transforma e capacita aqueles que chama.</p></div>
+        <div class="item"><span class="numero">05</span><p>Assumir o compromisso de participar da missão de fazer discípulos.</p></div>
+    </div>
+</section>
+
+<!-- SLIDE 4 -->
+<section class="slide">
+    <div class="etiqueta">Introdução</div>
+    <h2>Seguir Jesus é mais do que admirar Jesus</h2>
+    <p>Muitas pessoas reconhecem a importância de Jesus, apreciam Seus ensinamentos e desejam receber Suas bênçãos.</p>
+    <p>Entretanto, o discipulado bíblico vai além da admiração. O discípulo não apenas escuta o Mestre: ele se dispõe a obedecer, aprender e caminhar com Ele.</p>
+    <div class="destaque">
+        <p>Não basta conhecer o caminho. É necessário decidir caminhar com Cristo.</p>
+    </div>
+    <p>O chamado de Jesus nos coloca diante de uma decisão: continuaremos vivendo segundo nossas próprias prioridades ou reconheceremos o senhorio de Cristo?</p>
+</section>
+
+<!-- SLIDE 5 -->
+<section class="slide">
+    <div class="etiqueta">Contexto bíblico e histórico</div>
+    <h2>Às margens do mar da Galileia</h2>
+    <p>O cenário de <button class="referencia" data-ref="Mateus 4:18-22"
+    data-contexto="Mateus descreve Jesus caminhando junto ao mar da Galileia e encontrando pescadores em seu trabalho."
+    data-aplicacao="Deus pode nos encontrar em nossa realidade cotidiana e nos chamar para servi-lo.">Mateus 4:18-22</button> é a região do mar da Galileia.</p>
+    <p>Ali, homens trabalhavam com a pesca. Redes, barcos e trabalho diário faziam parte de sua rotina.</p>
+    <p>Jesus inicia Seu ministério público anunciando o Reino de Deus e chamando pessoas para segui-lo.</p>
+    <div class="colunas">
+        <div class="painel">
+            <h3>Um cenário cotidiano</h3>
+            <p>O chamado acontece no ambiente de trabalho daqueles homens.</p>
+        </div>
+        <div class="painel">
+            <h3>Uma missão extraordinária</h3>
+            <p>Jesus os convida a participar de uma obra que ultrapassaria seus próprios interesses.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 6 -->
+<section class="slide">
+    <div class="etiqueta">Primeiro ensinamento</div>
+    <h2>O chamado começa com Jesus</h2>
+    <p>Em <button class="referencia" data-ref="Mateus 4:18-19"
+    data-contexto="Jesus toma a iniciativa e chama os pescadores para segui-lo."
+    data-aplicacao="O discipulado cristão não nasce da promoção pessoal, mas da resposta à iniciativa e à autoridade de Cristo.">Mateus 4:18-19</button>, vemos que Jesus se aproxima dos pescadores e os chama.</p>
+    <p>Não foram aqueles homens que estabeleceram as condições do discipulado. Foi Jesus quem tomou a iniciativa e apresentou o convite.</p>
+    <div class="lista">
+        <div class="item"><span class="numero">1</span><p>O chamado procede de Cristo.</p></div>
+        <div class="item"><span class="numero">2</span><p>A autoridade pertence ao Mestre.</p></div>
+        <div class="item"><span class="numero">3</span><p>A resposta esperada é fé e obediência.</p></div>
+    </div>
+    <div class="destaque">
+        <p>O discípulo não escolhe um mestre para seguir seus próprios planos. Ele responde ao chamado do Senhor.</p>
+    </div>
+</section>
+
+<!-- SLIDE 7 -->
+<section class="slide">
+    <div class="etiqueta">Segundo ensinamento</div>
+    <h2>“Vinde após mim”</h2>
+    <p>O convite de Jesus expressa mais do que uma mudança de localização. Ele aponta para uma nova direção de vida.</p>
+    <div class="colunas">
+        <div class="painel">
+            <h3>Reconhecer a autoridade</h3>
+            <p>Jesus não é apenas um conselheiro. Ele é o Senhor que chama e dirige Seus discípulos.</p>
+        </div>
+        <div class="painel">
+            <h3>Aprender com o Mestre</h3>
+            <p>O discípulo acompanha Jesus, observa Seu caráter e aprende Seus ensinamentos.</p>
+        </div>
+        <div class="painel">
+            <h3>Continuar seguindo</h3>
+            <p>O discipulado não é uma decisão limitada a um momento. É uma caminhada de perseverança.</p>
+        </div>
+        <div class="painel">
+            <h3>Imitar Seu exemplo</h3>
+            <p>A vida do discípulo deve demonstrar transformação e compromisso com Cristo.</p>
+        </div>
+    </div>
+    <p style="margin-top:20px">
+        Leia também <button class="referencia" data-ref="João 8:12"
+        data-contexto="Jesus se apresenta como a luz do mundo e promete que quem o segue não andará em trevas."
+        data-aplicacao="Seguir Jesus significa permitir que Sua Palavra oriente nossas escolhas.">João 8:12</button>.
+    </p>
+</section>
+
+<!-- SLIDE 8 -->
+<section class="slide">
+    <div class="etiqueta">Terceiro ensinamento</div>
+    <h2>Deixaram as redes</h2>
+    <p>Mateus relata que Pedro e André deixaram suas redes e seguiram Jesus. Tiago e João também responderam ao chamado.</p>
+    <p>As redes representavam o trabalho e a rotina daqueles homens. O texto revela que o encontro com Cristo produziu uma mudança real em suas prioridades.</p>
+    <div class="destaque">
+        <p>Seguir Jesus exige que Ele ocupe o primeiro lugar em nossa vida.</p>
+    </div>
+    <p>Renunciar não significa desprezar todas as responsabilidades. Significa não permitir que coisa alguma ocupe o lugar que pertence ao Senhor.</p>
+    <p>Referência complementar: <button class="referencia" data-ref="Lucas 9:23"
+    data-contexto="Jesus ensina que quem deseja segui-lo deve negar a si mesmo, tomar diariamente sua cruz e segui-lo."
+    data-aplicacao="A renúncia cristã é uma decisão diária de submeter a própria vontade à vontade de Deus.">Lucas 9:23</button>.</p>
+</section>
+
+<!-- SLIDE 9 -->
+<section class="slide">
+    <div class="etiqueta">Quarto ensinamento</div>
+    <h2>“Eu vos farei”</h2>
+    <p>Jesus não apenas chama. Ele também promete formar e transformar aqueles que o seguem.</p>
+    <p>Os primeiros discípulos não começaram a caminhada como homens plenamente preparados para todas as responsabilidades que receberiam.</p>
+    <p>Ao longo do caminho, ouviram os ensinamentos de Jesus, testemunharam Suas obras, foram corrigidos e amadureceram.</p>
+    <div class="colunas">
+        <div class="painel">
+            <h3>O chamado</h3>
+            <p>Jesus convida pessoas reais, com limitações e necessidades de crescimento.</p>
+        </div>
+        <div class="painel">
+            <h3>A transformação</h3>
+            <p>O Senhor trabalha na vida daqueles que se colocam à Sua disposição.</p>
+        </div>
+    </div>
+    <p style="margin-top:20px">Leia <button class="referencia" data-ref="Filipenses 1:6"
+    data-contexto="Paulo expressa confiança na obra de Deus, que começou uma boa obra e a aperfeiçoará."
+    data-aplicacao="O crescimento espiritual é uma caminhada na qual dependemos da fidelidade de Deus.">Filipenses 1:6</button>.</p>
+</section>
+
+<!-- SLIDE 10 -->
+<section class="slide">
+    <div class="etiqueta">Quinto ensinamento</div>
+    <h2>Pescadores de homens</h2>
+    <p>Jesus apresenta uma nova dimensão para a vida daqueles pescadores: eles participariam da missão de anunciar o Reino de Deus.</p>
+    <p>A expressão aponta para a responsabilidade de alcançar pessoas por meio da mensagem do Evangelho.</p>
+    <div class="lista">
+        <div class="item"><span class="numero">01</span><p>Testemunhar de Jesus com fidelidade.</p></div>
+        <div class="item"><span class="numero">02</span><p>Anunciar a mensagem do Evangelho.</p></div>
+        <div class="item"><span class="numero">03</span><p>Servir às pessoas com amor e compaixão.</p></div>
+        <div class="item"><span class="numero">04</span><p>Ensinar outros a obedecerem aos mandamentos de Cristo.</p></div>
+    </div>
+    <p style="margin-top:20px">Leia <button class="referencia" data-ref="Mateus 28:19-20"
+    data-contexto="Jesus comissiona Seus discípulos a fazer discípulos de todas as nações, batizando e ensinando."
+    data-aplicacao="A missão da Igreja envolve anunciar Cristo e formar pessoas que aprendam a obedecer à Sua Palavra.">Mateus 28:19-20</button>.</p>
+</section>
+
+<!-- SLIDE 11 -->
+<section class="slide">
+    <div class="etiqueta">Estudo complementar</div>
+    <h2>O chamado de Pedro em Lucas</h2>
+    <p>Em <button class="referencia" data-ref="Lucas 5:1-11"
+    data-contexto="Lucas descreve a pesca maravilhosa, a reação de Pedro diante de Jesus e o chamado para uma nova missão."
+    data-aplicacao="A experiência com Cristo revela nossa condição, ensina confiança e nos conduz à obediência.">Lucas 5:1-11</button>, encontramos um relato complementar do chamado de Pedro.</p>
+    <div class="lista">
+        <div class="item"><span class="numero">1</span><p>Jesus ensina a multidão a partir do barco de Pedro.</p></div>
+        <div class="item"><span class="numero">2</span><p>Jesus orienta Pedro a lançar as redes novamente.</p></div>
+        <div class="item"><span class="numero">3</span><p>A pesca extraordinária revela o poder e a autoridade de Jesus.</p></div>
+        <div class="item"><span class="numero">4</span><p>Pedro reconhece sua condição diante do Senhor.</p></div>
+        <div class="item"><span class="numero">5</span><p>Jesus declara: “Não temas; de agora em diante, serás pescador de homens”.</p></div>
+    </div>
+</section>
+
+<!-- SLIDE 12 -->
+<section class="slide">
+    <div class="etiqueta">Equilíbrio doutrinário</div>
+    <h2>O que o chamado não significa</h2>
+    <p>É importante compreender o discipulado sem interpretações extremas ou aplicações irresponsáveis.</p>
+    <div class="lista">
+        <div class="item"><span class="numero">01</span><p>Não significa abandonar irresponsavelmente a família.</p></div>
+        <div class="item"><span class="numero">02</span><p>Não significa que todos precisam deixar sua profissão.</p></div>
+        <div class="item"><span class="numero">03</span><p>Não significa procurar sofrimento como se ele fosse um mérito espiritual.</p></div>
+        <div class="item"><span class="numero">04</span><p>Não significa conquistar a salvação por esforço humano.</p></div>
+    </div>
+    <div class="destaque">
+        <p>O chamado de Cristo reorganiza nossas prioridades e responsabilidades sob o senhorio de Deus.</p>
+    </div>
+</section>
+
+<!-- SLIDE 13 -->
+<section class="slide">
+    <div class="etiqueta">Exemplos bíblicos</div>
+    <h2>Homens e mulheres diante do chamado</h2>
+    <div class="lista">
+        <div class="item">
+            <span class="numero">01</span>
+            <div><h3>Mateus</h3><p>Deixou a coletoria e seguiu Jesus. <button class="referencia" data-ref="Mateus 9:9" data-contexto="Jesus chama Mateus, que estava assentado na coletoria." data-aplicacao="O chamado de Cristo pode transformar nossa direção e nossas prioridades.">Mateus 9:9</button>.</p></div>
+        </div>
+        <div class="item">
+            <span class="numero">02</span>
+            <div><h3>O jovem rico</h3><p>Foi confrontado com aquilo que ocupava o primeiro lugar em seu coração. <button class="referencia" data-ref="Marcos 10:17-22" data-contexto="Um homem pergunta a Jesus sobre a vida eterna e encontra dificuldade em abandonar suas riquezas." data-aplicacao="O discipulado exige que nada esteja acima de Cristo.">Marcos 10:17-22</button>.</p></div>
+        </div>
+        <div class="item">
+            <span class="numero">03</span>
+            <div><h3>Zaqueu</h3><p>Seu encontro com Jesus produziu mudanças concretas. <button class="referencia" data-ref="Lucas 19:1-10" data-contexto="Jesus encontra Zaqueu e anuncia que a salvação chegou àquela casa." data-aplicacao="O encontro verdadeiro com Cristo produz frutos visíveis de transformação.">Lucas 19:1-10</button>.</p></div>
+        </div>
+        <div class="item">
+            <span class="numero">04</span>
+            <div><h3>Saulo</h3><p>Foi alcançado por Cristo e recebeu uma nova direção. <button class="referencia" data-ref="Atos 9:1-19" data-contexto="Saulo encontra Jesus no caminho de Damasco e recebe uma nova missão." data-aplicacao="A graça de Cristo pode transformar radicalmente a direção de uma vida.">Atos 9:1-19</button>.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 14 -->
+<section class="slide">
+    <div class="etiqueta">Referências complementares</div>
+    <h2>Uma visão bíblica do discipulado</h2>
+    <p>Consulte os textos abaixo e observe como a Bíblia apresenta o chamado, a escolha, a renúncia e a missão.</p>
+    <div class="lista">
+        <div class="item"><span class="numero">01</span><p><button class="referencia" data-ref="Marcos 1:16-20" data-contexto="Jesus chama os primeiros discípulos junto ao mar da Galileia." data-aplicacao="O chamado de Cristo exige resposta.">Marcos 1:16-20</button> — O chamado dos primeiros discípulos.</p></div>
+        <div class="item"><span class="numero">02</span><p><button class="referencia" data-ref="Lucas 9:23" data-contexto="Jesus ensina sobre negar a si mesmo e tomar a cruz diariamente." data-aplicacao="O discipulado envolve compromisso cotidiano.">Lucas 9:23</button> — Negar a si mesmo.</p></div>
+        <div class="item"><span class="numero">03</span><p><button class="referencia" data-ref="João 15:16" data-contexto="Jesus fala sobre a escolha e o envio dos discípulos para que deem fruto." data-aplicacao="A missão cristã depende da iniciativa de Cristo.">João 15:16</button> — Escolhidos para dar fruto.</p></div>
+        <div class="item"><span class="numero">04</span><p><button class="referencia" data-ref="Efésios 2:8-10" data-contexto="Paulo ensina sobre a salvação pela graça mediante a fé e as boas obras preparadas por Deus." data-aplicacao="As boas obras são fruto da salvação, não o preço para conquistá-la.">Efésios 2:8-10</button> — Salvação pela graça e vida de boas obras.</p></div>
+        <div class="item"><span class="numero">05</span><p><button class="referencia" data-ref="João 13:34-35" data-contexto="Jesus ordena que Seus discípulos amem uns aos outros." data-aplicacao="O amor é uma marca visível dos discípulos de Cristo.">João 13:34-35</button> — O amor como marca do discípulo.</p></div>
+    </div>
+</section>
+
+<!-- SLIDE 15 -->
+<section class="slide">
+    <div class="etiqueta">Reflexão pessoal</div>
+    <h2>O que são as minhas redes?</h2>
+    <p>Os primeiros discípulos deixaram suas redes para seguir Jesus. Hoje, precisamos examinar o que ocupa o primeiro lugar em nosso coração.</p>
+    <div class="destaque">
+        <p>O que tem recebido de mim uma dedicação que deveria pertencer primeiro a Deus?</p>
+    </div>
+    <div class="lista">
+        <div class="item"><span class="numero">?</span><p>Tenho colocado Cristo acima dos meus interesses?</p></div>
+        <div class="item"><span class="numero">?</span><p>Obedeço à Palavra mesmo quando isso exige mudanças?</p></div>
+        <div class="item"><span class="numero">?</span><p>Estou disposto a aprender e amadurecer como discípulo?</p></div>
+        <div class="item"><span class="numero">?</span><p>Minha vida demonstra compromisso com a missão de Cristo?</p></div>
+    </div>
+</section>
+
+<!-- SLIDE 16 -->
+<section class="slide">
+    <div class="etiqueta">Confronto espiritual</div>
+    <h2>Não basta ouvir o chamado</h2>
+    <p>Uma das grandes questões do discipulado é a distância entre conhecer a vontade de Deus e praticá-la.</p>
+    <p>Podemos conhecer textos bíblicos, participar de reuniões e ouvir mensagens, mas ainda resistir à obediência em áreas importantes da vida.</p>
+    <div class="destaque">
+        <p>O chamado de Jesus exige uma resposta. A neutralidade não substitui a obediência.</p>
+    </div>
+    <p>Leia <button class="referencia" data-ref="Lucas 6:46"
+    data-contexto="Jesus questiona aqueles que o chamam de Senhor, mas não praticam o que Ele ensina."
+    data-aplicacao="A confissão de fé precisa ser acompanhada de uma vida de submissão à Palavra.">Lucas 6:46</button>.</p>
+</section>
+
+<!-- SLIDE 17 -->
+<section class="slide">
+    <div class="etiqueta">Aplicação prática</div>
+    <h2>Como responder ao chamado?</h2>
+    <div class="lista">
+        <div class="item"><span class="numero">01</span><p><strong>Reorganize suas prioridades.</strong> Coloque Cristo no centro de suas decisões.</p></div>
+        <div class="item"><span class="numero">02</span><p><strong>Pratique a obediência.</strong> Não adie aquilo que a Palavra já deixou claro.</p></div>
+        <div class="item"><span class="numero">03</span><p><strong>Permaneça ensinável.</strong> Permita que Jesus transforme seu caráter.</p></div>
+        <div class="item"><span class="numero">04</span><p><strong>Sirva às pessoas.</strong> Demonstre o Evangelho por meio de atitudes.</p></div>
+        <div class="item"><span class="numero">05</span><p><strong>Faça discípulos.</strong> Compartilhe a fé e ajude outros a conhecerem Cristo.</p></div>
+    </div>
+</section>
+
+<!-- SLIDE 18 -->
+<section class="slide centralizado">
+    <div class="etiqueta">Síntese do estudo</div>
+    <h2>O chamado continua</h2>
+    <p>Jesus chamou pescadores comuns para uma missão extraordinária.</p>
+    <p>Eles ouviram Sua voz, deixaram suas redes e começaram uma jornada de aprendizado, transformação e serviço.</p>
+    <div class="linha-dourada"></div>
+    <p class="frase-final">Quem segue Jesus não permanece vivendo segundo as mesmas prioridades.</p>
+    <p style="margin-top:25px">O discipulado é uma caminhada de fé, renúncia, obediência e missão.</p>
+</section>
+
+<!-- SLIDE 19 -->
+<section class="slide centralizado">
+    <div class="etiqueta">Compromisso e oração</div>
+    <h2>Uma resposta ao Mestre</h2>
+    <p>Que nossa resposta ao chamado de Cristo não seja apenas uma declaração, mas uma decisão diária de segui-lo.</p>
+    <div class="destaque">
+        <p>Senhor Jesus, ensina-nos a ouvir Tua voz, obedecer à Tua Palavra e colocar nossa vida a Teu serviço.</p>
+    </div>
+    <p>Ajuda-nos a renunciar ao que nos afasta de Ti e a viver como verdadeiros discípulos, anunciando o Teu Evangelho com amor e fidelidade. Amém.</p>
+</section>
+
+<!-- SLIDE 20 -->
+<section class="slide centralizado">
+    <div class="etiqueta">Próximo estudo</div>
+    <h2>O Custo de Seguir a Cristo</h2>
+    <div class="linha-dourada"></div>
+    <p class="subtitulo" style="margin-left:auto;margin-right:auto">
+        O discipulado exige mais do que entusiasmo: exige compreensão, compromisso e perseverança.
+    </p>
+    <p style="margin-top:30px">
+        <button class="referencia" data-ref="Lucas 14:25-33"
+        data-contexto="Jesus ensina às multidões sobre o custo de ser Seu discípulo e a necessidade de avaliar o compromisso."
+        data-aplicacao="O discípulo precisa compreender que seguir Jesus envolve colocá-lo acima de tudo.">
+            Lucas 14:25-33
+        </button>
+    </p>
+    <div class="credito">Escola Bíblica Atalaia • Ministério Atalaia</div>
+</section>
+
+</main>
+
+<footer class="rodape">
+    <div class="navegacao">
+        <button class="nav-btn" id="anterior" type="button">← Anterior</button>
+        <span class="contador" id="contador" aria-live="polite">01 / 20</span>
+        <button class="nav-btn" id="proximo" type="button">Próximo →</button>
+    </div>
+    <div style="color:var(--muted);font-size:10px;letter-spacing:1px">
+        MINISTÉRIO ATALAIA
+    </div>
+</footer>
+
+<div class="progresso-area">
+    <div class="progresso" id="progresso"></div>
+</div>
+
+</div>
+
+<!-- MODAL DE REFERÊNCIAS BÍBLICAS -->
+
+<div class="modal" id="modalBiblia" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
+    <div class="modal-conteudo">
+
+        <button class="fechar-modal" id="fecharModal" type="button" aria-label="Fechar">×</button>
+
+        <div class="etiqueta" style="color:#9a773b">Consulta bíblica</div>
+
+        <h2 id="tituloModal">Referência bíblica</h2>
+
+        <p class="carregando" id="statusBiblia">Carregando texto bíblico...</p>
+
+        <div class="texto-biblico" id="textoBiblico"></div>
+
+        <div class="info-modal">
+            <strong>Contexto bíblico</strong>
+            <p id="contextoBiblico"></p>
+        </div>
+
+        <div class="info-modal">
+            <strong>Aplicação prática</strong>
+            <p id="aplicacaoBiblica"></p>
+        </div>
+
+        <p style="font-size:11px;margin-top:15px">
+            Fonte de consulta: Bible API — Almeida Revista e Corrigida (Lisboa, 1911).
+            Esta edição histórica não deve ser confundida com revisões modernas da ARC.
+        </p>
+
+        <a class="link-biblia" id="linkExterno" href="#" target="_blank" rel="noopener noreferrer">
+            Consultar em outra fonte bíblica
+        </a>
+
+    </div>
+</div>
+
+
+<script>
+"use strict";
+
+/* =========================================
+   ELEMENTOS DA APRESENTAÇÃO
+========================================= */
+
+const slides = Array.from(document.querySelectorAll(".slide"));
+
+const anterior = document.getElementById("anterior");
+const proximo = document.getElementById("proximo");
+const contador = document.getElementById("contador");
+const progresso = document.getElementById("progresso");
+
+const modal = document.getElementById("modalBiblia");
+const tituloModal = document.getElementById("tituloModal");
+const textoBiblico = document.getElementById("textoBiblico");
+const statusBiblia = document.getElementById("statusBiblia");
+const contextoBiblico = document.getElementById("contextoBiblico");
+const aplicacaoBiblica = document.getElementById("aplicacaoBiblica");
+const linkExterno = document.getElementById("linkExterno");
+
+const botaoTelaCheia = document.getElementById("telaCheia");
+const botaoRoteiro = document.getElementById("abrirRoteiro");
+
+let slideAtual = 0;
+
+
+/* =========================================
+   NAVEGAÇÃO DOS SLIDES
+========================================= */
+
+function mostrarSlide(indice) {
+
+    if (indice < 0 || indice >= slides.length) {
+        return;
+    }
+
+    slides.forEach(slide => {
+        slide.classList.remove("ativo");
+    });
+
+    slideAtual = indice;
+
+    slides[slideAtual].classList.add("ativo");
+
+    slides[slideAtual].scrollTop = 0;
+
+    contador.textContent =
+        String(slideAtual + 1).padStart(2, "0") +
+        " / " +
+        String(slides.length).padStart(2, "0");
+
+    progresso.style.width =
+        ((slideAtual + 1) / slides.length * 100) + "%";
+
+    anterior.disabled = slideAtual === 0;
+
+    proximo.disabled = slideAtual === slides.length - 1;
+}
+
+anterior.addEventListener("click", function() {
+    mostrarSlide(slideAtual - 1);
+});
+
+proximo.addEventListener("click", function() {
+    mostrarSlide(slideAtual + 1);
+});
+
+mostrarSlide(0);
+
+
+/* =========================================
+   NAVEGAÇÃO PELO TECLADO
+========================================= */
+
+document.addEventListener("keydown", function(event) {
+
+    if (modal.classList.contains("aberto")) {
+
+        if (event.key === "Escape") {
+            fecharModalBiblia();
+        }
+
+        return;
+    }
+
+    const elemento = event.target;
+
+    const digitando =
+        elemento.matches("input, textarea, select") ||
+        elemento.isContentEditable;
+
+    if (digitando) {
+        return;
+    }
+
+    switch (event.key) {
+
+        case "ArrowRight":
+        case " ":
+            event.preventDefault();
+            mostrarSlide(slideAtual + 1);
+            break;
+
+        case "ArrowLeft":
+            event.preventDefault();
+            mostrarSlide(slideAtual - 1);
+            break;
+
+        case "Home":
+            event.preventDefault();
+            mostrarSlide(0);
+            break;
+
+        case "End":
+            event.preventDefault();
+            mostrarSlide(slides.length - 1);
+            break;
+    }
+
+});
+
+
+/* =========================================
+   BOTÃO TELA CHEIA
+========================================= */
+
+botaoTelaCheia.addEventListener("click", async function() {
+
+    try {
+
+        if (!document.fullscreenElement) {
+
+            await document.documentElement.requestFullscreen();
+
+        } else {
+
+            await document.exitFullscreen();
+
+        }
+
+    } catch (erro) {
+
+        alert("Não foi possível ativar a tela cheia neste navegador.");
+
+    }
+
+});
+
+document.addEventListener("fullscreenchange", function() {
+
+    botaoTelaCheia.textContent = document.fullscreenElement
+        ? "⛶ Sair da tela cheia"
+        : "⛶ Tela cheia";
+
+});
+
+
+/* =========================================
+   BOTÃO ROTEIRO
+   ABRE O ARQUIVO HTML EXTERNO
+========================================= */
+
+botaoRoteiro.addEventListener("click", function() {
+
+    const enderecoRoteiro =
+        "/slides/modulo2/modulo2_licao01_roteiro.html";
+
+    const novaAba = window.open(
+        enderecoRoteiro,
+        "_blank"
+    );
+
+    if (!novaAba) {
+
+        alert(
+            "O navegador bloqueou a abertura do roteiro. " +
+            "Permita pop-ups para este site."
+        );
+
+    }
+
+});
+
+
+/* =========================================
+   NORMALIZAÇÃO DAS REFERÊNCIAS BÍBLICAS
+========================================= */
+
+function normalizarReferencia(referencia) {
+
+    const mapa = {
+
+        "Gênesis": "Genesis",
+        "Êxodo": "Exodus",
+        "Levítico": "Leviticus",
+        "Números": "Numbers",
+        "Deuteronômio": "Deuteronomy",
+        "Josué": "Joshua",
+        "Juízes": "Judges",
+        "Rute": "Ruth",
+        "Salmos": "Psalms",
+        "Provérbios": "Proverbs",
+        "Eclesiastes": "Ecclesiastes",
+        "Isaías": "Isaiah",
+        "Jeremias": "Jeremiah",
+        "Ezequiel": "Ezekiel",
+        "Daniel": "Daniel",
+        "Mateus": "Matthew",
+        "Marcos": "Mark",
+        "Lucas": "Luke",
+        "João": "John",
+        "Atos": "Acts",
+        "Romanos": "Romans",
+        "Gálatas": "Galatians",
+        "Efésios": "Ephesians",
+        "Filipenses": "Philippians",
+        "Colossenses": "Colossians",
+        "Tessalonicenses": "Thessalonians",
+        "Timóteo": "Timothy",
+        "Hebreus": "Hebrews",
+        "Tiago": "James",
+        "Pedro": "Peter",
+        "Judas": "Jude",
+        "Apocalipse": "Revelation"
+
+    };
+
+    let resultado = referencia;
+
+    Object.keys(mapa).forEach(function(nome) {
+
+        resultado = resultado.replace(
+            new RegExp(nome, "gi"),
+            mapa[nome]
+        );
+
+    });
+
+    return resultado;
+}
+
+
+/* =========================================
+   ABRIR CONSULTA BÍBLICA
+========================================= */
+
+async function abrirReferencia(botao) {
+
+    const referencia = botao.dataset.ref;
+
+    const contexto =
+        botao.dataset.contexto ||
+        "Leia o texto em seu contexto e observe sua relação com o ensino apresentado.";
+
+    const aplicacao =
+        botao.dataset.aplicacao ||
+        "Reflita sobre como este texto orienta sua fé e sua prática cristã.";
+
+    tituloModal.textContent = referencia;
+
+    contextoBiblico.textContent = contexto;
+
+    aplicacaoBiblica.textContent = aplicacao;
+
+    textoBiblico.textContent = "";
+
+    statusBiblia.textContent = "Carregando texto bíblico...";
+
+    statusBiblia.style.display = "block";
+
+    linkExterno.href =
+        "https://www.biblegateway.com/passage/?search=" +
+        encodeURIComponent(referencia) +
+        "&version=ARC";
+
+    modal.classList.add("aberto");
+
+    document.body.style.overflow = "hidden";
+
+    try {
+
+        const referenciaAPI = normalizarReferencia(referencia);
+
+        const url =
+            "https://bible-api.com/" +
+            encodeURIComponent(referenciaAPI) +
+            "?translation=arc1911";
+
+        const resposta = await fetch(url);
+
+        if (!resposta.ok) {
+            throw new Error("Falha na consulta bíblica.");
+        }
+
+        const dados = await resposta.json();
+
+        if (!dados.verses || dados.verses.length === 0) {
+            throw new Error("Nenhum versículo foi retornado.");
+        }
+
+        const texto = dados.verses.map(function(versiculo) {
+
+            return versiculo.verse + ". " + versiculo.text.trim();
+
+        }).join("\n\n");
+
+        textoBiblico.textContent = texto;
+
+        statusBiblia.textContent =
+            "Texto carregado — Almeida Revista e Corrigida (Lisboa, 1911).";
+
+    } catch (erro) {
+
+        statusBiblia.textContent =
+            "Não foi possível carregar automaticamente o texto bíblico.";
+
+        textoBiblico.textContent =
+            "A consulta automática está temporariamente indisponível. " +
+            "Utilize o botão abaixo para consultar a passagem em outra fonte.";
+
+    }
+
+}
+
+
+/* =========================================
+   EVENTOS DAS REFERÊNCIAS
+========================================= */
+
+document.querySelectorAll(".referencia").forEach(function(botao) {
+
+    botao.addEventListener("click", function() {
+
+        abrirReferencia(this);
+
+    });
+
+});
+
+
+/* =========================================
+   FECHAR MODAL BÍBLICO
+========================================= */
+
+function fecharModalBiblia() {
+
+    modal.classList.remove("aberto");
+
+    document.body.style.overflow = "";
+
+}
+
+document.getElementById("fecharModal").addEventListener(
+    "click",
+    fecharModalBiblia
+);
+
+modal.addEventListener("click", function(event) {
+
+    if (event.target === modal) {
+
+        fecharModalBiblia();
+
+    }
+
+});
+
+
+/* =========================================
+   CONFIRMAÇÃO DE INICIALIZAÇÃO
+========================================= */
+
+console.log("Ministério Atalaia — apresentação carregada.");
+console.log("Quantidade de slides:", slides.length);
+console.log("Botão Roteiro:", botaoRoteiro ? "OK" : "Não encontrado");
+console.log("Botão Tela Cheia:", botaoTelaCheia ? "OK" : "Não encontrado");
+console.log("Navegação:", anterior && proximo ? "OK" : "Verificar");
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2303 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06101b">
+
+<title>O Custo de Seguir a Cristo | Ministério Atalaia</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --fundo: #07111c;
+    --papel: #eadfbd;
+    --papel-claro: #f3ebd5;
+    --tinta: #30291f;
+    --tinta-suave: #655744;
+    --dourado: #b18b4b;
+    --borda: rgba(91, 69, 38, .35);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at center, #172b3b 0%, #07111c 75%);
+    color: #eee5d2;
+    font-family: 'Libre Baskerville', Georgia, serif;
+    overflow: hidden;
+}
+
+/* =====================================
+   ESTRUTURA GERAL
+===================================== */
+
+.livro {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.topo {
+    min-height: 65px;
+    padding: 10px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border-bottom: 1px solid rgba(177,139,75,.28);
+    flex-shrink: 0;
+}
+
+.identidade {
+    color: #d2b477;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.identidade small {
+    display: block;
+    color: #aeb8c1;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.topo-acoes {
+    display: flex;
+    gap: 8px;
+}
+
+.botao-topo {
+    border: 1px solid rgba(177,139,75,.5);
+    background: transparent;
+    color: #e0c58f;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.botao-topo:hover {
+    background: rgba(177,139,75,.15);
+}
+
+/* =====================================
+   ÁREA DO LIVRO
+===================================== */
+
+.area-livro {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 3%;
+}
+
+.livro-aberto {
+    width: min(1450px, 100%);
+    height: min(790px, calc(100vh - 165px));
+    min-height: 430px;
+    display: flex;
+    align-items: stretch;
+    perspective: 1800px;
+    filter: drop-shadow(0 22px 30px rgba(0,0,0,.45));
+}
+
+/* =====================================
+   PÁGINAS
+===================================== */
+
+.pagina {
+    width: 50%;
+    height: 100%;
+    position: relative;
+    display: none;
+    flex-direction: column;
+    color: var(--tinta);
+    background:
+        linear-gradient(90deg, rgba(100,72,35,.09), transparent 8%, transparent 92%, rgba(100,72,35,.07)),
+        repeating-linear-gradient(
+            0deg,
+            rgba(100,75,35,.018) 0px,
+            rgba(100,75,35,.018) 1px,
+            transparent 1px,
+            transparent 4px
+        ),
+        var(--papel);
+    border: 1px solid rgba(75,55,29,.35);
+    overflow: hidden;
+}
+
+.pagina.esquerda {
+    border-radius: 5px 0 0 5px;
+    box-shadow: inset -13px 0 18px -17px rgba(0,0,0,.8);
+}
+
+.pagina.direita {
+    border-radius: 0 5px 5px 0;
+    box-shadow: inset 13px 0 18px -17px rgba(0,0,0,.8);
+}
+
+.pagina.visivel {
+    display: flex;
+    animation: entrada .4s ease;
+}
+
+@keyframes entrada {
+    from {
+        opacity: .35;
+        transform: rotateY(2deg);
+    }
+    to {
+        opacity: 1;
+        transform: rotateY(0);
+    }
+}
+
+.pagina-cabecalho {
+    height: 43px;
+    min-height: 43px;
+    margin: 0 34px;
+    border-bottom: 1px solid var(--borda);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #776344;
+    font-size: 8px;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.pagina-conteudo {
+    flex: 1;
+    min-height: 0;
+    padding: 25px 36px 20px;
+    overflow-y: auto;
+    column-count: 2;
+    column-gap: 34px;
+    column-rule: 1px solid rgba(91,69,38,.20);
+    column-fill: balance;
+    font-size: 11px;
+    line-height: 1.85;
+    text-align: justify;
+    hyphens: auto;
+}
+
+.pagina-conteudo::-webkit-scrollbar {
+    width: 4px;
+}
+
+.pagina-conteudo::-webkit-scrollbar-thumb {
+    background: rgba(91,69,38,.3);
+}
+
+.pagina-rodape {
+    min-height: 40px;
+    margin: 0 34px;
+    border-top: 1px solid var(--borda);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #776344;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.numero-pagina {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* =====================================
+   TIPOGRAFIA DO LIVRO
+===================================== */
+
+.pagina-conteudo h1,
+.pagina-conteudo h2,
+.pagina-conteudo h3,
+.pagina-conteudo h4 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: #403321;
+    line-height: 1.12;
+    break-after: avoid;
+}
+
+.pagina-conteudo h1 {
+    font-size: 36px;
+    text-align: center;
+    margin: 15px 0;
+}
+
+.pagina-conteudo h2 {
+    font-size: 25px;
+    margin: 5px 0 13px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.pagina-conteudo h3 {
+    font-size: 19px;
+    margin: 17px 0 7px;
+}
+
+.pagina-conteudo h4 {
+    font-size: 15px;
+    margin: 13px 0 5px;
+}
+
+.pagina-conteudo p {
+    margin: 0 0 10px;
+    break-inside: avoid;
+}
+
+.pagina-conteudo ul,
+.pagina-conteudo ol {
+    padding-left: 18px;
+    margin: 6px 0 13px;
+}
+
+.pagina-conteudo li {
+    margin-bottom: 5px;
+    break-inside: avoid;
+}
+
+.pagina-conteudo strong {
+    color: #392d1d;
+}
+
+.pagina-conteudo blockquote {
+    margin: 14px 0;
+    padding: 12px 14px;
+    border-left: 3px solid var(--dourado);
+    background: rgba(177,139,75,.10);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.45;
+    break-inside: avoid;
+}
+
+.pagina-conteudo .referencia {
+    color: #80602e;
+    font-weight: bold;
+}
+
+.pagina-conteudo .destaque {
+    margin: 13px 0;
+    padding: 12px;
+    background: rgba(177,139,75,.12);
+    border: 1px solid rgba(177,139,75,.3);
+    break-inside: avoid;
+}
+
+.pagina-conteudo .principio {
+    font-style: italic;
+    font-weight: bold;
+    color: #594326;
+    margin: 12px 0;
+    break-inside: avoid;
+}
+
+.pagina-conteudo .centro {
+    text-align: center;
+}
+
+.pagina-conteudo .linha {
+    width: 55px;
+    height: 2px;
+    background: var(--dourado);
+    margin: 17px auto;
+}
+
+.pagina-conteudo .pequeno {
+    font-size: 9px;
+    color: var(--tinta-suave);
+}
+
+.pagina-conteudo .versiculo {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.4;
+    margin: 20px 0;
+}
+
+.pagina-conteudo .subtitulo {
+    font-size: 11px;
+    text-align: center;
+    color: #766044;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* =====================================
+   CAPA
+===================================== */
+
+.capa {
+    justify-content: center;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at center, rgba(201,164,92,.12), transparent 65%),
+        linear-gradient(145deg, #0b2940, #061522);
+    color: #eee2c6;
+    border: 7px double #ad8b50;
+    padding: 45px 35px;
+}
+
+.capa .selo {
+    color: #d5b979;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+}
+
+.capa h1 {
+    color: #f0e4c9;
+    font-size: clamp(36px, 4vw, 57px);
+    line-height: 1;
+    margin: 15px 0;
+}
+
+.capa .linha {
+    width: 85px;
+    height: 2px;
+    background: #c9a45c;
+    margin: 25px auto;
+}
+
+.capa .capa-subtitulo {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: #d8c8a5;
+    font-size: 22px;
+    line-height: 1.35;
+}
+
+.capa .capa-versiculo {
+    color: #d7c49a;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.5;
+    margin-top: 40px;
+}
+
+.capa .credito-capa {
+    color: #c4aa76;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 45px;
+}
+
+/* =====================================
+   CONTROLES
+===================================== */
+
+.controles {
+    min-height: 72px;
+    flex-shrink: 0;
+    padding: 10px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(177,139,75,.25);
+    gap: 15px;
+}
+
+.grupo-controles {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.controle {
+    background: #102b40;
+    color: #e5d3ad;
+    border: 1px solid rgba(177,139,75,.45);
+    border-radius: 4px;
+    padding: 10px 17px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.controle:hover:not(:disabled) {
+    background: #1b405c;
+    border-color: #d2b477;
+}
+
+.controle:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.indicador {
+    color: #c7c0b4;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    min-width: 100px;
+    text-align: center;
+}
+
+.progresso-area {
+    height: 3px;
+    background: rgba(255,255,255,.08);
+}
+
+.progresso {
+    height: 100%;
+    width: 0;
+    background: #c9a45c;
+    transition: width .35s;
+}
+
+/* =====================================
+   RESPONSIVIDADE
+===================================== */
+
+@media (max-width: 850px) {
+
+    body {
+        overflow: hidden;
+    }
+
+    .topo {
+        min-height: 58px;
+        padding: 8px 14px;
+    }
+
+    .identidade {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .identidade small {
+        font-size: 7px;
+    }
+
+    .botao-topo {
+        font-size: 9px;
+        padding: 7px 8px;
+    }
+
+    .area-livro {
+        padding: 10px;
+    }
+
+    .livro-aberto {
+        width: 100%;
+        height: calc(100vh - 145px);
+        min-height: 350px;
+    }
+
+    .pagina {
+        display: none !important;
+        width: 100%;
+        border-radius: 4px !important;
+    }
+
+    .pagina.visivel {
+        display: flex !important;
+    }
+
+    .pagina-conteudo {
+        padding: 22px 25px;
+        font-size: 11px;
+        column-count: 1;
+        column-gap: 0;
+        column-rule: 0;
+    }
+
+    .pagina-cabecalho,
+    .pagina-rodape {
+        margin-left: 23px;
+        margin-right: 23px;
+    }
+
+    .controles {
+        padding: 8px 12px;
+        min-height: 65px;
+    }
+
+    .controle {
+        padding: 9px 11px;
+        font-size: 10px;
+    }
+
+    .indicador {
+        min-width: 65px;
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .identidade small {
+        max-width: 155px;
+    }
+
+    .topo-acoes {
+        gap: 4px;
+    }
+
+    .grupo-controles {
+        gap: 5px;
+    }
+
+    .controle {
+        padding: 9px 8px;
+    }
+
+    .pagina-conteudo {
+        padding: 18px 20px;
+        font-size: 10px;
+    }
+
+    .pagina-conteudo h2 {
+        font-size: 23px;
+    }
+}
+
+/* =====================================
+   IMPRESSÃO
+===================================== */
+
+@media print {
+
+    @page {
+        size: A4 landscape;
+        margin: 12mm;
+    }
+
+    body {
+        background: white;
+        color: black;
+        overflow: visible;
+    }
+
+    .topo,
+    .controles,
+    .progresso-area {
+        display: none !important;
+    }
+
+    .area-livro,
+    .livro-aberto {
+        display: block;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 0;
+        filter: none;
+    }
+
+    .pagina,
+    .pagina.visivel {
+        display: flex !important;
+        width: 100%;
+        height: 180mm;
+        page-break-after: always;
+        box-shadow: none;
+        border: 1px solid #ccc;
+        border-radius: 0;
+    }
+
+    .pagina-conteudo {
+        overflow: visible;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="livro">
+
+<header class="topo">
+    <div class="identidade">
+        MINISTÉRIO ATALAIA
+        <small>PROCLAMANDO A VERDADE. FORMANDO DISCÍPULOS.</small>
+    </div>
+
+    <div class="topo-acoes">
+        <button class="botao-topo" id="imprimir" type="button">
+            Imprimir
+        </button>
+
+        <button class="botao-topo" id="telaCheia" type="button">
+            Tela cheia
+        </button>
+    </div>
+</header>
+
+<main class="area-livro">
+<div class="livro-aberto" id="livroAberto">
+
+<!-- =====================================
+     PÁGINA 1 — CAPA
+===================================== -->
+
+<article class="pagina esquerda visivel capa">
+    <div class="selo">ESCOLA BÍBLICA ATALAIA</div>
+    <div class="linha"></div>
+    <h1>O CUSTO DE<br>SEGUIR A CRISTO</h1>
+    <div class="linha"></div>
+    <p class="capa-subtitulo">
+        O compromisso, a renúncia<br>
+        e a perseverança no discipulado
+    </p>
+    <p class="capa-versiculo">
+        “Assim, pois, qualquer de vós que não renuncia a tudo quanto tem não pode ser meu discípulo.”
+        <br><strong>Lucas 14:33</strong>
+    </p>
+    <div class="credito-capa">
+        CURSO 2 • O PREÇO DO DISCIPULADO
+        <br><br>
+        MINISTÉRIO ATALAIA
+    </div>
+</article>
+
+<!-- =====================================
+     PÁGINA 2
+===================================== -->
+
+<article class="pagina direita">
+    <header class="pagina-cabecalho">
+        <span>O Custo de Seguir a Cristo</span>
+        <span>Estudo bíblico</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>Apresentação da lição</h2>
+
+        <p>Seguir a Cristo é uma decisão que transforma completamente a maneira como uma pessoa compreende a vida, estabelece suas prioridades e conduz suas escolhas.</p>
+
+        <p>O discipulado não consiste apenas em frequentar uma igreja, conhecer histórias bíblicas ou participar de atividades religiosas. Ser discípulo de Jesus significa reconhecer Sua autoridade, submeter-se à Sua Palavra e permanecer fiel ao Senhor.</p>
+
+        <p>Em <strong>Lucas 14:25-33</strong>, Jesus apresenta ensinamentos profundos sobre as exigências do discipulado. Diante de uma grande multidão que o acompanhava, Ele não procurou esconder a seriedade de Seu chamado.</p>
+
+        <p>O Senhor ensinou que ninguém deveria iniciar uma construção sem calcular o custo e que um rei deveria avaliar suas condições antes de entrar em guerra.</p>
+
+        <div class="destaque">
+            <p><strong>O discípulo precisa compreender que Cristo não ocupa apenas uma parte de sua vida; Ele deve ocupar o primeiro lugar.</strong></p>
+        </div>
+
+        <h3>Objetivos do estudo</h3>
+
+        <p>Ao concluir esta lição, o aluno deverá ser capaz de:</p>
+
+        <ol>
+            <li>Compreender por que Jesus ensinou sobre o custo do discipulado.</li>
+            <li>Explicar o significado de amar a Cristo acima de qualquer relacionamento humano.</li>
+            <li>Entender o sentido bíblico de tomar a própria cruz.</li>
+            <li>Reconhecer a necessidade de renunciar àquilo que compete com o senhorio de Cristo.</li>
+            <li>Compreender as parábolas da construção da torre e do rei que avalia suas forças.</li>
+            <li>Diferenciar o custo do discipulado da tentativa de conquistar a salvação por obras.</li>
+        </ol>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>MINISTÉRIO ATALAIA</span>
+        <span class="numero-pagina">02</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 3
+===================================== -->
+
+<article class="pagina esquerda">
+    <header class="pagina-cabecalho">
+        <span>Contexto bíblico</span>
+        <span>Lucas 14:25-33</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>Jesus e a grande multidão</h2>
+
+        <p>Lucas registra que grandes multidões acompanhavam Jesus. Entretanto, o fato de muitas pessoas estarem caminhando atrás dEle não significava necessariamente que todas compreendiam as implicações de serem Seus discípulos.</p>
+
+        <p>Jesus aproveitou aquele momento para ensinar que segui-lo exigia mais do que entusiasmo ou interesse pelos milagres. Era necessário compreender a prioridade absoluta de Cristo.</p>
+
+        <p>O ensino começa com palavras fortes sobre os relacionamentos familiares, prossegue com a exigência de tomar a cruz e apresenta duas ilustrações: a construção de uma torre e a decisão de um rei diante de outro exército.</p>
+
+        <h3>A multidão e o discipulado</h3>
+
+        <p>É possível acompanhar Jesus por diferentes motivos. Alguns procuravam milagres, outros desejavam ouvir Seus ensinamentos e outros estavam interessados naquilo que Ele poderia fazer.</p>
+
+        <p>O problema não estava em procurar Jesus para receber ajuda. O problema seria permanecer interessado somente nos benefícios, sem reconhecer Sua autoridade.</p>
+
+        <p>Em <strong>João 6:26-27</strong>, Jesus confronta pessoas que o procuravam por causa do alimento que haviam recebido. Ele as orienta a buscar o alimento que permanece para a vida eterna.</p>
+
+        <p>Em <strong>João 6:66-69</strong>, muitos deixam de acompanhá-lo, enquanto Pedro declara que Jesus tem as palavras da vida eterna.</p>
+
+        <div class="principio">
+            A caminhada cristã não pode depender apenas das circunstâncias favoráveis.
+        </div>
+
+        <h3>Referências complementares</h3>
+
+        <ul>
+            <li>Mateus 7:21-23 — Não basta dizer “Senhor, Senhor”.</li>
+            <li>João 6:26-29 — Buscar aquilo que permanece para a vida eterna.</li>
+            <li>João 6:66-69 — A permanência dos verdadeiros discípulos.</li>
+            <li>João 8:31-32 — Permanecer na Palavra.</li>
+            <li>João 15:8 — Dar fruto como discípulo de Cristo.</li>
+        </ul>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>ESCOLA BÍBLICA ATALAIA</span>
+        <span class="numero-pagina">03</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 4
+===================================== -->
+
+<article class="pagina direita">
+    <header class="pagina-cabecalho">
+        <span>O chamado de Cristo</span>
+        <span>Discipulado</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>Jesus não escondeu as exigências</h2>
+
+        <p>O Senhor não apresentou uma mensagem que prometia uma vida sem dificuldades. Pelo contrário, ensinou com clareza que o caminho do discipulado envolveria renúncia, fidelidade e perseverança.</p>
+
+        <p>A fé cristã não deve ser fundamentada em promessas humanas de conforto permanente.</p>
+
+        <p>Jesus afirmou que Seus discípulos enfrentariam aflições, mas também declarou que deveriam ter bom ânimo porque Ele venceu o mundo.</p>
+
+        <p class="referencia">João 16:33</p>
+
+        <h3>Referências complementares</h3>
+
+        <ul>
+            <li>Mateus 5:10-12 — A bem-aventurança dos perseguidos por causa da justiça.</li>
+            <li>João 15:18-21 — A oposição do mundo aos discípulos.</li>
+            <li>Atos 14:21-22 — A necessidade de perseverar na fé em meio às tribulações.</li>
+            <li>2 Timóteo 3:12 — A realidade da perseguição aos que desejam viver piedosamente.</li>
+            <li>1 Pedro 4:12-16 — O sofrimento por causa do nome de Cristo.</li>
+        </ul>
+
+        <h2>Primeiro ensinamento: Cristo em primeiro lugar</h2>
+
+        <p><strong>Texto bíblico: Lucas 14:26.</strong></p>
+
+        <p>Jesus declarou que aquele que desejasse ser Seu discípulo deveria colocá-lo acima de seu pai, mãe, mulher, filhos, irmãos, irmãs e até da própria vida.</p>
+
+        <p>À primeira vista, essa declaração pode parecer contraditória quando comparada aos mandamentos bíblicos sobre o amor e o cuidado familiar.</p>
+
+        <p>Entretanto, Jesus não está autorizando o desprezo, o abandono ou a violência contra familiares.</p>
+
+        <p>A expressão apresenta uma linguagem de contraste e prioridade: o amor e a lealdade a Cristo devem estar acima de qualquer vínculo humano.</p>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>MINISTÉRIO ATALAIA</span>
+        <span class="numero-pagina">04</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 5
+===================================== -->
+
+<article class="pagina esquerda">
+    <header class="pagina-cabecalho">
+        <span>Prioridade de Cristo</span>
+        <span>Lucas 14:26</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>O significado da prioridade de Cristo</h2>
+
+        <p>A Bíblia ensina que os relacionamentos familiares são importantes e devem ser tratados com responsabilidade.</p>
+
+        <ul>
+            <li><strong>Êxodo 20:12</strong> — Honrar pai e mãe.</li>
+            <li><strong>Efésios 5:25</strong> — O marido deve amar a esposa.</li>
+            <li><strong>Efésios 6:1-4</strong> — Responsabilidades entre pais e filhos.</li>
+            <li><strong>Colossenses 3:18-21</strong> — Orientações para a vida familiar.</li>
+            <li><strong>1 Timóteo 5:8</strong> — A responsabilidade de cuidar dos familiares.</li>
+        </ul>
+
+        <p>Portanto, não existe contradição entre amar a família e colocar Cristo em primeiro lugar.</p>
+
+        <p>O problema surge quando alguém permite que a vontade de familiares, amigos ou outras pessoas o conduza à desobediência a Deus.</p>
+
+        <h3>Quando a família concorre com a obediência</h3>
+
+        <p>Em <strong>Mateus 10:37</strong>, Jesus apresenta novamente o princípio de que aquele que ama pai ou mãe mais do que a Ele não é digno dEle.</p>
+
+        <p>Quando existe um conflito entre a fidelidade a Cristo e uma exigência humana contrária à Palavra de Deus, o discípulo precisa permanecer fiel ao Senhor.</p>
+
+        <p>Em <strong>Atos 5:29</strong>, Pedro e os apóstolos declaram que importa obedecer a Deus antes que aos homens.</p>
+
+        <div class="principio">
+            O discípulo não deve procurar conflitos familiares, mas também não pode abandonar sua fé para satisfazer expectativas contrárias à vontade de Deus.
+        </div>
+
+        <h3>Referências complementares</h3>
+
+        <ul>
+            <li>Mateus 10:34-39 — A prioridade de Cristo diante dos conflitos.</li>
+            <li>Mateus 19:29 — Deixar algo por causa do nome de Jesus.</li>
+            <li>Atos 5:27-29 — Obedecer a Deus antes que aos homens.</li>
+            <li>Gálatas 1:10 — Buscar agradar a Deus.</li>
+            <li>Colossenses 3:17 — Fazer tudo em nome do Senhor Jesus.</li>
+        </ul>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>ESCOLA BÍBLICA ATALAIA</span>
+        <span class="numero-pagina">05</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 6
+===================================== -->
+
+<article class="pagina direita">
+    <header class="pagina-cabecalho">
+        <span>A cruz do discipulado</span>
+        <span>Lucas 14:27</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>Segundo ensinamento: tomar a própria cruz</h2>
+
+        <p><strong>Texto bíblico: Lucas 14:27.</strong></p>
+
+        <p>Jesus declara que aquele que não carrega a sua própria cruz e não o segue não pode ser Seu discípulo.</p>
+
+        <p>Para compreender essa declaração, precisamos considerar o significado da cruz no contexto do mundo romano.</p>
+
+        <p>A crucificação era uma forma cruel de execução. A pessoa condenada carregava a cruz ou parte dela até o local da execução. Era uma imagem pública de vergonha, sofrimento e morte.</p>
+
+        <p>Quando Jesus utiliza essa imagem, apresenta o discipulado como uma vida de submissão e fidelidade, mesmo quando isso envolve sofrimento.</p>
+
+        <h3>A cruz não é simplesmente qualquer dificuldade</h3>
+
+        <p>É comum ouvir alguém dizer que determinada dificuldade é sua cruz. Entretanto, no contexto do discipulado, tomar a cruz significa estar disposto a permanecer fiel a Cristo, mesmo quando essa fidelidade envolve renúncia, oposição ou sofrimento.</p>
+
+        <p>Não devemos confundir a cruz do discipulado com qualquer problema cotidiano.</p>
+
+        <p>Uma enfermidade, uma dificuldade financeira ou um conflito pessoal não se tornam automaticamente uma cruz no sentido específico ensinado por Jesus.</p>
+
+        <div class="destaque">
+            A cruz está relacionada ao compromisso de seguir Cristo, negando a própria vontade quando ela entra em conflito com a vontade de Deus.
+        </div>
+
+        <h3>Negar a si mesmo</h3>
+
+        <p>Em <strong>Lucas 9:23</strong>, Jesus ensina que aquele que deseja segui-lo deve negar a si mesmo, tomar diariamente a sua cruz e acompanhá-lo.</p>
+
+        <p>Negar a si mesmo não significa desprezar a própria dignidade ou considerar a vida humana sem valor. Significa abandonar a posição de autoridade absoluta sobre a própria existência.</p>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>MINISTÉRIO ATALAIA</span>
+        <span class="numero-pagina">06</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 7
+===================================== -->
+
+<article class="pagina esquerda">
+    <header class="pagina-cabecalho">
+        <span>Renúncia e obediência</span>
+        <span>Gálatas 2:20</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>A submissão da própria vontade</h2>
+
+        <p>O discípulo deixa de viver como se fosse seu próprio senhor e reconhece que pertence a Cristo.</p>
+
+        <p>Paulo expressa essa realidade em <strong>Gálatas 2:20</strong>, ao declarar que foi crucificado com Cristo e que agora Cristo vive nele.</p>
+
+        <h3>A cruz e a renúncia da própria vontade</h3>
+
+        <p>O próprio Jesus demonstrou submissão ao Pai em Sua oração no Getsêmani.</p>
+
+        <p>Em <strong>Lucas 22:39-46</strong>, vemos o Senhor enfrentando a angústia diante do sofrimento que estava por vir e submetendo Sua vontade à vontade do Pai.</p>
+
+        <p>O exemplo de Cristo ensina que obediência não significa ausência de angústia. Significa permanecer fiel mesmo quando a obediência exige sacrifício.</p>
+
+        <h3>Referências complementares</h3>
+
+        <ul>
+            <li>Mateus 16:24-26 — Negar a si mesmo, tomar a cruz e seguir Jesus.</li>
+            <li>Marcos 8:34-38 — O valor da alma e o custo de seguir Cristo.</li>
+            <li>Lucas 9:23-26 — A cruz diária e a fidelidade a Jesus.</li>
+            <li>Lucas 22:39-46 — A submissão de Jesus no Getsêmani.</li>
+            <li>Romanos 6:6-11 — A união com Cristo em Sua morte e ressurreição.</li>
+            <li>Gálatas 2:20 — Cristo vivendo no discípulo.</li>
+            <li>Filipenses 1:29 — Crer em Cristo e sofrer por Ele.</li>
+            <li>1 Pedro 2:20-23 — O exemplo de Cristo no sofrimento.</li>
+        </ul>
+
+        <div class="principio">
+            Tomar a cruz significa permanecer fiel a Cristo, mesmo quando isso exige abrir mão de interesses pessoais, enfrentar oposição ou suportar sofrimento por causa da fé.
+        </div>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>ESCOLA BÍBLICA ATALAIA</span>
+        <span class="numero-pagina">07</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 8
+===================================== -->
+
+<article class="pagina direita">
+    <header class="pagina-cabecalho">
+        <span>O custo do discipulado</span>
+        <span>Lucas 14:28-30</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>Terceiro ensinamento: calcular o custo</h2>
+
+        <p><strong>Texto bíblico: Lucas 14:28-30.</strong></p>
+
+        <p>Jesus apresenta a imagem de um homem que deseja construir uma torre.</p>
+
+        <p>Antes de iniciar a construção, esse homem precisa sentar-se e calcular os gastos, verificando se possui recursos suficientes para terminar a obra.</p>
+
+        <p>A intenção de construir, por si só, não garante a conclusão do projeto.</p>
+
+        <h3>A importância de avaliar o compromisso</h3>
+
+        <p>A construção exige planejamento, recursos e perseverança.</p>
+
+        <p>Jesus utiliza essa ilustração para ensinar que o discipulado não deve ser assumido apenas por impulso emocional.</p>
+
+        <p>É necessário compreender a seriedade do compromisso.</p>
+
+        <p>Uma pessoa pode começar a caminhada cristã motivada por uma experiência, uma reunião, uma mensagem ou um momento de emoção. Entretanto, o verdadeiro discipulado precisa produzir perseverança.</p>
+
+        <h3>Começar e não terminar</h3>
+
+        <p>Na parábola, o homem começa a construção, mas não consegue concluí-la. Aqueles que observam a obra inacabada passam a zombar dele.</p>
+
+        <p>A imagem apresenta a incoerência de iniciar algo sem considerar suas exigências.</p>
+
+        <p>No discipulado, isso nos leva a refletir sobre a necessidade de uma fé que não dependa somente de entusiasmo passageiro.</p>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>MINISTÉRIO ATALAIA</span>
+        <span class="numero-pagina">08</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 9
+===================================== -->
+
+<article class="pagina esquerda">
+    <header class="pagina-cabecalho">
+        <span>Perseverança</span>
+        <span>Mateus 13</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>A necessidade de perseverar</h2>
+
+        <p>Jesus contou a parábola do semeador em <strong>Mateus 13:1-23</strong>.</p>
+
+        <p>Entre os terrenos apresentados, existe aquele que recebe a Palavra com alegria, mas não possui raiz profunda. Quando chega a tribulação ou a perseguição por causa da Palavra, a pessoa abandona a caminhada.</p>
+
+        <p>Esse ensino complementa a advertência de Lucas 14.</p>
+
+        <p>A Bíblia apresenta a perseverança como uma característica fundamental da vida cristã.</p>
+
+        <h3>Referências complementares</h3>
+
+        <ul>
+            <li>Mateus 24:13 — Aquele que perseverar até o fim será salvo.</li>
+            <li>João 8:31 — Permanecer na Palavra de Cristo.</li>
+            <li>Romanos 5:3-5 — A tribulação produz perseverança.</li>
+            <li>Colossenses 1:21-23 — Permanecer fundamentado e firme na fé.</li>
+            <li>Hebreus 10:35-39 — Não abandonar a confiança.</li>
+            <li>Hebreus 12:1-3 — Correr com perseverança a carreira proposta.</li>
+            <li>Tiago 1:2-4 — A provação da fé produz perseverança.</li>
+        </ul>
+
+        <div class="destaque">
+            A perseverança não significa que o cristão nunca enfrentará fraquezas ou momentos difíceis. Significa continuar confiando em Deus, buscando Sua graça e permanecendo firme na fé.
+        </div>
+
+        <div class="principio">
+            Não basta começar a caminhada com Cristo; é necessário permanecer fiel a Ele.
+        </div>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>ESCOLA BÍBLICA ATALAIA</span>
+        <span class="numero-pagina">09</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 10
+===================================== -->
+
+<article class="pagina direita">
+    <header class="pagina-cabecalho">
+        <span>O rei e a guerra</span>
+        <span>Lucas 14:31-32</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>Quarto ensinamento: avaliar as forças</h2>
+
+        <p>Jesus apresenta outra ilustração: um rei que precisa avaliar se possui condições de enfrentar outro rei que vem contra ele com um exército muito maior.</p>
+
+        <p>Antes de entrar em guerra, ele se assenta e considera cuidadosamente a situação.</p>
+
+        <p>Se perceber que não possui condições de enfrentar o adversário, procura estabelecer condições de paz.</p>
+
+        <h3>A seriedade das decisões</h3>
+
+        <p>A imagem reforça a necessidade de avaliar as consequências de uma decisão.</p>
+
+        <p>O rei não pode agir apenas por orgulho, impulso ou entusiasmo. Ele precisa compreender a realidade e as implicações de sua escolha.</p>
+
+        <p>Da mesma maneira, o discipulado exige uma decisão consciente.</p>
+
+        <h3>Reconhecer a dependência de Deus</h3>
+
+        <p>Existe uma diferença importante entre calcular o custo do discipulado e imaginar que conseguiremos cumpri-lo apenas por nossa própria capacidade.</p>
+
+        <p>A Bíblia ensina que dependemos da graça e do poder de Deus.</p>
+
+        <p>Jesus declarou em <strong>João 15:5</strong> que, sem Ele, nada podemos fazer.</p>
+
+        <p>Paulo ensina que Deus opera nos cristãos tanto o querer quanto o efetuar, segundo Sua boa vontade.</p>
+
+        <p><strong>Filipenses 2:12-13.</strong></p>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>MINISTÉRIO ATALAIA</span>
+        <span class="numero-pagina">10</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 11
+===================================== -->
+
+<article class="pagina esquerda">
+    <header class="pagina-cabecalho">
+        <span>Dependência do Senhor</span>
+        <span>João 15:5</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>A graça e o poder de Deus</h2>
+
+        <p>Avaliar o custo não significa confiar na força humana. Significa compreender a seriedade do compromisso e reconhecer a necessidade de depender continuamente do Senhor.</p>
+
+        <h3>Referências complementares</h3>
+
+        <ul>
+            <li>Provérbios 3:5-6 — Confiar no Senhor e não no próprio entendimento.</li>
+            <li>João 15:4-5 — Permanecer em Cristo.</li>
+            <li>1 Coríntios 15:10 — A graça de Deus operando em Paulo.</li>
+            <li>Filipenses 2:12-13 — Deus operando no cristão.</li>
+            <li>2 Coríntios 12:9-10 — O poder de Deus aperfeiçoado na fraqueza.</li>
+            <li>Efésios 6:10 — Fortalecer-se no Senhor e na força do Seu poder.</li>
+        </ul>
+
+        <div class="principio">
+            O discípulo precisa compreender o compromisso que assume e reconhecer que somente poderá perseverar dependendo da graça e do poder de Deus.
+        </div>
+
+        <h2>Quinto ensinamento: renunciar a tudo</h2>
+
+        <p><strong>Texto bíblico: Lucas 14:33.</strong></p>
+
+        <p>Jesus conclui Seu ensino declarando que aquele que não renuncia a tudo quanto possui não pode ser Seu discípulo.</p>
+
+        <p>Essa declaração não deve ser interpretada como uma ordem universal para que todos os cristãos abandonem seus bens materiais ou vivam sem qualquer propriedade.</p>
+
+        <p>O ensino trata da submissão de todas as áreas da vida ao senhorio de Cristo.</p>
+
+        <h3>O perigo de transformar os bens em senhores</h3>
+
+        <p>A Bíblia não ensina que possuir recursos materiais seja, por si só, pecado.</p>
+
+        <p>O problema está em permitir que o dinheiro, os bens e a segurança material ocupem o lugar de Deus.</p>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>ESCOLA BÍBLICA ATALAIA</span>
+        <span class="numero-pagina">11</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 12
+===================================== -->
+
+<article class="pagina direita">
+    <header class="pagina-cabecalho">
+        <span>Renúncia</span>
+        <span>Lucas 14:33</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>O lugar dos bens materiais</h2>
+
+        <p>Em <strong>Mateus 6:19-24</strong>, Jesus ensina sobre os tesouros na terra e no céu e declara que ninguém pode servir a dois senhores.</p>
+
+        <p>O dinheiro pode ser utilizado para o bem, para o sustento da família, para ajudar necessitados e para apoiar a obra de Deus. Entretanto, não pode se tornar o senhor do coração.</p>
+
+        <h3>Referências complementares</h3>
+
+        <ul>
+            <li>Mateus 6:19-24 — Os tesouros e a impossibilidade de servir a dois senhores.</li>
+            <li>Mateus 6:25-34 — A ansiedade e a prioridade do Reino de Deus.</li>
+            <li>Marcos 10:17-27 — O encontro de Jesus com o jovem rico.</li>
+            <li>Lucas 12:13-21 — A parábola do rico insensato.</li>
+            <li>1 Timóteo 6:6-10 — O perigo do amor ao dinheiro.</li>
+            <li>1 Timóteo 6:17-19 — A responsabilidade dos que possuem riquezas.</li>
+            <li>Hebreus 13:5 — Viver sem avareza e confiar em Deus.</li>
+        </ul>
+
+        <h3>O jovem rico</h3>
+
+        <p>Em <strong>Marcos 10:17-22</strong>, um homem se aproxima de Jesus perguntando sobre a vida eterna.</p>
+
+        <p>Ele demonstra interesse espiritual e afirma ter observado os mandamentos desde sua juventude.</p>
+
+        <p>Entretanto, quando Jesus o confronta com a necessidade de abrir mão de suas riquezas e segui-lo, aquele homem vai embora triste, porque possuía muitos bens.</p>
+
+        <p>O problema não era simplesmente possuir propriedades. O problema era que suas riquezas ocupavam um lugar que o impedia de responder ao chamado de Cristo.</p>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>MINISTÉRIO ATALAIA</span>
+        <span class="numero-pagina">12</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 13
+===================================== -->
+
+<article class="pagina esquerda">
+    <header class="pagina-cabecalho">
+        <span>O senhorio de Cristo</span>
+        <span>Renúncia</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>Renúncia em todas as áreas</h2>
+
+        <p>O episódio do jovem rico demonstra que qualquer coisa pode se tornar um obstáculo ao discipulado quando recebe prioridade superior à obediência a Jesus.</p>
+
+        <p>A renúncia não se limita ao dinheiro. O discípulo precisa submeter ao senhorio de Cristo:</p>
+
+        <ul>
+            <li>Seus planos e projetos pessoais.</li>
+            <li>Seus desejos e vontades.</li>
+            <li>Seus relacionamentos.</li>
+            <li>Seu tempo e suas prioridades.</li>
+            <li>Seu trabalho e seus recursos.</li>
+            <li>Seus hábitos e comportamentos.</li>
+            <li>Seus sonhos e expectativas.</li>
+        </ul>
+
+        <p>Isso não significa abandonar toda atividade pessoal. Significa conduzir cada área da existência de acordo com a vontade de Deus.</p>
+
+        <div class="principio">
+            Renunciar a tudo é reconhecer que nada pode ocupar o lugar de Cristo em nossa vida.
+        </div>
+
+        <h2>Sexto ensinamento: o discipulado e a graça</h2>
+
+        <p>É necessário estabelecer uma distinção doutrinária fundamental: o custo do discipulado não significa que a salvação possa ser comprada por sacrifícios humanos.</p>
+
+        <p>A Bíblia ensina claramente que somos salvos pela graça, mediante a fé, e não pelas obras.</p>
+
+        <p><strong>Efésios 2:8-9</strong> declara que a salvação é dom de Deus, não resultado das obras humanas, para que ninguém se glorie.</p>
+
+        <h3>A salvação é pela graça</h3>
+
+        <p>O ser humano não consegue conquistar a salvação por esforço próprio, boas obras, sofrimento ou sacrifícios.</p>
+
+        <p>A salvação é resultado da graça de Deus, recebida mediante a fé em Jesus Cristo.</p>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>ESCOLA BÍBLICA ATALAIA</span>
+        <span class="numero-pagina">13</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 14
+===================================== -->
+
+<article class="pagina direita">
+    <header class="pagina-cabecalho">
+        <span>Salvação pela graça</span>
+        <span>Efésios 2:8-10</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>Salvação e boas obras</h2>
+
+        <h3>Referências bíblicas</h3>
+
+        <ul>
+            <li>Romanos 3:23-24 — Todos pecaram e são justificados gratuitamente pela graça.</li>
+            <li>Romanos 5:1-2 — Justificação pela fé e acesso à graça.</li>
+            <li>Efésios 2:8-10 — Salvação pela graça e boas obras como resultado da nova vida.</li>
+            <li>Tito 3:4-7 — A salvação não acontece por obras de justiça praticadas por nós.</li>
+            <li>João 3:16-18 — A salvação oferecida por meio do Filho de Deus.</li>
+        </ul>
+
+        <h3>A obediência é fruto da fé verdadeira</h3>
+
+        <p>Embora as obras não sejam a causa da salvação, a fé verdadeira produz transformação e obediência.</p>
+
+        <p><strong>Tiago 2:17</strong> ensina que a fé, se não tiver obras, está morta em si mesma.</p>
+
+        <p>Isso não contradiz Efésios 2:8-10. Paulo ensina que não somos salvos pelas obras; Tiago demonstra que a fé genuína não permanece sem frutos.</p>
+
+        <p>As boas obras não compram a salvação. Elas evidenciam a transformação produzida pela graça de Deus.</p>
+
+        <h3>Referências complementares</h3>
+
+        <ul>
+            <li>João 14:15 — O amor a Cristo e a obediência aos Seus mandamentos.</li>
+            <li>João 15:1-8 — A permanência em Cristo e a produção de frutos.</li>
+            <li>Romanos 6:1-14 — A nova vida em Cristo e a rejeição ao pecado.</li>
+            <li>Gálatas 5:16-25 — O fruto do Espírito.</li>
+            <li>Tiago 2:14-26 — A relação entre fé e obras.</li>
+            <li>1 João 2:3-6 — Conhecer a Deus e guardar Seus mandamentos.</li>
+        </ul>
+
+        <div class="principio">
+            Não obedecemos para comprar o amor de Deus; obedecemos porque fomos alcançados por Sua graça e reconhecemos o senhorio de Jesus.
+        </div>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>MINISTÉRIO ATALAIA</span>
+        <span class="numero-pagina">14</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 15
+===================================== -->
+
+<article class="pagina esquerda">
+    <header class="pagina-cabecalho">
+        <span>Fidelidade</span>
+        <span>Perseguições</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>Sétimo ensinamento: fidelidade diante das perseguições</h2>
+
+        <p>O discipulado pode envolver oposição, rejeição e sofrimento.</p>
+
+        <p>Jesus nunca prometeu que todos os Seus seguidores seriam aceitos pelo mundo. Pelo contrário, ensinou que aqueles que permanecessem fiéis poderiam enfrentar perseguições.</p>
+
+        <h3>Não se envergonhar de Cristo</h3>
+
+        <p>Em <strong>Marcos 8:34-38</strong>, Jesus relaciona o discipulado à disposição de negar a si mesmo, tomar a cruz e não se envergonhar dEle e de Suas palavras.</p>
+
+        <p>O cristão precisa compreender que sua identidade não deve ser moldada pela aprovação das pessoas.</p>
+
+        <p>Em determinadas situações, permanecer fiel à Palavra poderá resultar em críticas, rejeição ou perda de oportunidades.</p>
+
+        <h3>A fidelidade em meio à oposição</h3>
+
+        <p>Os apóstolos enfrentaram ameaças e perseguições por anunciarem o Evangelho.</p>
+
+        <p>Em <strong>Atos 4:18-20</strong>, Pedro e João são proibidos de falar em nome de Jesus, mas afirmam que não poderiam deixar de falar daquilo que haviam visto e ouvido.</p>
+
+        <p>Em <strong>Atos 5:40-42</strong>, os apóstolos são açoitados e, mesmo assim, continuam ensinando e anunciando Jesus.</p>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>ESCOLA BÍBLICA ATALAIA</span>
+        <span class="numero-pagina">15</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 16
+===================================== -->
+
+<article class="pagina direita">
+    <header class="pagina-cabecalho">
+        <span>Perseverança na fé</span>
+        <span>Atos dos Apóstolos</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>Referências sobre perseguição</h2>
+
+        <ul>
+            <li>Mateus 5:10-12 — Bem-aventurados os perseguidos por causa da justiça.</li>
+            <li>João 15:18-21 — A oposição do mundo.</li>
+            <li>Atos 4:18-20 — A fidelidade dos apóstolos.</li>
+            <li>Atos 5:40-42 — A perseverança na pregação.</li>
+            <li>Romanos 8:35-39 — Nada pode separar os cristãos do amor de Deus em Cristo.</li>
+            <li>2 Timóteo 2:3 — Sofrer como bom soldado de Jesus Cristo.</li>
+            <li>1 Pedro 4:12-16 — Não se envergonhar de sofrer como cristão.</li>
+        </ul>
+
+        <div class="principio">
+            A aprovação humana não pode ser mais importante do que a fidelidade a Cristo.
+        </div>
+
+        <h2>Oitavo ensinamento: perseverar até o fim</h2>
+
+        <p>Compreender o custo do discipulado também significa reconhecer a importância da perseverança.</p>
+
+        <p>O cristianismo não é uma caminhada baseada apenas em decisões emocionais ou experiências isoladas. É uma vida de fé que precisa permanecer firme diante das circunstâncias.</p>
+
+        <h3>Permanecer em Cristo</h3>
+
+        <p>Jesus ensinou em <strong>João 15:4-5</strong> que Seus discípulos deveriam permanecer nEle, assim como os ramos permanecem ligados à videira.</p>
+
+        <p>A vida espiritual depende dessa comunhão contínua.</p>
+
+        <p>Não basta ter começado a caminhar com Cristo; é necessário continuar dependendo dEle.</p>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>MINISTÉRIO ATALAIA</span>
+        <span class="numero-pagina">16</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 17
+===================================== -->
+
+<article class="pagina esquerda">
+    <header class="pagina-cabecalho">
+        <span>Perseverança cristã</span>
+        <span>Hebreus 12</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>A perseverança depende de Deus</h2>
+
+        <p>Perseverar não significa confiar exclusivamente na força de vontade.</p>
+
+        <p>O cristão depende da graça de Deus, da ação do Espírito Santo, da Palavra e da comunhão com outros irmãos.</p>
+
+        <h3>Referências complementares</h3>
+
+        <ul>
+            <li>João 10:27-29 — As ovelhas de Cristo ouvem Sua voz e o seguem.</li>
+            <li>Romanos 8:31-39 — A segurança do amor de Deus em Cristo.</li>
+            <li>Filipenses 1:6 — Deus aperfeiçoará a boa obra que começou.</li>
+            <li>Colossenses 1:21-23 — Permanecer firme e fundamentado na fé.</li>
+            <li>Hebreus 3:12-14 — A importância de permanecer firme até o fim.</li>
+            <li>Hebreus 10:35-39 — Não retroceder.</li>
+            <li>Hebreus 12:1-3 — Correr com perseverança.</li>
+            <li>Apocalipse 2:10 — Ser fiel até a morte.</li>
+        </ul>
+
+        <h3>Uma caminhada diária</h3>
+
+        <p>Em Lucas 9:23, Jesus apresenta a expressão “cada dia”.</p>
+
+        <p>Essa expressão destaca que a decisão de seguir Cristo precisa ser vivida continuamente.</p>
+
+        <p>O discípulo precisa escolher diariamente obedecer, perdoar, servir, amar, resistir ao pecado e permanecer fiel à Palavra.</p>
+
+        <div class="principio">
+            O discipulado não é apenas uma decisão do passado; é um compromisso que se manifesta na caminhada diária.
+        </div>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>ESCOLA BÍBLICA ATALAIA</span>
+        <span class="numero-pagina">17</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 18
+===================================== -->
+
+<article class="pagina direita">
+    <header class="pagina-cabecalho">
+        <span>Esclarecimentos doutrinários</span>
+        <span>O que não significa</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>O que o custo do discipulado não significa</h2>
+
+        <h3>Não significa comprar a salvação</h3>
+
+        <p>Nenhum sacrifício humano pode comprar o perdão dos pecados ou garantir a vida eterna. A salvação é pela graça, mediante a fé em Jesus Cristo.</p>
+
+        <p class="referencia">Efésios 2:8-9.</p>
+
+        <h3>Não significa abandonar irresponsavelmente a família</h3>
+
+        <p>Jesus ensina que deve estar acima de todos os relacionamentos, mas a Bíblia também ordena que cuidemos de nossos familiares.</p>
+
+        <p class="referencia">1 Timóteo 5:8.</p>
+
+        <h3>Não significa que possuir bens seja pecado</h3>
+
+        <p>A Bíblia condena a avareza e o amor ao dinheiro, não a existência de recursos materiais em si.</p>
+
+        <p class="referencia">1 Timóteo 6:17-19.</p>
+
+        <h3>Não significa procurar sofrimento</h3>
+
+        <p>O cristão não deve buscar sofrimento desnecessário para demonstrar espiritualidade. Entretanto, deve permanecer fiel quando enfrentar dificuldades por causa de Cristo.</p>
+
+        <p class="referencia">1 Pedro 4:15-16.</p>
+
+        <h3>Não significa depender apenas da força humana</h3>
+
+        <p>A perseverança cristã acontece pela graça e pelo poder de Deus.</p>
+
+        <p class="referencia">Filipenses 2:12-13; Efésios 6:10.</p>
+
+        <h3>Não significa uma vida sem alegria</h3>
+
+        <p>Jesus ensina que há alegria em permanecer em Seu amor e obedecer aos Seus mandamentos.</p>
+
+        <p class="referencia">João 15:9-11; João 10:10.</p>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>MINISTÉRIO ATALAIA</span>
+        <span class="numero-pagina">18</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 19
+===================================== -->
+
+<article class="pagina esquerda">
+    <header class="pagina-cabecalho">
+        <span>Exemplos bíblicos</span>
+        <span>Testemunhos</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>Exemplos diante do custo do discipulado</h2>
+
+        <h3>O jovem rico</h3>
+
+        <p><strong>Marcos 10:17-27.</strong></p>
+
+        <p>O jovem rico demonstrava interesse pela vida eterna, mas encontrou dificuldade quando Jesus o confrontou com aquilo que dominava seu coração.</p>
+
+        <p>Ele foi embora triste porque possuía muitos bens.</p>
+
+        <div class="principio">Lição: algo pode se tornar um obstáculo ao discipulado quando recebe prioridade superior a Cristo.</div>
+
+        <h3>Zaqueu</h3>
+
+        <p><strong>Lucas 19:1-10.</strong></p>
+
+        <p>Zaqueu era chefe dos publicanos e possuía riquezas. Ao receber Jesus, demonstrou disposição para corrigir injustiças e repartir seus bens.</p>
+
+        <p>Sua atitude evidencia que o encontro com Cristo pode produzir mudanças concretas na maneira como lidamos com o dinheiro e com o próximo.</p>
+
+        <div class="principio">Lição: a transformação espiritual alcança também nossas atitudes e responsabilidades.</div>
+
+        <h3>Paulo</h3>
+
+        <p><strong>Filipenses 3:4-11.</strong></p>
+
+        <p>Paulo apresenta seu antigo histórico religioso e afirma que passou a considerar tudo como perda diante da excelência do conhecimento de Cristo.</p>
+
+        <p>Ele não estava ensinando que todas as coisas materiais são necessariamente más. Estava declarando que nada poderia ser comparado ao valor de conhecer Jesus.</p>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>ESCOLA BÍBLICA ATALAIA</span>
+        <span class="numero-pagina">19</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 20
+===================================== -->
+
+<article class="pagina direita">
+    <header class="pagina-cabecalho">
+        <span>Exemplos de fidelidade</span>
+        <span>Antigo e Novo Testamento</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>Outros exemplos de compromisso</h2>
+
+        <h3>Os apóstolos</h3>
+
+        <p><strong>Atos 4:18-20; 5:40-42.</strong></p>
+
+        <p>Os apóstolos foram ameaçados e perseguidos, mas continuaram anunciando o Evangelho.</p>
+
+        <div class="principio">Lição: a fidelidade a Cristo deve permanecer mesmo quando existe oposição.</div>
+
+        <h3>Moisés</h3>
+
+        <p><strong>Hebreus 11:24-27.</strong></p>
+
+        <p>Moisés recusou ser chamado filho da filha de Faraó e preferiu identificar-se com o povo de Deus, considerando o sofrimento por causa de Cristo superior aos tesouros do Egito.</p>
+
+        <div class="principio">Lição: a fidelidade a Deus pode exigir abrir mão de privilégios e vantagens temporárias.</div>
+
+        <h3>Daniel</h3>
+
+        <p><strong>Daniel 6:1-23.</strong></p>
+
+        <p>Daniel continuou orando ao seu Deus, mesmo sabendo que sua prática poderia levá-lo à cova dos leões.</p>
+
+        <div class="principio">Lição: a comunhão com Deus não deve ser abandonada por medo das consequências.</div>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>MINISTÉRIO ATALAIA</span>
+        <span class="numero-pagina">20</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 21
+===================================== -->
+
+<article class="pagina esquerda">
+    <header class="pagina-cabecalho">
+        <span>Aplicação prática</span>
+        <span>Exame pessoal</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>Como avaliar meu compromisso?</h2>
+
+        <p>O ensino de Lucas 14 não foi apresentado apenas para ser admirado intelectualmente. Ele exige reflexão e resposta.</p>
+
+        <p>Cada discípulo precisa examinar sua vida diante da Palavra.</p>
+
+        <h3>Avalie suas prioridades</h3>
+
+        <ul>
+            <li>Cristo ocupa o primeiro lugar em minhas decisões?</li>
+            <li>Tenho permitido que interesses pessoais se tornem mais importantes do que obedecer a Deus?</li>
+            <li>Minha família, meu trabalho e meus projetos estão submetidos aos princípios bíblicos?</li>
+        </ul>
+
+        <p><strong>Referências:</strong> Mateus 6:33; Colossenses 3:1-4; Mateus 22:37-40.</p>
+
+        <h3>Avalie sua disposição para renunciar</h3>
+
+        <ul>
+            <li>Existe algum hábito que preciso abandonar?</li>
+            <li>Tenho resistido a uma orientação clara das Escrituras?</li>
+            <li>Estou disposto a corrigir atitudes que desagradam a Deus?</li>
+            <li>Tenho colocado minha vontade acima da vontade do Senhor?</li>
+        </ul>
+
+        <p><strong>Referências:</strong> Lucas 9:23; Romanos 12:1-2; Efésios 4:22-24; Colossenses 3:5-10.</p>
+
+        <h3>Avalie sua perseverança</h3>
+
+        <ul>
+            <li>Continuo fiel quando enfrento dificuldades?</li>
+            <li>Minha fé depende exclusivamente de momentos favoráveis?</li>
+            <li>Tenho cultivado uma vida de oração e leitura bíblica?</li>
+            <li>Permaneço em comunhão com Cristo?</li>
+        </ul>
+
+        <p><strong>Referências:</strong> João 15:4-8; Hebreus 10:35-39; Colossenses 1:21-23.</p>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>ESCOLA BÍBLICA ATALAIA</span>
+        <span class="numero-pagina">21</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 22
+===================================== -->
+
+<article class="pagina direita">
+    <header class="pagina-cabecalho">
+        <span>Aplicação e síntese</span>
+        <span>Consagração</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>Avalie o uso dos seus recursos</h2>
+
+        <ul>
+            <li>Tenho administrado meus recursos com responsabilidade?</li>
+            <li>O dinheiro controla minhas decisões?</li>
+            <li>Sou generoso e sensível às necessidades do próximo?</li>
+            <li>Utilizo aquilo que possuo para honrar a Deus?</li>
+        </ul>
+
+        <p><strong>Referências:</strong> Mateus 6:19-24; Lucas 12:15-21; 2 Coríntios 9:6-8; 1 Timóteo 6:17-19.</p>
+
+        <h2>Síntese doutrinária</h2>
+
+        <p>O ensino de Jesus em Lucas 14:25-33 apresenta o discipulado como um compromisso sério, consciente e permanente.</p>
+
+        <ol>
+            <li>Jesus deve ocupar o primeiro lugar acima de qualquer relacionamento humano.</li>
+            <li>Tomar a cruz significa permanecer fiel a Cristo, mesmo diante do sofrimento.</li>
+            <li>O discipulado exige avaliação consciente e não pode depender apenas de entusiasmo.</li>
+            <li>A construção da torre ensina a importância de compreender as exigências do compromisso.</li>
+            <li>A ilustração do rei ensina a necessidade de avaliar cuidadosamente as consequências de uma decisão.</li>
+            <li>Renunciar a tudo significa submeter todas as áreas da vida ao senhorio de Cristo.</li>
+            <li>A salvação é recebida pela graça, e não conquistada por sacrifícios humanos.</li>
+            <li>A fé verdadeira produz obediência e transformação.</li>
+            <li>A perseverança é indispensável na caminhada cristã.</li>
+            <li>O discípulo depende continuamente da graça e do poder de Deus.</li>
+        </ol>
+
+        <div class="destaque">
+            <strong>Verdade central:</strong> seguir a Cristo significa reconhecer que Ele tem autoridade sobre toda a nossa vida. Nada pode ocupar o lugar que pertence ao Senhor.
+        </div>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>MINISTÉRIO ATALAIA</span>
+        <span class="numero-pagina">22</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 23
+===================================== -->
+
+<article class="pagina esquerda">
+    <header class="pagina-cabecalho">
+        <span>Referências bíblicas</span>
+        <span>Estudo complementar</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>Referências para estudo complementar</h2>
+
+        <p>Os textos a seguir ampliam a compreensão sobre o custo do discipulado e podem ser utilizados para leitura individual, estudo em grupo e aprofundamento doutrinário.</p>
+
+        <h3>O chamado de Jesus</h3>
+        <p>Mateus 4:18-22; Marcos 1:16-20; Lucas 5:1-11.</p>
+
+        <h3>A prioridade de Cristo</h3>
+        <p>Mateus 10:34-39; Lucas 14:26; Colossenses 1:15-18.</p>
+
+        <h3>Negar a si mesmo</h3>
+        <p>Lucas 9:23-26; Mateus 16:24-26; Marcos 8:34-38.</p>
+
+        <h3>Tomar a cruz</h3>
+        <p>Lucas 14:27; Gálatas 2:20; 1 Pedro 2:20-23.</p>
+
+        <h3>Calcular o custo</h3>
+        <p>Lucas 14:28-32; Provérbios 24:3-4.</p>
+
+        <h3>Renúncia material</h3>
+        <p>Mateus 6:19-24; Marcos 10:17-27; Lucas 12:13-21.</p>
+
+        <h3>Salvação pela graça</h3>
+        <p>Romanos 3:23-24; Efésios 2:8-10; Tito 3:4-7.</p>
+
+        <h3>Fé e obediência</h3>
+        <p>João 14:15; Tiago 2:14-26; 1 João 2:3-6.</p>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>ESCOLA BÍBLICA ATALAIA</span>
+        <span class="numero-pagina">23</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 24
+===================================== -->
+
+<article class="pagina direita">
+    <header class="pagina-cabecalho">
+        <span>Referências bíblicas</span>
+        <span>Continuação</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>Outras referências complementares</h2>
+
+        <h3>Perseverança</h3>
+        <p>João 15:4-8; Hebreus 10:35-39; Hebreus 12:1-3.</p>
+
+        <h3>Perseguição</h3>
+        <p>Mateus 5:10-12; João 15:18-21; 2 Timóteo 3:12.</p>
+
+        <h3>Dependência de Deus</h3>
+        <p>João 15:5; Filipenses 2:12-13; Efésios 6:10.</p>
+
+        <h3>Vida de consagração</h3>
+        <p>Romanos 12:1-2; Colossenses 3:1-17; 1 Pedro 1:13-16.</p>
+
+        <h2>Desafio espiritual — sete dias</h2>
+
+        <p>Durante os próximos sete dias, separe um momento para oração, leitura bíblica e reflexão sobre o custo de seguir a Cristo.</p>
+
+        <h3>Dia 1 — Cristo em primeiro lugar</h3>
+        <p>Leia Mateus 10:34-39. Reflita sobre a prioridade de Jesus em seus relacionamentos.</p>
+
+        <h3>Dia 2 — Negar a si mesmo</h3>
+        <p>Leia Lucas 9:23-26. Identifique uma área em que precisa submeter sua vontade à vontade de Deus.</p>
+
+        <h3>Dia 3 — A cruz e a fidelidade</h3>
+        <p>Leia Gálatas 2:20. Reflita sobre o significado de viver para Cristo.</p>
+
+        <h3>Dia 4 — O perigo das riquezas</h3>
+        <p>Leia Marcos 10:17-27. Examine se alguma coisa material está ocupando o lugar de Deus.</p>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>MINISTÉRIO ATALAIA</span>
+        <span class="numero-pagina">24</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 25
+===================================== -->
+
+<article class="pagina esquerda">
+    <header class="pagina-cabecalho">
+        <span>Desafio espiritual</span>
+        <span>Consagração diária</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>Desafio espiritual — continuação</h2>
+
+        <h3>Dia 5 — A perseverança</h3>
+        <p>Leia Hebreus 12:1-3. Ore pedindo forças para continuar firme na caminhada cristã.</p>
+
+        <h3>Dia 6 — A obediência</h3>
+        <p>Leia João 14:15-21. Identifique uma atitude prática de obediência que precisa desenvolver.</p>
+
+        <h3>Dia 7 — Uma vida consagrada</h3>
+        <p>Leia Romanos 12:1-2. Apresente sua vida ao Senhor e renove seu compromisso de viver segundo Sua vontade.</p>
+
+        <h2>Questões para reflexão</h2>
+
+        <ol>
+            <li>Por que Jesus ensinou sobre o custo do discipulado diante de uma grande multidão?</li>
+            <li>O que significa amar Jesus acima dos familiares?</li>
+            <li>Como podemos colocar Cristo em primeiro lugar sem negligenciar nossas responsabilidades familiares?</li>
+            <li>Qual é o significado bíblico de tomar a própria cruz?</li>
+            <li>Por que não devemos confundir qualquer dificuldade da vida com a cruz do discipulado?</li>
+            <li>O que a parábola da construção da torre ensina?</li>
+            <li>Qual é a relação entre o custo do discipulado e a perseverança?</li>
+            <li>O que significa renunciar a tudo quanto possuímos?</li>
+            <li>Por que o jovem rico não conseguiu responder positivamente ao chamado de Jesus?</li>
+            <li>Qual é a diferença entre salvação pela graça e obediência como fruto da fé?</li>
+            <li>Como o cristão deve reagir quando precisa escolher entre a aprovação das pessoas e a fidelidade à Palavra?</li>
+            <li>Que áreas da vida precisam ser submetidas novamente ao senhorio de Cristo?</li>
+        </ol>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>ESCOLA BÍBLICA ATALAIA</span>
+        <span class="numero-pagina">25</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 26
+===================================== -->
+
+<article class="pagina direita">
+    <header class="pagina-cabecalho">
+        <span>Conclusão</span>
+        <span>O discipulado verdadeiro</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>Conclusão</h2>
+
+        <p>Jesus não chamou pessoas para uma caminhada superficial. Ele chamou discípulos para uma vida de compromisso, obediência e fidelidade.</p>
+
+        <p>Em Lucas 14:25-33, o Senhor ensina que ninguém deve iniciar uma construção sem avaliar seu custo. Da mesma maneira, ninguém deve tratar o discipulado como uma decisão sem consequências.</p>
+
+        <p>Seguir a Cristo significa colocá-lo acima de todos os relacionamentos, negar a própria vontade quando ela se opõe à vontade de Deus, tomar a cruz e renunciar a tudo aquilo que disputa o primeiro lugar no coração.</p>
+
+        <p>Isso não significa conquistar a salvação por sacrifícios. A salvação continua sendo um presente da graça de Deus.</p>
+
+        <p>Entretanto, aquele que foi alcançado por essa graça é chamado a viver uma nova vida, demonstrando fé, obediência e perseverança.</p>
+
+        <p>O discípulo não é aquele que nunca enfrenta dificuldades, mas aquele que permanece firmado em Cristo.</p>
+
+        <div class="destaque">
+            <p><strong>A pergunta final desta lição não é simplesmente se desejamos seguir Jesus, mas se compreendemos que Ele tem direito sobre toda a nossa vida.</strong></p>
+        </div>
+
+        <p>Não podemos querer os benefícios de Cristo e rejeitar Seu senhorio. Segui-lo é reconhecer que Ele é digno de nossa confiança, obediência e entrega.</p>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>MINISTÉRIO ATALAIA</span>
+        <span class="numero-pagina">26</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 27
+===================================== -->
+
+<article class="pagina esquerda">
+    <header class="pagina-cabecalho">
+        <span>Oração final</span>
+        <span>Consagração</span>
+    </header>
+
+    <div class="pagina-conteudo">
+        <h2>Oração final</h2>
+
+        <p>Senhor nosso Deus e Pai,</p>
+
+        <p>Agradecemos pela Tua Palavra e pelo ensino de Jesus sobre o verdadeiro significado do discipulado.</p>
+
+        <p>Perdoa-nos pelas vezes em que colocamos nossos interesses, desejos e preocupações acima da Tua vontade. Ensina-nos a amar a Cristo acima de todas as coisas e a viver de maneira digna do chamado que recebemos.</p>
+
+        <p>Dá-nos coragem para negar a nós mesmos, tomar a nossa cruz e permanecer fiéis mesmo diante das dificuldades. Livra-nos de uma fé superficial, baseada apenas em emoções ou interesses passageiros.</p>
+
+        <p>Ajuda-nos a compreender que tudo o que temos pertence a Ti e que nossa vida deve estar submetida ao senhorio de Jesus.</p>
+
+        <p>Que o Teu Espírito Santo nos fortaleça para obedecer à Tua Palavra, perseverar na fé e produzir frutos que glorifiquem o Teu nome.</p>
+
+        <p>Que sejamos discípulos verdadeiros, conscientes do compromisso que assumimos e dependentes da Tua graça em cada etapa da caminhada.</p>
+
+        <p>Em nome de Jesus Cristo.</p>
+
+        <p><strong>Amém.</strong></p>
+
+        <div class="linha"></div>
+
+        <p class="centro"><strong>MINISTÉRIO ATALAIA</strong></p>
+        <p class="centro pequeno">Proclamando a Verdade. Formando Discípulos.</p>
+    </div>
+
+    <footer class="pagina-rodape">
+        <span>ESCOLA BÍBLICA ATALAIA</span>
+        <span class="numero-pagina">27</span>
+    </footer>
+</article>
+
+<!-- =====================================
+     PÁGINA 28 — CONTRACAPA
+===================================== -->
+
+<article class="pagina direita capa">
+    <div class="selo">ESCOLA BÍBLICA ATALAIA</div>
+
+    <div class="linha"></div>
+
+    <h1>O DISCIPULADO<br>É UMA CAMINHADA</h1>
+
+    <div class="linha"></div>
+
+    <p class="capa-subtitulo">
+        Uma vida de fé, renúncia,<br>
+        obediência e perseverança.
+    </p>
+
+    <p class="capa-versiculo">
+        “Se alguém quiser vir após mim, negue-se a si mesmo, e tome cada dia a sua cruz, e siga-me.”
+        <br><strong>Lucas 9:23</strong>
+    </p>
+
+    <div class="credito-capa">
+        MINISTÉRIO ATALAIA
+        <br><br>
+        CURSO 2 • O PREÇO DO DISCIPULADO
+    </div>
+</article>
+
+</div>
+</main>
+
+<footer class="controles">
+
+    <div class="grupo-controles">
+        <button class="controle" id="anterior" type="button">
+            ← Anterior
+        </button>
+
+        <span class="indicador" id="indicador" aria-live="polite">
+            Páginas 01–02
+        </span>
+
+        <button class="controle" id="proximo" type="button">
+            Próximo →
+        </button>
+    </div>
+
+    <div class="grupo-controles">
+        <button class="controle" id="primeira" type="button">
+            Início
+        </button>
+
+        <button class="controle" id="ultima" type="button">
+            Fim
+        </button>
+    </div>
+
+</footer>
+
+<div class="progresso-area">
+    <div class="progresso" id="progresso"></div>
+</div>
+
+</div>
+
+<script>
+"use strict";
+
+/* =====================================
+   CONTROLE DO FLIPBOOK
+===================================== */
+
+const paginas = Array.from(
+    document.querySelectorAll(".pagina")
+);
+
+const botaoAnterior = document.getElementById("anterior");
+const botaoProximo = document.getElementById("proximo");
+const botaoPrimeira = document.getElementById("primeira");
+const botaoUltima = document.getElementById("ultima");
+
+const indicador = document.getElementById("indicador");
+const progresso = document.getElementById("progresso");
+
+const botaoTelaCheia = document.getElementById("telaCheia");
+const botaoImprimir = document.getElementById("imprimir");
+
+let paginaAtual = 0;
+
+function ehMobile() {
+    return window.matchMedia("(max-width: 850px)").matches;
+}
+
+function quantidadePorVisualizacao() {
+    return ehMobile() ? 1 : 2;
+}
+
+function atualizarLivro() {
+
+    const quantidade = quantidadePorVisualizacao();
+
+    const inicio = Math.floor(
+        paginaAtual / quantidade
+    ) * quantidade;
+
+    const fim = Math.min(
+        inicio + quantidade,
+        paginas.length
+    );
+
+    paginas.forEach(function(pagina, indice) {
+
+        pagina.classList.remove("visivel");
+
+        pagina.classList.remove("esquerda");
+        pagina.classList.remove("direita");
+
+        if (indice >= inicio && indice < fim) {
+
+            pagina.classList.add("visivel");
+
+            if (quantidade === 2) {
+
+                pagina.classList.add(
+                    indice % 2 === 0 ? "esquerda" : "direita"
+                );
+
+            } else {
+
+                pagina.classList.add("esquerda");
+
+            }
+
+        }
+
+        const conteudo = pagina.querySelector(".pagina-conteudo");
+
+        if (conteudo) {
+            conteudo.scrollTop = 0;
+        }
+
+    });
+
+    const primeiraPagina = inicio + 1;
+    const ultimaPagina = fim;
+
+    indicador.textContent =
+        "Páginas " +
+        String(primeiraPagina).padStart(2, "0") +
+        "–" +
+        String(ultimaPagina).padStart(2, "0");
+
+    const totalEtapas = Math.ceil(
+        paginas.length / quantidade
+    );
+
+    const etapaAtual = Math.floor(
+        paginaAtual / quantidade
+    ) + 1;
+
+    progresso.style.width =
+        (etapaAtual / totalEtapas * 100) + "%";
+
+    botaoAnterior.disabled = inicio === 0;
+
+    botaoProximo.disabled = fim >= paginas.length;
+
+    botaoPrimeira.disabled = inicio === 0;
+
+    botaoUltima.disabled = fim >= paginas.length;
+
+}
+
+function avancar() {
+
+    const quantidade = quantidadePorVisualizacao();
+
+    const proxima = Math.floor(
+        paginaAtual / quantidade
+    ) * quantidade + quantidade;
+
+    if (proxima < paginas.length) {
+        paginaAtual = proxima;
+        atualizarLivro();
+    }
+
+}
+
+function voltar() {
+
+    const quantidade = quantidadePorVisualizacao();
+
+    const anterior = Math.floor(
+        paginaAtual / quantidade
+    ) * quantidade - quantidade;
+
+    if (anterior >= 0) {
+        paginaAtual = anterior;
+        atualizarLivro();
+    }
+
+}
+
+function irParaInicio() {
+
+    paginaAtual = 0;
+    atualizarLivro();
+
+}
+
+function irParaFim() {
+
+    const quantidade = quantidadePorVisualizacao();
+
+    paginaAtual =
+        Math.floor((paginas.length - 1) / quantidade) * quantidade;
+
+    atualizarLivro();
+
+}
+
+
+/* =====================================
+   EVENTOS DOS BOTÕES
+===================================== */
+
+botaoAnterior.addEventListener("click", voltar);
+
+botaoProximo.addEventListener("click", avancar);
+
+botaoPrimeira.addEventListener("click", irParaInicio);
+
+botaoUltima.addEventListener("click", irParaFim);
+
+
+/* =====================================
+   NAVEGAÇÃO PELO TECLADO
+===================================== */
+
+document.addEventListener("keydown", function(event) {
+
+    const elemento = event.target;
+
+    if (
+        elemento.matches("input, textarea, select") ||
+        elemento.isContentEditable
+    ) {
+        return;
+    }
+
+    switch (event.key) {
+
+        case "ArrowRight":
+        case " ":
+            event.preventDefault();
+            avancar();
+            break;
+
+        case "ArrowLeft":
+            event.preventDefault();
+            voltar();
+            break;
+
+        case "Home":
+            event.preventDefault();
+            irParaInicio();
+            break;
+
+        case "End":
+            event.preventDefault();
+            irParaFim();
+            break;
+
+        case "Escape":
+            if (document.fullscreenElement) {
+                document.exitFullscreen();
+            }
+            break;
+
+    }
+
+});
+
+
+/* =====================================
+   TELA CHEIA
+===================================== */
+
+botaoTelaCheia.addEventListener("click", async function() {
+
+    try {
+
+        if (!document.fullscreenElement) {
+
+            await document.documentElement.requestFullscreen();
+
+        } else {
+
+            await document.exitFullscreen();
+
+        }
+
+    } catch (erro) {
+
+        alert("Não foi possível ativar a tela cheia.");
+
+    }
+
+});
+
+document.addEventListener("fullscreenchange", function() {
+
+    botaoTelaCheia.textContent =
+        document.fullscreenElement
+            ? "Sair da tela cheia"
+            : "Tela cheia";
+
+});
+
+
+/* =====================================
+   IMPRESSÃO
+===================================== */
+
+botaoImprimir.addEventListener("click", function() {
+
+    window.print();
+
+});
+
+
+/* =====================================
+   AJUSTE RESPONSIVO
+===================================== */
+
+let larguraAnterior = window.innerWidth;
+
+window.addEventListener("resize", function() {
+
+    if (Math.abs(window.innerWidth - larguraAnterior) > 30) {
+
+        larguraAnterior = window.innerWidth;
+
+        atualizarLivro();
+
+    }
+
+});
+
+
+/* =====================================
+   INICIALIZAÇÃO
+===================================== */
+
+atualizarLivro();
+
+console.log("Flipbook Ministério Atalaia carregado.");
+console.log("Total de páginas:", paginas.length);
+
+</script>
+
+</body>
+</html>

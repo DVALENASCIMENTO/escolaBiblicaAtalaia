@@ -1,0 +1,1626 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08172b">
+
+<title>Lição 1 — O Chamado de Jesus | Escola Bíblica Atalaia</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #08172b;
+    --navy2: #102642;
+    --gold: #b99a60;
+    --gold-light: #d9c18f;
+    --paper: #f5eedf;
+    --paper2: #eee3ce;
+    --ink: #28251f;
+    --muted: #716b5e;
+    --line: rgba(139,111,64,.35);
+    --shadow: 0 18px 55px rgba(0,0,0,.35);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at 50% 20%, #1a3553 0%, transparent 55%),
+        linear-gradient(135deg, #061225, #10243b 55%, #061225);
+    font-family: Inter, sans-serif;
+}
+
+button { font: inherit; }
+
+.apresentacao {
+    text-align: center;
+    padding: 34px 18px 24px;
+}
+
+.apresentacao .marca {
+    color: var(--gold-light);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .25em;
+    margin-bottom: 12px;
+}
+
+.apresentacao h1 {
+    font: 600 clamp(1.7rem, 4vw, 2.8rem) "Cormorant Garamond", serif;
+    margin: 0;
+    color: #fff5df;
+}
+
+.apresentacao h2 {
+    font: 500 clamp(1.1rem, 2.5vw, 1.6rem) "Cormorant Garamond", serif;
+    color: var(--gold-light);
+    margin: 8px 0;
+}
+
+.apresentacao p {
+    font-size: .78rem;
+    color: #c5ced9;
+    letter-spacing: .06em;
+}
+
+.linha-dourada {
+    width: 95px;
+    height: 1px;
+    background: var(--gold);
+    margin: 20px auto;
+}
+
+.controles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 16px 24px;
+}
+
+.controles button {
+    border: 1px solid rgba(217,193,143,.55);
+    background: rgba(8,23,43,.8);
+    color: #f5ead4;
+    padding: 10px 18px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.controles button:hover:not(:disabled) {
+    background: #b99a60;
+    color: #101c2a;
+}
+
+.controles button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+#indicador {
+    color: #e4d6b9;
+    font-size: .8rem;
+    min-width: 115px;
+    text-align: center;
+}
+
+.livro-area {
+    width: min(1180px, 96%);
+    margin: 0 auto 30px;
+    perspective: 1800px;
+}
+
+.livro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    align-items: stretch;
+    filter: drop-shadow(0 22px 30px rgba(0,0,0,.28));
+}
+
+.pagina {
+    position: relative;
+    min-width: 0;
+    min-height: 720px;
+    padding: 48px 46px 60px;
+    color: var(--ink);
+    background:
+        radial-gradient(ellipse at 15% 10%, rgba(255,255,255,.55), transparent 55%),
+        linear-gradient(135deg, #f8f2e6, var(--paper) 55%, #eee4d2);
+    border: 1px solid rgba(135,108,66,.28);
+    overflow: hidden;
+    animation: entrada .35s ease;
+}
+
+.pagina:first-child {
+    border-radius: 5px 0 0 5px;
+    box-shadow: inset -12px 0 22px -22px #5d4a2f;
+}
+
+.pagina:last-child {
+    border-radius: 0 5px 5px 0;
+    box-shadow: inset 12px 0 22px -22px #5d4a2f;
+}
+
+@keyframes entrada {
+    from { opacity: .55; transform: rotateY(2deg); }
+    to { opacity: 1; transform: rotateY(0); }
+}
+
+.pagina::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(174,145,95,.13);
+    pointer-events: none;
+}
+
+.cabecalho-pagina {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+    color: #8b744c;
+    font-size: .57rem;
+    font-weight: 700;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.conteudo-pagina {
+    position: relative;
+    z-index: 1;
+    padding: 22px 0 15px;
+    font: 400 15px/1.8 Inter, sans-serif;
+    overflow-wrap: anywhere;
+}
+
+.conteudo-pagina h1,
+.conteudo-pagina h2,
+.conteudo-pagina h3,
+.conteudo-pagina h4 {
+    font-family: "Cormorant Garamond", serif;
+    color: #263a4c;
+    line-height: 1.15;
+}
+
+.conteudo-pagina h1 {
+    font-size: 2.1rem;
+    text-align: center;
+}
+
+.conteudo-pagina h2 {
+    font-size: 1.65rem;
+    margin: 25px 0 12px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+}
+
+.conteudo-pagina h3 {
+    font-size: 1.35rem;
+    margin: 23px 0 8px;
+}
+
+.conteudo-pagina h4 {
+    font-size: 1.15rem;
+    margin: 18px 0 7px;
+}
+
+.conteudo-pagina p { margin: 10px 0; }
+
+.conteudo-pagina ul,
+.conteudo-pagina ol {
+    padding-left: 24px;
+    margin: 10px 0 16px;
+}
+
+.conteudo-pagina li { margin: 5px 0; }
+
+.conteudo-pagina blockquote {
+    margin: 20px 0;
+    padding: 16px 20px;
+    background: rgba(185,154,96,.12);
+    border-left: 3px solid var(--gold);
+    color: #4a402f;
+    font: italic 500 1.22rem/1.55 "Cormorant Garamond", serif;
+}
+
+.conteudo-pagina strong { color: #34465a; }
+
+.conteudo-pagina a.referencia {
+    color: #80612c;
+    text-decoration: underline;
+    text-decoration-color: rgba(185,154,96,.55);
+    text-underline-offset: 3px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.conteudo-pagina a.referencia:hover { color: #a16d1f; }
+
+.destaque {
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,.35);
+    padding: 16px 18px;
+    margin: 18px 0;
+}
+
+.capa {
+    min-height: 560px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.capa .sigla {
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+    color: #927443;
+}
+
+.capa h1 {
+    font-size: 2.8rem;
+    margin: 25px 0 8px;
+}
+
+.capa h2 {
+    border: 0;
+    font-size: 1.55rem;
+}
+
+.capa .versiculo {
+    margin: 32px auto;
+    max-width: 390px;
+}
+
+.capa .versiculo blockquote { text-align: center; }
+
+.rodape-pagina {
+    position: absolute;
+    bottom: 20px;
+    left: 46px;
+    right: 46px;
+    border-top: 1px solid var(--line);
+    padding-top: 9px;
+    display: flex;
+    justify-content: space-between;
+    color: #927f5d;
+    font-size: .62rem;
+    letter-spacing: .08em;
+}
+
+.pagina-vazia { visibility: hidden; }
+
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: .83rem;
+}
+
+.tabela th,
+.tabela td {
+    padding: 9px;
+    text-align: left;
+    border: 1px solid var(--line);
+    vertical-align: top;
+}
+
+.tabela th {
+    color: #65502f;
+    background: rgba(185,154,96,.16);
+}
+
+.quiz-item {
+    padding: 15px;
+    margin: 16px 0;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,.28);
+}
+
+.quiz-item p { font-weight: 600; }
+
+.quiz-item label {
+    display: block;
+    cursor: pointer;
+    padding: 5px 0;
+}
+
+.quiz-item input { accent-color: #9a7944; }
+
+#resultadoQuiz {
+    padding: 15px;
+    margin-top: 18px;
+    background: rgba(185,154,96,.15);
+    border: 1px solid var(--line);
+    display: none;
+}
+
+.desafio-item {
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.desafio-item label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.desafio-item input { accent-color: #9a7944; }
+
+.progresso {
+    height: 8px;
+    background: #ded2bc;
+    margin: 12px 0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progresso div {
+    height: 100%;
+    width: 0;
+    background: #a88953;
+    transition: width .3s;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(3,10,20,.78);
+    backdrop-filter: blur(7px);
+}
+
+.modal.aberto { display: flex; }
+
+.modal-caixa {
+    position: relative;
+    width: min(550px, 100%);
+    max-height: 85vh;
+    overflow: auto;
+    padding: 28px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--gold);
+    box-shadow: var(--shadow);
+}
+
+.modal-caixa h2 {
+    font: 600 1.8rem "Cormorant Garamond", serif;
+    color: #30455b;
+    margin: 0 35px 10px 0;
+}
+
+.modal-caixa .texto-biblico {
+    font: 1.1rem/1.8 "Cormorant Garamond", serif;
+    margin-top: 18px;
+}
+
+.fechar-modal {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: transparent;
+    border: 0;
+    font-size: 1.7rem;
+    cursor: pointer;
+    color: #604d30;
+}
+
+.modal-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-acoes button,
+.modal-acoes a {
+    display: inline-block;
+    padding: 10px 14px;
+    border: 1px solid var(--gold);
+    background: #f9f4e9;
+    color: #57482f;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.nota-api {
+    color: #7a705f;
+    font-size: .75rem;
+    margin-top: 18px;
+}
+
+@media (max-width: 760px) {
+    .livro { grid-template-columns: 1fr; }
+
+    .pagina {
+        min-height: 72vh;
+        padding: 32px 25px 58px;
+        border-radius: 4px !important;
+        box-shadow: var(--shadow) !important;
+    }
+
+    .pagina + .pagina { display: none; }
+
+    .conteudo-pagina { font-size: 14px; }
+
+    .conteudo-pagina h1 { font-size: 1.8rem; }
+
+    .conteudo-pagina h2 { font-size: 1.45rem; }
+
+    .rodape-pagina { left: 25px; right: 25px; }
+}
+
+@media print {
+    body { background: white; color: black; }
+
+    .apresentacao, .controles, .modal { display: none !important; }
+
+    .livro-area { width: 100%; margin: 0; }
+
+    .livro { display: block; }
+
+    .pagina {
+        display: block !important;
+        min-height: 0;
+        height: auto;
+        overflow: visible;
+        box-shadow: none !important;
+        border: 0;
+        page-break-after: always;
+        padding: 20mm;
+        background: white;
+    }
+
+    .pagina-vazia { display: none !important; }
+
+    .rodape-pagina { position: static; margin-top: 30px; }
+
+    .conteudo-pagina { font-size: 11pt; }
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible {
+    outline: 3px solid #d5b875;
+    outline-offset: 3px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="apresentacao">
+    <div class="marca">MINISTÉRIO ATALAIA</div>
+    <h1>Escola Bíblica Atalaia</h1>
+    <h2>Curso 2 — O Preço do Discipulado</h2>
+    <p>LIÇÃO 1 — O CHAMADO DE JESUS: SEGUE-ME!</p>
+    <div class="linha-dourada"></div>
+    <p>Estudo bíblico aprofundado • Lição 1 de 12</p>
+</header>
+
+<nav class="controles" aria-label="Navegação do livro">
+    <button id="anterior" type="button" disabled>← Anterior</button>
+    <span id="indicador" aria-live="polite">Página 1</span>
+    <button id="proxima" type="button">Próxima →</button>
+    <button type="button" onclick="window.print()">Imprimir</button>
+</nav>
+
+<main class="livro-area">
+    <div class="livro" id="livro">
+        <article class="pagina">
+            <div class="cabecalho-pagina">
+                <span>Escola Bíblica Atalaia</span>
+                <span>O Preço do Discipulado</span>
+            </div>
+            <div class="conteudo-pagina capa">
+                <div class="sigla">MINISTÉRIO ATALAIA</div>
+                <h1>O Chamado de Jesus</h1>
+                <h2>Segue-me!</h2>
+                <div class="linha-dourada"></div>
+                <p><strong>CURSO 2 — O PREÇO DO DISCIPULADO</strong></p>
+                <p>LIÇÃO 1 DE 12</p>
+                <div class="versiculo">
+                    <blockquote>
+                        “E disse-lhes: Vinde após mim, e eu vos farei pescadores de homens.”
+                    </blockquote>
+                    <p><strong>Mateus 4:19 — ARC</strong></p>
+                </div>
+                <p>Texto-base: Mateus 4:18-22</p>
+                <p>Texto complementar: Lucas 5:1-11</p>
+                <p style="margin-top:35px;color:#806b48;font-style:italic">
+                    Proclamando a Verdade. Formando Discípulos.
+                </p>
+            </div>
+            <div class="rodape-pagina">
+                <span>MINISTÉRIO ATALAIA</span>
+                <span>01</span>
+            </div>
+        </article>
+        <article class="pagina">
+            <div class="cabecalho-pagina">
+                <span>Escola Bíblica Atalaia</span>
+                <span>Apresentação</span>
+            </div>
+            <div class="conteudo-pagina">
+                <h2>Apresentação da lição</h2>
+                <p>O verdadeiro discipulado começa quando ouvimos o chamado de Jesus, reconhecemos Sua autoridade e respondemos com fé e obediência.</p>
+                <p>O discipulado cristão não começa com uma iniciativa humana de aperfeiçoamento religioso, mas com o chamado de Jesus Cristo. É o próprio Senhor quem toma a iniciativa, aproxima-se das pessoas, revela Sua autoridade e as convida a segui-lo.</p>
+                <p>Quando Jesus chamou Pedro, André, Tiago e João, encontrou homens envolvidos em suas atividades profissionais, trabalhando no mar da Galileia. Eles eram pescadores, conheciam suas redes, seus barcos e os desafios de sua profissão. Entretanto, aquele encontro mudaria a direção de suas vidas.</p>
+                <p>A declaração de Jesus — “Vinde após mim” — não era simplesmente um convite para acompanhá-lo durante algum tempo. Era uma convocação para uma nova maneira de viver, na qual Cristo seria o centro, a autoridade e a referência de suas decisões.</p>
+                <p>O chamado também continha uma promessa: “Eu vos farei pescadores de homens”. Jesus não estava apenas convocando aqueles homens para uma tarefa; estava assumindo o compromisso de transformá-los e prepará-los para Sua missão.</p>
+                <p>Essa verdade estabelece o fundamento de todo o Curso 2 — O Preço do Discipulado: seguir Jesus exige uma resposta pessoal, uma mudança de prioridades e uma disposição permanente para aprender e obedecer ao Mestre.</p>
+                <h3>Objetivos de aprendizagem</h3>
+                <ol>
+                    <li>Explicar que o chamado ao discipulado parte de Jesus Cristo.</li>
+                    <li>Compreender o significado bíblico da expressão “Vinde após mim”.</li>
+                    <li>Identificar a relação entre chamado, fé, obediência e transformação.</li>
+                    <li>Explicar o significado de deixar as redes e seguir Jesus.</li>
+                    <li>Reconhecer Cristo como Senhor acima de todas as prioridades.</li>
+                    <li>Entender que o discipulado também envolve serviço e missão.</li>
+                    <li>Aplicar os princípios do chamado de Jesus à vida cotidiana.</li>
+                </ol>
+            </div>
+            <div class="rodape-pagina">
+                <span>CURSO 2 • LIÇÃO 1</span><span>02</span>
+            </div>
+        </article>
+    </div>
+</main>
+
+<div class="modal" id="modalBiblia" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitulo">
+    <div class="modal-caixa">
+        <button class="fechar-modal" id="fecharModal" aria-label="Fechar">×</button>
+        <h2 id="modalTitulo">Consulta bíblica</h2>
+        <div id="estadoBiblia">Buscando o texto bíblico online...</div>
+        <div class="texto-biblico" id="textoBiblico"></div>
+        <p class="nota-api" id="fonteBiblica">
+            Fonte: API Midvash. Almeida 1911 — Texto histórico de consulta.
+        </p>
+        <div class="modal-acoes">
+            <a id="linkBiblia" href="https://www.bibliaonline.com.br/arc" target="_blank" rel="noopener">Consultar Bíblia online</a>
+            <button id="fecharModal2" type="button">Fechar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+/* =====================================================
+   CONTEÚDO DO ESTUDO
+   O conteúdo é dividido em páginas automaticamente.
+===================================================== */
+
+const secoes = [
+
+{
+titulo: "2. O CONTEXTO BÍBLICO DO CHAMADO",
+html: `
+<h3>2.1. O início do ministério público de Jesus</h3>
+<p>Antes de chamar os primeiros discípulos em Mateus 4, Jesus havia passado pelo batismo e pela tentação no deserto.</p>
+<p>Em <a class="referencia">Mateus 3:13-17</a>, encontramos o batismo de Jesus por João Batista. Naquela ocasião, o Espírito de Deus desceu sobre Ele, e a voz do Pai declarou:</p>
+<blockquote>“Este é o meu Filho amado, em quem me comprazo.” (Mateus 3:17 — ARC)</blockquote>
+<p>Em seguida, <a class="referencia">Mateus 4:1-11</a> apresenta a tentação de Jesus no deserto. Cristo enfrentou as tentações de Satanás e permaneceu fiel à vontade do Pai.</p>
+<p>Depois desses acontecimentos, Jesus iniciou Sua proclamação pública:</p>
+<blockquote>“Arrependei-vos, porque é chegado o Reino dos céus.” (Mateus 4:17 — ARC)</blockquote>
+<p>É nesse contexto que Mateus apresenta o chamado dos primeiros discípulos.</p>
+<ul>
+<li>Mateus 3:13-17 — O batismo de Jesus.</li>
+<li>Mateus 4:1-11 — A tentação no deserto.</li>
+<li>Mateus 4:12-17 — O início da proclamação do Reino.</li>
+<li>Mateus 4:18-22 — O chamado dos primeiros discípulos.</li>
+<li>Mateus 4:23-25 — O ministério de ensino, pregação e cura.</li>
+</ul>
+<p>O chamado dos discípulos está diretamente relacionado à missão de Jesus. Eles não foram convocados para uma atividade independente, mas para participar da obra daquele que anunciava a chegada do Reino de Deus.</p>
+<p><strong>Referências complementares:</strong> Marcos 1:14-20; Lucas 4:14-21; João 1:35-42; Mateus 9:35-38.</p>
+<h3>2.2. A região do mar da Galileia</h3>
+<p>O cenário do chamado era o mar da Galileia, também conhecido como lago de Genesaré e mar de Tiberíades.</p>
+<p>A região era marcada pela atividade pesqueira e por comunidades que dependiam do trabalho no lago. A pesca exigia conhecimento, esforço, equipamentos e cooperação.</p>
+<p>Pedro, André, Tiago e João não estavam vivendo uma experiência religiosa isolada de suas responsabilidades. Eram homens inseridos na vida cotidiana.</p>
+<p>Isso nos ajuda a compreender um princípio importante: o chamado de Deus alcança pessoas em sua realidade concreta.</p>
+<p>Jesus chamou homens que trabalhavam, possuíam responsabilidades e estavam inseridos em suas famílias e comunidades.</p>
+<p>O Senhor continua chamando pessoas em diferentes circunstâncias para que vivam debaixo de Sua autoridade.</p>
+<p><strong>Referências complementares:</strong></p>
+<ul>
+<li>Êxodo 3:1-10 — Moisés é chamado enquanto apascentava o rebanho.</li>
+<li>1 Samuel 3:1-10 — Samuel é chamado ainda jovem.</li>
+<li>1 Reis 19:19-21 — Eliseu é chamado enquanto trabalhava no campo.</li>
+<li>Amós 7:14-15 — Amós relata sua ocupação antes de receber o chamado profético.</li>
+<li>Atos 9:1-18 — Saulo é alcançado pelo chamado de Cristo.</li>
+</ul>`
+},
+
+{
+titulo: "3. DESENVOLVIMENTO DOUTRINÁRIO",
+html: `
+<h2>I — O CHAMADO PARTE DE JESUS</h2>
+<p><strong>Texto principal: Mateus 4:18-19</strong></p>
+<p>Mateus relata que Jesus caminhava junto ao mar da Galileia quando viu Simão, chamado Pedro, e André, seu irmão, lançando as redes ao mar.</p>
+<blockquote>“Vinde após mim, e eu vos farei pescadores de homens.” (Mateus 4:19 — ARC)</blockquote>
+<p>A primeira verdade que precisamos observar é que Jesus tomou a iniciativa.</p>
+<p>Pedro e André não estavam procurando um mestre naquele momento. Estavam trabalhando. Entretanto, Cristo os encontrou e os convocou.</p>
+<p>O discipulado começa com a iniciativa e a autoridade de Jesus.</p>
+<h3>3.1. Jesus é quem chama</h3>
+<p>A Bíblia apresenta diversos exemplos de pessoas chamadas por Deus para cumprir propósitos específicos.</p>
+<ul>
+<li>Abraão foi chamado para sair de sua terra — Gênesis 12:1-4.</li>
+<li>Moisés foi chamado para libertar Israel — Êxodo 3:7-10.</li>
+<li>Samuel foi chamado para ouvir a voz do Senhor — 1 Samuel 3:4-10.</li>
+<li>Isaías recebeu uma convocação para o ministério profético — Isaías 6:1-8.</li>
+<li>Jeremias foi separado para uma missão profética — Jeremias 1:4-10.</li>
+<li>Os apóstolos foram escolhidos por Jesus — Marcos 3:13-19.</li>
+</ul>
+<blockquote>“Não me escolhestes vós a mim, mas eu vos escolhi a vós...” (João 15:16 — ARC)</blockquote>
+<p>Jesus estava ensinando aos discípulos que a iniciativa de sua escolha estava relacionada à Sua própria autoridade e propósito.</p>
+<p>Isso não significa que a responsabilidade humana seja eliminada. A Bíblia também apresenta o chamado à fé, ao arrependimento e à obediência.</p>
+<p>O chamado de Cristo exige uma resposta.</p>
+<p><strong>Referências complementares:</strong> Romanos 8:28-30; 1 Coríntios 1:26-29; Efésios 1:3-6; 2 Timóteo 1:9; 1 Pedro 2:9.</p>
+<h3>3.2. Deus não chama segundo os critérios humanos de prestígio</h3>
+<p>Os primeiros discípulos não eram conhecidos como autoridades políticas ou grandes representantes da elite religiosa. Eram trabalhadores comuns.</p>
+<p>1 Coríntios 1:26-29 ensina que Deus escolheu as coisas loucas, fracas e desprezadas do mundo para que ninguém se glorie diante dele.</p>
+<p>O propósito dessa escolha não é promover a capacidade humana, mas manifestar a suficiência de Deus.</p>
+<p>Isso não significa que estudo, preparo e conhecimento sejam desnecessários. Significa que a obra de Deus não depende do prestígio social de quem é chamado.</p>
+<p>O Senhor pode capacitar pessoas comuns para realizar tarefas extraordinárias.</p>
+<p><strong>Aplicação:</strong> Não devemos considerar alguém incapaz de servir a Deus apenas por causa de sua origem, profissão, condição financeira ou falta de reconhecimento humano.</p>
+<h3>3.3. O chamado não deve ser confundido com uma posição de destaque</h3>
+<p>Existe uma diferença entre ser chamado para seguir Jesus e buscar uma posição de reconhecimento.</p>
+<p>Leia: Mateus 18:1-4; Mateus 20:20-28; Marcos 9:33-37; Lucas 22:24-27.</p>
+<p>Jesus corrigiu essa mentalidade ensinando que a verdadeira grandeza no Reino está relacionada ao serviço.</p>
+<p>O discípulo não é chamado para construir sua própria reputação, mas para honrar o Senhor.</p>
+<p><strong>Princípio doutrinário:</strong> O chamado de Cristo não alimenta o orgulho humano; conduz à humildade, à obediência e ao serviço.</p>
+<h2>II — “VINDE APÓS MIM”: O SIGNIFICADO DE SEGUIR JESUS</h2>
+<p><strong>Texto principal: Mateus 4:19</strong></p>
+<p>A expressão “Vinde após mim” apresenta a essência do discipulado.</p>
+<p>Jesus não disse simplesmente: “Ouçam minhas palavras” ou “Conheçam meus ensinamentos”. Ele convocou aqueles homens a caminhar atrás dele.</p>
+<p>Na linguagem do discipulado, seguir um mestre significava aprender seus ensinamentos, observar sua conduta e receber sua instrução.</p>
+<p>No caso de Jesus, esse relacionamento era ainda mais profundo: significava reconhecer Sua autoridade e submeter a vida à Sua direção.</p>
+<h3>3.4. Seguir Jesus é reconhecer Sua autoridade</h3>
+<p>Jesus não é apenas um exemplo moral ou um mestre entre outros. Ele é o Senhor.</p>
+<p>Em Mateus 28:18, depois de Sua ressurreição, Jesus declarou que toda autoridade lhe havia sido dada no céu e na terra.</p>
+<p>Essa autoridade também é apresentada em João 13:13; João 14:6; Colossenses 1:15-18; Filipenses 2:9-11; Apocalipse 19:16.</p>
+<p>Portanto, seguir Jesus não é escolher somente os ensinamentos que agradam aos nossos interesses.</p>
+<p>É reconhecer Sua autoridade inclusive quando Sua Palavra confronta nossos desejos.</p>
+<h3>3.5. Seguir Jesus é aprender com Ele</h3>
+<p>Jesus convidou seus discípulos a aprenderem diretamente de Sua pessoa e de Seus ensinamentos.</p>
+<p>Em Mateus 11:28-30, Ele chama os cansados e sobrecarregados a tomarem sobre si Seu jugo e aprenderem dele, porque é manso e humilde de coração.</p>
+<p>O discipulado envolve aprendizado contínuo.</p>
+<ul>
+<li>Ouvir a Palavra — Romanos 10:17.</li>
+<li>Permanecer na Palavra — João 8:31-32.</li>
+<li>Praticar a Palavra — Tiago 1:22-25.</li>
+<li>Aprender a vontade de Deus — Romanos 12:2.</li>
+<li>Imitar o exemplo de Cristo — 1 Pedro 2:21.</li>
+<li>Crescer na graça e no conhecimento — 2 Pedro 3:18.</li>
+</ul>
+<p>Não basta conhecer informações sobre Jesus. É necessário permitir que Seus ensinamentos orientem a maneira como vivemos.</p>
+<h3>3.6. Seguir Jesus exige continuidade</h3>
+<p>O discipulado não é uma decisão emocional limitada a um momento. É uma caminhada de perseverança.</p>
+<blockquote>“Se vós permanecerdes na minha palavra, verdadeiramente sereis meus discípulos.” (João 8:31 — ARC)</blockquote>
+<p>A permanência na Palavra é uma evidência importante do discipulado.</p>
+<p>Outras referências: João 15:4-10; Lucas 8:15; Colossenses 2:6-7; Hebreus 3:14; 1 João 2:3-6.</p>
+<p><strong>Princípio doutrinário:</strong> O discípulo não apenas começa a seguir Jesus; ele é chamado a permanecer nele.</p>`
+},
+
+{
+titulo: "III — DEIXANDO AS REDES",
+html: `
+<h2>III — DEIXANDO AS REDES: A RESPOSTA DE OBEDIÊNCIA</h2>
+<p><strong>Texto principal: Mateus 4:20-22</strong></p>
+<blockquote>“Então, eles, deixando logo as redes, seguiram-no.” (Mateus 4:20 — ARC)</blockquote>
+<p>Em seguida, Jesus chamou Tiago e João, que estavam no barco com seu pai, consertando as redes.</p>
+<p>O texto declara que eles deixaram o barco e seu pai e seguiram Jesus. A resposta foi imediata.</p>
+<h3>3.7. As redes representam a antiga prioridade</h3>
+<p>As redes eram instrumentos de trabalho. Representavam a atividade profissional e a rotina daqueles homens.</p>
+<p>Ao deixarem as redes, eles demonstraram que o chamado de Jesus havia se tornado mais importante do que a continuidade daquela atividade naquele momento.</p>
+<p>É importante não interpretar essa passagem como uma ordem universal para que todo cristão abandone sua profissão ou deixe de sustentar sua família.</p>
+<p>A própria Bíblia ensina a importância do trabalho e das responsabilidades familiares:</p>
+<ul>
+<li>Gênesis 2:15 — O trabalho antes da queda.</li>
+<li>Provérbios 6:6-11 — A diligência no trabalho.</li>
+<li>Efésios 4:28 — Trabalhar para ter o que repartir.</li>
+<li>1 Tessalonicenses 4:11-12 — Trabalhar e viver de maneira responsável.</li>
+<li>1 Timóteo 5:8 — A responsabilidade de cuidar da família.</li>
+</ul>
+<p>O ponto central é que nenhuma atividade, patrimônio, relacionamento ou projeto deve ocupar o lugar de Cristo.</p>
+<p>O discípulo pode exercer uma profissão, construir uma família, administrar recursos e desenvolver projetos. Entretanto, tudo deve estar submetido ao senhorio de Jesus.</p>
+<h3>3.8. A obediência precisa ser maior do que a resistência</h3>
+<p>Os discípulos não responderam adiando indefinidamente a decisão. A narrativa destaca que eles seguiram Jesus.</p>
+<p><strong>Abraão — Gênesis 12:1-4:</strong> Abraão recebeu a ordem de sair de sua terra e caminhou conforme a palavra do Senhor.</p>
+<p><strong>Moisés — Êxodo 3:10-12; 4:10-17:</strong> Moisés apresentou suas dificuldades, mas Deus o orientou e o capacitou para cumprir a missão.</p>
+<p><strong>Isaías — Isaías 6:8:</strong> Diante da pergunta divina, Isaías respondeu: “Eis-me aqui, envia-me a mim”.</p>
+<p><strong>Mateus — Mateus 9:9:</strong> Jesus o chamou, e ele se levantou e o seguiu.</p>
+<p>Esses relatos mostram que o chamado de Deus exige uma resposta que ultrapassa a simples admiração.</p>
+<h3>3.9. A obediência não significa ausência de dificuldades</h3>
+<p>Seguir Jesus não significa que todas as circunstâncias se tornarão fáceis.</p>
+<p>Os discípulos enfrentaram incompreensão, oposição, perseguição e sofrimento.</p>
+<p>Leia: João 15:18-20; João 16:33; Atos 5:40-42; 2 Timóteo 3:12; 1 Pedro 4:12-16.</p>
+<p>A obediência não é uma garantia de conforto permanente. É uma expressão de fidelidade ao Senhor.</p>
+<p><strong>Princípio doutrinário:</strong> O discípulo não obedece apenas quando é conveniente; ele reconhece que a autoridade de Cristo é superior aos seus interesses pessoais.</p>
+<h2>IV — “EU VOS FAREI”: JESUS É QUEM TRANSFORMA O DISCÍPULO</h2>
+<p><strong>Texto principal: Mateus 4:19</strong></p>
+<blockquote>“...e eu vos farei pescadores de homens.”</blockquote>
+<p>Observe que Cristo não disse: “Vocês já estão preparados para realizar minha obra”. Ele declarou: “Eu vos farei”.</p>
+<p>Essa expressão revela que a transformação dos discípulos estaria relacionada à ação e à instrução do próprio Jesus.</p>
+<h3>3.10. O discípulo não precisa ser perfeito para começar a caminhada</h3>
+<p>Pedro demonstraria fé, coragem, impulsividade, medo e momentos de incompreensão.</p>
+<p>Em Mateus 14:28-31, Pedro caminhou sobre as águas, mas começou a afundar quando teve medo.</p>
+<p>Em Mateus 16:21-23, demonstrou dificuldade para compreender o caminho do sofrimento de Cristo.</p>
+<p>Em Lucas 22:54-62, negou Jesus três vezes.</p>
+<p>Entretanto, a história de Pedro não terminou em sua queda.</p>
+<p>Em João 21:15-19, Jesus restaurou Pedro e lhe confiou responsabilidades relacionadas ao cuidado de Suas ovelhas.</p>
+<p>Em Atos 2:14-41, Pedro aparece anunciando o Evangelho publicamente no dia de Pentecostes.</p>
+<p>Isso demonstra que Jesus trabalha na formação de seus discípulos.</p>
+<p>Não significa que o pecado seja irrelevante ou que não existam consequências para os erros. Significa que Cristo corrige, restaura, ensina e amadurece aqueles que permanecem sob Sua direção.</p>
+<h3>3.11. A transformação é progressiva</h3>
+<p>A vida cristã envolve uma transformação contínua.</p>
+<p>Romanos 12:2 ensina sobre a renovação da mente.</p>
+<p>2 Coríntios 3:18 apresenta a transformação progressiva na imagem do Senhor.</p>
+<p>Filipenses 1:6 expressa confiança na obra que Deus começou e levará à sua conclusão.</p>
+<p>Efésios 4:22-24 ensina a abandonar a antiga maneira de viver e revestir-se do novo homem.</p>
+<p>Colossenses 3:9-10 apresenta a renovação segundo a imagem daquele que criou o novo homem.</p>
+<p>A transformação cristã alcança diferentes áreas:</p>
+<ul>
+<li>Pensamentos — Filipenses 4:8.</li>
+<li>Palavras — Efésios 4:29.</li>
+<li>Atitudes — Colossenses 3:12-14.</li>
+<li>Relacionamentos — Romanos 12:18.</li>
+<li>Conduta — 1 Pedro 1:14-16.</li>
+<li>Decisões — Provérbios 3:5-6.</li>
+<li>Motivações — 1 Coríntios 10:31.</li>
+</ul>
+<h3>3.12. Deus capacita aqueles que chama</h3>
+<p>A capacidade para servir não depende exclusivamente da força humana.</p>
+<ul>
+<li>Êxodo 4:10-12 — Deus capacita Moisés para falar.</li>
+<li>Juízes 6:14-16 — Deus fortalece Gideão.</li>
+<li>Jeremias 1:6-9 — Deus promete estar com Jeremias.</li>
+<li>Atos 1:8 — O Espírito Santo capacita para testemunhar.</li>
+<li>1 Coríntios 12:4-11 — O Espírito concede dons.</li>
+<li>2 Coríntios 3:5-6 — A suficiência vem de Deus.</li>
+<li>Filipenses 2:13 — Deus opera no crente o querer e o efetuar.</li>
+</ul>
+<p>Isso não elimina o esforço, a disciplina e o preparo do discípulo. Pelo contrário, mostra que a responsabilidade humana deve ser exercida em dependência de Deus.</p>
+<p><strong>Princípio doutrinário:</strong> Jesus chama, ensina, transforma e capacita. O discípulo responde com fé, obediência e perseverança.</p>`
+},
+
+{
+titulo: "V — PESCADORES DE HOMENS",
+html: `
+<h2>V — PESCADORES DE HOMENS: O CHAMADO TAMBÉM ENVOLVE MISSÃO</h2>
+<p><strong>Texto principal: Mateus 4:19</strong></p>
+<p>Jesus não chamou Pedro e André apenas para acompanhá-lo. Ele lhes apresentou uma missão.</p>
+<p>A expressão “pescadores de homens” aponta para o trabalho de alcançar pessoas.</p>
+<p>A atividade que eles conheciam seria usada como uma ilustração de sua nova responsabilidade.</p>
+<p>Antes, trabalhavam para retirar peixes das águas. Agora, seriam preparados para anunciar o Reino de Deus e alcançar pessoas com a mensagem de Cristo.</p>
+<h3>3.13. O discípulo é chamado para testemunhar</h3>
+<blockquote>“Mas recebereis a virtude do Espírito Santo, que há de vir sobre vós; e ser-me-eis testemunhas...” (Atos 1:8 — ARC)</blockquote>
+<p>O testemunho cristão envolve palavras e conduta.</p>
+<p>Não basta falar sobre o Evangelho se nossa vida contradiz a mensagem que anunciamos.</p>
+<p>Referências importantes: Mateus 5:13-16; Marcos 16:15; Lucas 24:46-49; João 20:21; Atos 4:19-20; Romanos 10:13-17; 1 Pedro 3:15-16.</p>
+<h3>3.14. O discípulo participa da missão de fazer outros discípulos</h3>
+<blockquote>“Portanto, ide, ensinai todas as nações...” (Mateus 28:19 — ARC)</blockquote>
+<p>A Grande Comissão apresenta uma missão que envolve fazer discípulos, batizar e ensinar a guardar os mandamentos de Cristo.</p>
+<p>Observe que o discipulado se multiplica.</p>
+<p>Em 2 Timóteo 2:2, Paulo orienta Timóteo a transmitir o ensino recebido a pessoas fiéis e capazes de ensinar outras.</p>
+<p>Temos, portanto, uma sequência de formação:</p>
+<ol>
+<li>Receber o ensino da Palavra.</li>
+<li>Praticar o que foi aprendido.</li>
+<li>Ensinar outras pessoas.</li>
+<li>Preparar novos discípulos para também ensinar.</li>
+</ol>
+<p>O discípulo não deve viver uma fé exclusivamente individualista. Ele é chamado para amar, servir, testemunhar e cooperar na edificação da Igreja.</p>
+<h3>3.15. A missão deve ser realizada com amor</h3>
+<p>O evangelismo não pode ser reduzido à obrigação de falar com pessoas. Ele deve expressar o amor de Deus.</p>
+<p>Em Mateus 9:35-38, Jesus viu as multidões e teve compaixão delas.</p>
+<p>Em João 13:34-35, Ele ensinou que o amor entre os discípulos seria uma marca visível de seus seguidores.</p>
+<p>Em 1 Coríntios 13:1-3, Paulo mostra que até mesmo grandes manifestações e realizações perdem seu valor quando não existe amor.</p>
+<p><strong>Princípio doutrinário:</strong> O discípulo segue Jesus, aprende com Jesus e participa da missão de Jesus, anunciando a verdade com amor e fidelidade.</p>
+<h2>VI — O CHAMADO DE JESUS É PARA TODA A VIDA</h2>
+<p><strong>Textos principais: João 8:31; Lucas 9:23</strong></p>
+<p>O chamado de Jesus não deve ser entendido como uma experiência passageira. A caminhada cristã envolve perseverança.</p>
+<p>Jesus ensinou que o discípulo precisa permanecer em Sua Palavra e tomar sua cruz diariamente.</p>
+<p>Em Lucas 9:23, encontramos três elementos fundamentais:</p>
+<ol>
+<li>Negar a si mesmo.</li>
+<li>Tomar diariamente a sua cruz.</li>
+<li>Seguir Jesus.</li>
+</ol>
+<p>Esses elementos serão aprofundados nas próximas lições do curso.</p>
+<h3>3.16. O discipulado envolve uma decisão diária</h3>
+<p>A decisão de seguir Jesus precisa alcançar a rotina.</p>
+<p>O cristão não deve separar sua vida em duas partes, como se Cristo tivesse autoridade apenas sobre os momentos de culto.</p>
+<p>O senhorio de Jesus deve orientar:</p>
+<ul>
+<li>A maneira de trabalhar — Colossenses 3:23-24.</li>
+<li>A maneira de tratar a família — Efésios 5:21-33; 6:1-4.</li>
+<li>A maneira de administrar os recursos — 1 Timóteo 6:17-19.</li>
+<li>A maneira de falar — Colossenses 4:6.</li>
+<li>A maneira de lidar com conflitos — Romanos 12:17-21.</li>
+<li>A maneira de tomar decisões — Provérbios 3:5-6.</li>
+<li>A maneira de servir — Gálatas 5:13.</li>
+<li>A maneira de enfrentar dificuldades — Tiago 1:2-4.</li>
+</ul>
+<p>O discípulo pertence a Cristo em todas as áreas de sua existência.</p>
+<h3>3.17. Seguir Jesus não é apenas frequentar uma comunidade religiosa</h3>
+<p>A participação na igreja é importante, mas não substitui o compromisso pessoal com Cristo.</p>
+<p>Uma pessoa pode conhecer práticas religiosas, participar de reuniões e dominar informações bíblicas sem permitir que a Palavra transforme sua conduta.</p>
+<p>Jesus advertiu contra uma religiosidade apenas exterior.</p>
+<p>Leia: Mateus 7:21-27; Mateus 15:7-9; Lucas 6:46-49; João 14:21; Tiago 1:22-27.</p>
+<p>O verdadeiro discípulo busca viver aquilo que aprende.</p>
+<p><strong>Princípio doutrinário:</strong> O discipulado verdadeiro não é apenas uma identificação religiosa; é uma vida de relacionamento, submissão e obediência a Cristo.</p>`
+},
+
+{
+titulo: "4. ESTUDO COMPLEMENTAR — LUCAS 5:1-11",
+html: `
+<p>O relato de Lucas apresenta detalhes importantes sobre o chamado de Pedro.</p>
+<p>Enquanto Mateus destaca o encontro de Jesus com os pescadores e a convocação para segui-lo, Lucas descreve um episódio em que Jesus ensina a multidão a partir do barco de Simão e realiza uma pesca extraordinária.</p>
+<h3>4.1. Jesus utiliza o barco de Pedro</h3>
+<p><strong>Lucas 5:1-3</strong></p>
+<p>Jesus estava junto ao lago de Genesaré, e uma multidão se aproximava para ouvir a Palavra de Deus.</p>
+<p>Ele entrou no barco que pertencia a Simão e pediu que se afastasse um pouco da terra. Sentado no barco, ensinava a multidão.</p>
+<p>O episódio apresenta uma característica importante do ministério de Jesus: Ele utilizava circunstâncias comuns para cumprir propósitos espirituais.</p>
+<p>O barco de Pedro, que era instrumento de trabalho, tornou-se naquele momento um lugar de ensino.</p>
+<p>Isso nos ensina que aquilo que temos pode ser colocado a serviço de Deus.</p>
+<p>Referências complementares: Êxodo 35:20-29; Romanos 12:1; 1 Pedro 4:10.</p>
+<h3>4.2. A ordem de lançar as redes</h3>
+<p><strong>Lucas 5:4-5</strong></p>
+<p>Depois de ensinar a multidão, Jesus disse a Simão que fosse para águas mais profundas e lançasse as redes para pescar.</p>
+<p>Pedro respondeu que eles haviam trabalhado durante toda a noite e nada haviam apanhado. Mesmo assim, declarou:</p>
+<blockquote>“Mas, porque mandas, lançarei a rede.” (Lucas 5:5 — ARC)</blockquote>
+<p>Essa resposta é fundamental para compreender a obediência.</p>
+<p>Pedro tinha experiência profissional. Sabia como funcionava a pesca e conhecia o resultado daquela noite de trabalho.</p>
+<p>Mesmo assim, decidiu obedecer à palavra de Jesus.</p>
+<p>A expressão “porque mandas” revela que a autoridade da palavra de Cristo estava acima da avaliação humana de Pedro.</p>
+<p>Isso não significa que a fé cristã despreze o conhecimento ou a experiência. Significa que a confiança em Deus deve orientar nossas decisões, mesmo quando não compreendemos completamente o que Ele está fazendo.</p>
+<p>Referências complementares: Provérbios 3:5-6; Salmo 37:5; Isaías 55:8-9; Hebreus 11:8; Tiago 2:17-18.</p>
+<h3>4.3. A pesca extraordinária</h3>
+<p><strong>Lucas 5:6-7</strong></p>
+<p>Quando lançaram as redes, apanharam uma grande quantidade de peixes, a ponto de as redes começarem a romper-se.</p>
+<p>Eles precisaram chamar os companheiros do outro barco para ajudá-los.</p>
+<p>O acontecimento revelou que Jesus possuía autoridade superior à capacidade humana.</p>
+<p>A pesca extraordinária não deve ser interpretada como uma promessa de riqueza material para todo aquele que obedece a Cristo.</p>
+<p>O propósito do episódio, dentro da narrativa, está relacionado à revelação da autoridade de Jesus e ao chamado de Pedro.</p>
+<p>A bênção recebida não deveria se tornar o centro da experiência. O centro era aquele que havia dado a ordem.</p>
+<p><strong>Aplicação:</strong> O maior valor do encontro com Cristo não está naquilo que podemos receber dele, mas em quem Ele é.</p>
+<h3>4.4. Pedro reconhece sua condição diante de Jesus</h3>
+<p><strong>Lucas 5:8-10</strong></p>
+<blockquote>“Senhor, ausenta-te de mim, que sou um homem pecador.” (Lucas 5:8 — ARC)</blockquote>
+<p>A reação de Pedro demonstra que o encontro com Cristo também revela a condição humana.</p>
+<p>Quando compreendemos a santidade e a autoridade do Senhor, somos confrontados com nossa própria necessidade de graça.</p>
+<p>Esse princípio aparece em Isaías 6:1-5; Jó 42:1-6; Romanos 3:23; 1 João 1:8-9.</p>
+<p>Pedro não deveria permanecer preso à consciência de sua indignidade. Jesus lhe apresentou uma nova missão.</p>
+<h3>4.5. “Não temas; de agora em diante serás pescador de homens”</h3>
+<p><strong>Lucas 5:10</strong></p>
+<blockquote>“Não temas; de agora em diante serás pescador de homens.” (Lucas 5:10 — ARC)</blockquote>
+<p>A ordem “não temas” revela o cuidado de Jesus diante da reação de Pedro.</p>
+<p>O Senhor estava conduzindo aquele homem para uma nova etapa.</p>
+<p>Pedro havia experimentado o poder de Cristo e agora receberia uma missão.</p>
+<p>O chamado não se limitava a uma demonstração extraordinária. Ele apontava para uma vida de serviço.</p>
+<p>Referências complementares: Isaías 41:10; Jeremias 1:8; Mateus 10:28-31; Atos 18:9-10.</p>
+<h3>4.6. Deixaram tudo e seguiram Jesus</h3>
+<p><strong>Lucas 5:11</strong></p>
+<p>O relato termina mostrando que os pescadores levaram os barcos para a terra, deixaram tudo e seguiram Jesus.</p>
+<p>A resposta foi mais profunda do que o entusiasmo diante de um milagre.</p>
+<p>Eles reconheceram que o chamado de Jesus era superior àquilo que até então ocupava o centro de suas vidas.</p>
+<p>É importante observar que a renúncia bíblica não significa desprezar irresponsavelmente a família, o trabalho ou os compromissos legítimos. Significa reconhecer que Cristo possui autoridade sobre todas essas áreas.</p>
+<p>Referências complementares: Lucas 9:23-26; Lucas 14:25-33; Filipenses 3:7-8; Colossenses 3:17; Mateus 6:33.</p>`
+},
+
+{
+titulo: "5. O QUE O CHAMADO DE JESUS NÃO SIGNIFICA",
+html: `
+<p>Para compreender corretamente o discipulado, precisamos evitar interpretações equivocadas.</p>
+<h3>5.1. Não significa abandonar irresponsavelmente a família</h3>
+<p>A Bíblia ensina que a família deve receber cuidado e responsabilidade.</p>
+<p>Efésios 5:21-33; Efésios 6:1-4; 1 Timóteo 5:8.</p>
+<p>Seguir Jesus não autoriza ninguém a negligenciar suas obrigações familiares.</p>
+<p>Cristo deve ocupar o primeiro lugar, mas essa prioridade não pode ser usada como justificativa para irresponsabilidade.</p>
+<h3>5.2. Não significa que todos precisam abandonar sua profissão</h3>
+<p>A Bíblia apresenta pessoas que serviram a Deus em diferentes atividades.</p>
+<ul>
+<li>Lídia era comerciante — Atos 16:14-15.</li>
+<li>Priscila e Áquila exerciam uma profissão — Atos 18:1-3.</li>
+<li>Paulo também trabalhou para sustentar seu ministério — Atos 20:33-35; 1 Tessalonicenses 2:9.</li>
+</ul>
+<p>O ponto não é abandonar necessariamente o trabalho, mas submeter a atividade profissional aos princípios de Cristo.</p>
+<h3>5.3. Não significa buscar sofrimento por sofrimento</h3>
+<p>O discipulado pode envolver sofrimento, mas Jesus não ensinou que o sofrimento deve ser procurado como se fosse um objetivo em si mesmo.</p>
+<p>O cristão deve permanecer fiel mesmo diante da oposição, sem transformar dificuldades desnecessárias em sinal de espiritualidade.</p>
+<p>Referências: João 16:33; Romanos 8:18; 1 Pedro 3:14-17; 1 Pedro 4:15-16.</p>
+<h3>5.4. Não significa conquistar a salvação por esforço pessoal</h3>
+<p>A obediência é uma resposta à graça de Deus, não um pagamento pela salvação.</p>
+<ul>
+<li>Efésios 2:8-10 — Salvação pela graça, mediante a fé, para boas obras.</li>
+<li>Romanos 3:24-28 — Justificação pela graça, mediante a fé.</li>
+<li>Tito 3:4-7 — Salvação segundo a misericórdia de Deus.</li>
+<li>João 3:16-18 — A necessidade de crer no Filho.</li>
+</ul>
+<p>As boas obras não compram a salvação. Elas devem ser fruto da nova vida recebida em Cristo.</p>
+<div class="destaque"><strong>Equilíbrio doutrinário:</strong> Não seguimos Jesus para merecer a graça; seguimos Jesus porque fomos alcançados por Sua graça.</div>
+<h2>6. APLICAÇÃO PRÁTICA — COMO RESPONDER AO CHAMADO HOJE?</h2>
+<p>O relato dos primeiros discípulos não deve ser tratado apenas como um acontecimento histórico distante. Ele apresenta princípios que precisam ser aplicados à vida cristã.</p>
+<h3>6.1. Examine suas prioridades</h3>
+<p>Pergunte a si mesmo:</p>
+<ul>
+<li>O que ocupa a maior parte da minha atenção?</li>
+<li>Minhas escolhas demonstram que Cristo está em primeiro lugar?</li>
+<li>Existe alguma atividade que me afasta constantemente da comunhão com Deus?</li>
+<li>Tenho colocado meus interesses acima dos ensinamentos de Jesus?</li>
+</ul>
+<p><strong>Referências:</strong> Mateus 6:33; Colossenses 3:1-2; Mateus 22:37-38.</p>
+<h3>6.2. Examine sua obediência</h3>
+<p>Não basta afirmar que Jesus é Senhor. É necessário considerar se nossas atitudes correspondem a essa declaração.</p>
+<ul>
+<li>Tenho obedecido à Palavra mesmo quando ela confronta meus desejos?</li>
+<li>Tenho perdoado como Cristo ensinou?</li>
+<li>Tenho abandonado práticas pecaminosas?</li>
+<li>Tenho tratado as pessoas com amor e respeito?</li>
+<li>Tenho procurado viver com integridade?</li>
+</ul>
+<p><strong>Referências:</strong> João 14:15; Lucas 6:46; Tiago 1:22; 1 João 2:3-6.</p>
+<h3>6.3. Examine sua disposição para aprender</h3>
+<p>O discípulo precisa reconhecer que ainda está em formação.</p>
+<ul>
+<li>Tenho estudado a Palavra de Deus?</li>
+<li>Aceito correção bíblica?</li>
+<li>Reconheço meus erros?</li>
+<li>Tenho buscado amadurecer espiritualmente?</li>
+<li>Estou disposto a mudar atitudes que desagradam a Deus?</li>
+</ul>
+<p><strong>Referências:</strong> Provérbios 9:9; 2 Timóteo 3:16-17; Hebreus 12:5-11; 2 Pedro 3:18.</p>
+<h3>6.4. Examine seu compromisso com a missão</h3>
+<p>O discípulo não vive apenas para si.</p>
+<ul>
+<li>Tenho compartilhado o Evangelho?</li>
+<li>Tenho demonstrado amor pelas pessoas?</li>
+<li>Tenho ajudado outros a conhecerem a Palavra?</li>
+<li>Estou servindo na igreja com responsabilidade?</li>
+<li>Tenho contribuído para a formação de novos discípulos?</li>
+</ul>
+<p><strong>Referências:</strong> Mateus 28:19-20; Atos 1:8; Romanos 10:14-15; 2 Timóteo 2:2.</p>`
+},
+
+{
+titulo: "7. ESTUDO DE CASOS BÍBLICOS",
+html: `
+<h2>7. ESTUDO DE CASOS BÍBLICOS — DIFERENTES RESPOSTAS AO CHAMADO</h2>
+<p>A Bíblia apresenta pessoas que reagiram de maneiras diferentes diante de Jesus.</p>
+<h3>1. Mateus — Resposta imediata</h3>
+<p>Mateus 9:9 apresenta Jesus chamando Mateus, que se levantou e o seguiu.</p>
+<p><strong>Lição:</strong> O chamado de Cristo exige uma resposta concreta.</p>
+<h3>2. O jovem rico — Apego às riquezas</h3>
+<p>Marcos 10:17-22 apresenta um homem que desejava saber sobre a vida eterna, mas ficou triste diante da exigência de Jesus.</p>
+<p><strong>Lição:</strong> Um coração pode desejar a vida eterna e ainda estar preso a algo que ocupa o lugar de Deus.</p>
+<h3>3. Zaqueu — Transformação demonstrada</h3>
+<p>Lucas 19:1-10 apresenta Zaqueu recebendo Jesus e demonstrando mudança prática em sua relação com os bens e com as pessoas.</p>
+<p><strong>Lição:</strong> O encontro com Cristo deve produzir frutos visíveis.</p>
+<h3>4. Saulo — Uma nova direção</h3>
+<p>Atos 9:1-22 apresenta Saulo sendo confrontado por Cristo e recebendo uma nova direção para sua vida.</p>
+<p><strong>Lição:</strong> Jesus pode transformar profundamente a trajetória de uma pessoa.</p>
+<p>Esses relatos mostram que o chamado de Jesus confronta prioridades, desejos e projetos. A resposta adequada não é apenas admiração, mas fé que se expressa em obediência.</p>
+<h2>8. SÍNTESE DOUTRINÁRIA DA LIÇÃO</h2>
+<table class="tabela">
+<tr><th>Verdade</th><th>Fundamento bíblico</th></tr>
+<tr><td>Jesus toma a iniciativa do chamado</td><td>Mateus 4:18-19</td></tr>
+<tr><td>O discípulo é chamado a seguir Cristo</td><td>Mateus 4:19</td></tr>
+<tr><td>A resposta deve envolver obediência</td><td>Mateus 4:20-22</td></tr>
+<tr><td>Jesus transforma seus discípulos</td><td>Romanos 12:2</td></tr>
+<tr><td>Cristo capacita para a missão</td><td>Atos 1:8</td></tr>
+<tr><td>O discípulo deve permanecer na Palavra</td><td>João 8:31</td></tr>
+<tr><td>O discipulado produz serviço e testemunho</td><td>Mateus 28:19-20</td></tr>
+<tr><td>A salvação é pela graça, não por mérito humano</td><td>Efésios 2:8-10</td></tr>
+</table>
+<div class="destaque"><strong>Verdade central:</strong> O chamado de Jesus não é apenas um convite para conhecer Seus ensinamentos. É uma convocação para viver sob Seu senhorio, ser transformado por Sua Palavra e participar de Sua missão.</div>`
+},
+
+{
+titulo: "9. REFERÊNCIAS BÍBLICAS",
+html: `
+<h2>9. REFERÊNCIAS BÍBLICAS PARA ESTUDO COMPLEMENTAR</h2>
+<p>As passagens abaixo podem ser utilizadas para aprofundamento pessoal, preparação de aula ou estudo em grupo.</p>
+<table class="tabela">
+<tr><th>Assunto</th><th>Referências</th></tr>
+<tr><td>O chamado de Jesus</td><td>Mateus 4:18-22; Marcos 1:16-20</td></tr>
+<tr><td>O chamado de Levi</td><td>Mateus 9:9; Marcos 2:13-14</td></tr>
+<tr><td>A pesca extraordinária</td><td>Lucas 5:1-11; João 21:1-14</td></tr>
+<tr><td>A escolha dos discípulos</td><td>Marcos 3:13-19; João 15:16</td></tr>
+<tr><td>O senhorio de Cristo</td><td>Mateus 28:18; Filipenses 2:9-11</td></tr>
+<tr><td>Permanecer em Cristo</td><td>João 8:31-32; João 15:1-10</td></tr>
+<tr><td>Obediência à Palavra</td><td>João 14:15; Tiago 1:22-25</td></tr>
+<tr><td>Renúncia pessoal</td><td>Lucas 9:23-26; Lucas 14:25-33</td></tr>
+<tr><td>Transformação espiritual</td><td>Romanos 12:1-2; 2 Coríntios 3:18</td></tr>
+<tr><td>Nova vida em Cristo</td><td>Efésios 4:22-24; Colossenses 3:1-17</td></tr>
+<tr><td>Serviço cristão</td><td>Marcos 10:42-45; 1 Pedro 4:10-11</td></tr>
+<tr><td>Evangelização</td><td>Marcos 16:15; Atos 1:8; Romanos 10:13-17</td></tr>
+<tr><td>Formação de discípulos</td><td>Mateus 28:19-20; 2 Timóteo 2:2</td></tr>
+<tr><td>Perseverança</td><td>Hebreus 3:14; Colossenses 2:6-7</td></tr>
+<tr><td>Salvação pela graça</td><td>João 3:16-18; Efésios 2:8-10; Tito 3:4-7</td></tr>
+</table>`
+},
+
+{
+titulo: "10. QUESTIONÁRIO DE FIXAÇÃO",
+html: `
+<h2>10. QUESTIONÁRIO DE FIXAÇÃO</h2>
+<p>Responda às dez questões para revisar os principais ensinamentos desta lição.</p>
+<form id="formQuiz">
+<div class="quiz-item"><p>1. De acordo com Mateus 4:19, qual foi o convite de Jesus aos primeiros discípulos?</p>
+<label><input type="radio" name="q1" value="a"> a) Construir uma nova profissão.</label>
+<label><input type="radio" name="q1" value="b"> b) Vinde após mim.</label>
+<label><input type="radio" name="q1" value="c"> c) Tornar-se líderes políticos.</label>
+<label><input type="radio" name="q1" value="d"> d) Permanecer em suas atividades.</label></div>
+<div class="quiz-item"><p>2. O que significa deixar as redes no contexto do chamado dos primeiros discípulos?</p>
+<label><input type="radio" name="q2" value="a"> a) Abandonar todas as responsabilidades familiares.</label>
+<label><input type="radio" name="q2" value="b"> b) Desprezar o trabalho e as obrigações.</label>
+<label><input type="radio" name="q2" value="c"> c) Colocar Cristo acima de todas as prioridades.</label>
+<label><input type="radio" name="q2" value="d"> d) Deixar de exercer qualquer profissão.</label></div>
+<div class="quiz-item"><p>3. Segundo Mateus 4:19, quem faria dos discípulos pescadores de homens?</p>
+<label><input type="radio" name="q3" value="a"> a) Os próprios discípulos, por sua capacidade.</label>
+<label><input type="radio" name="q3" value="b"> b) Os líderes religiosos.</label>
+<label><input type="radio" name="q3" value="c"> c) Jesus.</label>
+<label><input type="radio" name="q3" value="d"> d) A sociedade.</label></div>
+<div class="quiz-item"><p>4. Qual era a nova missão apresentada por Jesus aos pescadores?</p>
+<label><input type="radio" name="q4" value="a"> a) Acumular riquezas.</label>
+<label><input type="radio" name="q4" value="b"> b) Alcançar pessoas para o Reino de Deus.</label>
+<label><input type="radio" name="q4" value="c"> c) Construir barcos maiores.</label>
+<label><input type="radio" name="q4" value="d"> d) Tornar-se conhecidos entre os homens.</label></div>
+<div class="quiz-item"><p>5. Qual é a principal característica da resposta dos discípulos em Mateus 4:20?</p>
+<label><input type="radio" name="q5" value="a"> a) Adiaram a decisão.</label>
+<label><input type="radio" name="q5" value="b"> b) Pediram garantias financeiras.</label>
+<label><input type="radio" name="q5" value="c"> c) Seguiram Jesus imediatamente.</label>
+<label><input type="radio" name="q5" value="d"> d) Recusaram o convite.</label></div>
+<div class="quiz-item"><p>6. O discipulado cristão exige:</p>
+<label><input type="radio" name="q6" value="a"> a) Apenas conhecimento religioso.</label>
+<label><input type="radio" name="q6" value="b"> b) Somente participação em reuniões.</label>
+<label><input type="radio" name="q6" value="c"> c) Fé, obediência, entrega e transformação.</label>
+<label><input type="radio" name="q6" value="d"> d) Reconhecimento público.</label></div>
+<div class="quiz-item"><p>7. O chamado de Jesus é exclusivamente para pessoas que já alcançaram a perfeição?</p>
+<label><input type="radio" name="q7" value="a"> a) Sim.</label>
+<label><input type="radio" name="q7" value="b"> b) Não. Jesus chama pessoas para serem transformadas por Ele.</label></div>
+<div class="quiz-item"><p>8. Qual deve ser o lugar de Cristo na vida do discípulo?</p>
+<label><input type="radio" name="q8" value="a"> a) Um lugar entre muitas prioridades equivalentes.</label>
+<label><input type="radio" name="q8" value="b"> b) Apenas nos momentos de necessidade.</label>
+<label><input type="radio" name="q8" value="c"> c) O primeiro lugar, como Senhor da vida.</label>
+<label><input type="radio" name="q8" value="d"> d) Apenas nos assuntos religiosos.</label></div>
+<div class="quiz-item"><p>9. Segundo Mateus 28:19-20, qual responsabilidade acompanha o discipulado?</p>
+<label><input type="radio" name="q9" value="a"> a) Fazer discípulos e ensinar a obedecer a Cristo.</label>
+<label><input type="radio" name="q9" value="b"> b) Buscar reconhecimento pessoal.</label>
+<label><input type="radio" name="q9" value="c"> c) Evitar contato com outras pessoas.</label>
+<label><input type="radio" name="q9" value="d"> d) Acumular conhecimento sem compartilhá-lo.</label></div>
+<div class="quiz-item"><p>10. Complete a frase: O verdadeiro discípulo não apenas ouve o chamado de Jesus; ele...</p>
+<label><input type="radio" name="q10" value="a"> a) adia sua resposta.</label>
+<label><input type="radio" name="q10" value="b"> b) segue Jesus.</label>
+<label><input type="radio" name="q10" value="c"> c) escolhe somente o que lhe agrada.</label>
+<label><input type="radio" name="q10" value="d"> d) permanece indiferente.</label></div>
+<button type="submit">Corrigir questionário</button>
+</form>
+<div id="resultadoQuiz" aria-live="polite"></div>`
+},
+
+{
+titulo: "11. DESAFIO PRÁTICO — SETE DIAS",
+html: `
+<h2>11. DESAFIO PRÁTICO — SETE DIAS RESPONDENDO AO CHAMADO</h2>
+<p>O objetivo deste desafio é transformar o aprendizado em prática.</p>
+<p><strong>Plano de leitura e aplicação</strong></p>
+<p id="progressoTexto">0 de 7 dias concluídos — 0%</p>
+<div class="progresso"><div id="barraProgresso"></div></div>
+<div class="desafio-item"><label><input class="dia" type="checkbox"> <span><strong>Dia 1 — Mateus 4:18-22</strong><br>Observe como Jesus chamou os primeiros discípulos.</span></label></div>
+<div class="desafio-item"><label><input class="dia" type="checkbox"> <span><strong>Dia 2 — Lucas 5:1-11</strong><br>Reflita sobre a obediência de Pedro à palavra de Jesus.</span></label></div>
+<div class="desafio-item"><label><input class="dia" type="checkbox"> <span><strong>Dia 3 — João 8:31-32</strong><br>Examine o que significa permanecer na Palavra.</span></label></div>
+<div class="desafio-item"><label><input class="dia" type="checkbox"> <span><strong>Dia 4 — Lucas 9:23-26</strong><br>Identifique o significado de negar a si mesmo.</span></label></div>
+<div class="desafio-item"><label><input class="dia" type="checkbox"> <span><strong>Dia 5 — Romanos 12:1-2</strong><br>Apresente suas escolhas e prioridades a Deus.</span></label></div>
+<div class="desafio-item"><label><input class="dia" type="checkbox"> <span><strong>Dia 6 — Mateus 28:18-20</strong><br>Pense em uma maneira de ajudar alguém a conhecer Jesus.</span></label></div>
+<div class="desafio-item"><label><input class="dia" type="checkbox"> <span><strong>Dia 7 — Filipenses 3:7-14</strong><br>Reflita sobre o valor de conhecer e seguir a Cristo.</span></label></div>
+<p>Ao final dos sete dias, escreva uma resposta pessoal para esta pergunta:</p>
+<div class="destaque"><strong>Qual área da minha vida precisa estar mais claramente submetida ao senhorio de Jesus?</strong></div>
+<p>Não se limite a identificar o problema. Procure estabelecer uma atitude concreta de obediência fundamentada na Palavra de Deus.</p>`
+},
+
+{
+titulo: "12. PERGUNTAS PARA REFLEXÃO",
+html: `
+<h2>12. PERGUNTAS PARA REFLEXÃO E DISCUSSÃO EM CLASSE</h2>
+<ol>
+<li>Por que é importante compreender que o chamado ao discipulado parte de Jesus?</li>
+<li>Qual é a diferença entre admirar Jesus e verdadeiramente segui-lo?</li>
+<li>O que as redes representavam na vida dos primeiros discípulos?</li>
+<li>Como podemos colocar Cristo em primeiro lugar sem negligenciar nossas responsabilidades familiares e profissionais?</li>
+<li>Por que Jesus disse: “Eu vos farei pescadores de homens”?</li>
+<li>O que a experiência de Pedro em Lucas 5 ensina sobre obediência?</li>
+<li>Como a transformação de Pedro demonstra a paciência e a ação formadora de Jesus?</li>
+<li>De que maneira o discípulo participa da missão de Cristo atualmente?</li>
+<li>Qual é a diferença entre obedecer para merecer a salvação e obedecer como fruto da graça?</li>
+<li>O que significa permanecer na Palavra de Deus durante toda a caminhada cristã?</li>
+</ol>`
+},
+
+{
+titulo: "13. CONCLUSÃO",
+html: `
+<h2>13. CONCLUSÃO — NÃO BASTA OUVIR, É PRECISO SEGUIR</h2>
+<p>O chamado de Jesus aos primeiros discípulos revela o fundamento da caminhada cristã: Cristo chama, o discípulo responde, e o Senhor conduz um processo de transformação.</p>
+<p>Pedro, André, Tiago e João estavam ocupados com suas atividades cotidianas quando ouviram a voz do Mestre. A resposta deles demonstrou que haviam reconhecido a autoridade daquele que os chamava.</p>
+<p>Jesus não os convocou porque já fossem homens perfeitos. Ele os chamou para ensiná-los, corrigir suas atitudes, fortalecer sua fé e prepará-los para a missão.</p>
+<p>A história de Pedro nos mostra que o discipulado envolve crescimento, correção e restauração. Aquele homem que um dia deixou as redes, mais tarde precisou aprender a confiar, vencer seus temores, reconhecer seus erros e permanecer fiel ao Senhor.</p>
+<p>Essa caminhada continua sendo o modelo para todo aquele que deseja seguir a Cristo.</p>
+<p>O discípulo verdadeiro não coloca Jesus apenas entre suas atividades religiosas. Ele reconhece Cristo como Senhor de sua existência.</p>
+<p>Não se trata de abandonar irresponsavelmente as obrigações da vida, mas de colocar todas as coisas debaixo da autoridade daquele que nos chamou.</p>
+<p>O chamado de Jesus continua exigindo uma resposta.</p>
+<div class="destaque"><strong>A grande decisão desta lição é:</strong> não quero apenas conhecer Jesus de ouvir falar; quero caminhar com Ele, obedecer à Sua Palavra, permitir que Ele transforme minha vida e participar de Sua missão.</div>`
+},
+
+{
+titulo: "14. ORAÇÃO FINAL",
+html: `
+<h2>14. ORAÇÃO FINAL</h2>
+<p>Senhor Jesus, reconheço que Tu és o Senhor da minha vida. Obrigado porque a Tua Palavra nos apresenta o chamado para uma caminhada de fé, obediência e transformação.</p>
+<p>Ajuda-me a compreender a seriedade do discipulado. Mostra-me tudo aquilo que tem ocupado o lugar que pertence a Ti. Dá-me coragem para abandonar o pecado, corrigir minhas atitudes e colocar minhas escolhas debaixo da Tua autoridade.</p>
+<p>Assim como chamaste Pedro, André, Tiago e João, ensina-me a responder ao Teu chamado com sinceridade e disposição. Transforma meu caráter, renova minha mente, fortalece minha fé e prepara-me para servir.</p>
+<p>Que eu não seja apenas alguém que ouve a Tua Palavra, mas um discípulo que permanece nela e vive segundo os Teus ensinamentos.</p>
+<p>Ajuda-me a testemunhar do Teu amor, anunciar o Evangelho e contribuir para que outras pessoas também conheçam e sigam a Cristo.</p>
+<p>Que minha profissão, minha família, meus projetos, meus relacionamentos e todas as áreas da minha vida estejam submetidos ao Teu senhorio.</p>
+<p>Em nome de Jesus. Amém.</p>`
+},
+
+{
+titulo: "15. PREPARAÇÃO PARA A PRÓXIMA LIÇÃO",
+html: `
+<h2>15. PREPARAÇÃO PARA A PRÓXIMA LIÇÃO</h2>
+<div class="destaque">
+<p><strong>Próxima lição</strong></p>
+<h2>Lição 2 — O Custo de Seguir a Cristo</h2>
+<p><strong>Texto-base:</strong> Lucas 14:25-33</p>
+</div>
+<p><strong>Questão central:</strong> Estou disposto a compreender e assumir o custo de seguir Jesus?</p>
+<p>Nesta primeira lição, estudamos o chamado de Cristo e a resposta dos primeiros discípulos. Na próxima, avançaremos para os ensinamentos de Jesus sobre o custo do discipulado, a necessidade de calcular o preço e a prioridade absoluta de Cristo.</p>
+<p><strong>Leitura preparatória:</strong> Lucas 14:25-33; Mateus 10:37-39; Filipenses 3:7-8.</p>
+<p><strong>ESCOLA BÍBLICA ATALAIA — EBA</strong></p>
+<p><strong>Ministério Atalaia</strong></p>
+<p><em>Proclamando a Verdade. Formando Discípulos.</em></p>
+<p>Curso 2 — O Preço do Discipulado • Lição 1 de 12</p>
+<p><strong>Orientação pedagógica:</strong> Esta lição estabelece a base do curso. A próxima deverá aprofundar o preço do compromisso com Cristo, sem repetir toda a exposição sobre o chamado. Assim, o aluno avança de “Jesus me chama para segui-lo” para “compreendo o que significa assumir esse compromisso”.</p>`
+}
+
+];
+
+/* =====================================================
+   GERAÇÃO DAS PÁGINAS
+===================================================== */
+
+const livro = document.getElementById("livro");
+const paginas = [];
+
+function criarPagina(html, numero, titulo) {
+    const article = document.createElement("article");
+    article.className = "pagina";
+    article.innerHTML = `
+        <div class="cabecalho-pagina">
+            <span>Escola Bíblica Atalaia</span>
+            <span>${titulo || "O Preço do Discipulado"}</span>
+        </div>
+        <div class="conteudo-pagina">${html}</div>
+        <div class="rodape-pagina">
+            <span>MINISTÉRIO ATALAIA • EBA</span>
+            <span>${String(numero).padStart(2,"0")}</span>
+        </div>
+    `;
+    return article;
+}
+
+function dividirConteudo(html, titulo) {
+    const temporario = document.createElement("div");
+    temporario.innerHTML = html;
+
+    let atual = "";
+    let tamanho = 0;
+    const limite = 2300;
+    const fragmentos = [];
+
+    Array.from(temporario.children).forEach(elemento => {
+        const conteudo = elemento.outerHTML;
+        const comprimento = elemento.textContent.length;
+
+        if (tamanho + comprimento > limite && atual.trim()) {
+            fragmentos.push(atual);
+            atual = "";
+            tamanho = 0;
+        }
+
+        atual += conteudo;
+        tamanho += comprimento;
+    });
+
+    if (atual.trim()) fragmentos.push(atual);
+
+    return fragmentos.map((fragmento, indice) => ({
+        html: (indice === 0 ? `<h2>${titulo}</h2>` : "") + fragmento,
+        titulo
+    }));
+}
+
+secoes.forEach(secao => {
+    dividirConteudo(secao.html, secao.titulo).forEach(parte => {
+        paginas.push(parte);
+    });
+});
+
+function renderizarLivro() {
+    paginas.forEach((pagina, indice) => {
+        livro.appendChild(criarPagina(pagina.html, indice + 3, pagina.titulo));
+    });
+}
+
+/* =====================================================
+   NAVEGAÇÃO RESPONSIVA
+===================================================== */
+
+let indiceAtual = 0;
+
+function mobile() {
+    return window.matchMedia("(max-width: 760px)").matches;
+}
+
+function quantidadePorTela() {
+    return mobile() ? 1 : 2;
+}
+
+function totalTelas() {
+    return Math.ceil((paginas.length + 2) / quantidadePorTela());
+}
+
+function atualizarNavegacao() {
+    const todas = [...livro.querySelectorAll(".pagina")];
+    const quantidade = quantidadePorTela();
+    const total = totalTelas();
+
+    todas.forEach((pagina, i) => {
+        pagina.style.display =
+            i >= indiceAtual * quantidade &&
+            i < (indiceAtual + 1) * quantidade
+            ? "block" : "none";
+    });
+
+    document.getElementById("anterior").disabled = indiceAtual === 0;
+    document.getElementById("proxima").disabled = indiceAtual >= total - 1;
+
+    document.getElementById("indicador").textContent =
+        `Página ${indiceAtual + 1} de ${total}`;
+}
+
+function avancar() {
+    if (indiceAtual < totalTelas() - 1) {
+        indiceAtual++;
+        atualizarNavegacao();
+        window.scrollTo({top: 0, behavior: "smooth"});
+    }
+}
+
+function voltar() {
+    if (indiceAtual > 0) {
+        indiceAtual--;
+        atualizarNavegacao();
+        window.scrollTo({top: 0, behavior: "smooth"});
+    }
+}
+
+document.getElementById("proxima").addEventListener("click", avancar);
+document.getElementById("anterior").addEventListener("click", voltar);
+
+window.addEventListener("resize", atualizarNavegacao);
+
+document.addEventListener("keydown", event => {
+    if (document.getElementById("modalBiblia").classList.contains("aberto")) {
+        if (event.key === "Escape") fecharBiblia();
+        return;
+    }
+
+    if (event.target.matches("input, textarea, select, button, a")) return;
+
+    if (event.key === "ArrowRight") avancar();
+    if (event.key === "ArrowLeft") voltar();
+});
+
+/* =====================================================
+   QUESTIONÁRIO
+===================================================== */
+
+document.addEventListener("submit", event => {
+    if (event.target.id !== "formQuiz") return;
+
+    event.preventDefault();
+
+    const respostas = {
+        q1:"b", q2:"c", q3:"c", q4:"b", q5:"c",
+        q6:"c", q7:"b", q8:"c", q9:"a", q10:"b"
+    };
+
+    let acertos = 0;
+    let respondidas = 0;
+
+    Object.keys(respostas).forEach(pergunta => {
+        const marcada = document.querySelector(`input[name="${pergunta}"]:checked`);
+        if (marcada) {
+            respondidas++;
+            if (marcada.value === respostas[pergunta]) acertos++;
+        }
+    });
+
+    const percentual = acertos * 10;
+    const resultado = document.getElementById("resultadoQuiz");
+
+    resultado.style.display = "block";
+
+    if (respondidas < 10) {
+        resultado.innerHTML = `<strong>Você respondeu ${respondidas} de 10 questões.</strong><br>Responda todas as questões para concluir a correção.`;
+        return;
+    }
+
+    resultado.innerHTML = `
+        <h3>Resultado do questionário</h3>
+        <p><strong>${acertos} de 10 acertos — ${percentual}%</strong></p>
+        <p>${percentual >= 70
+            ? "Parabéns! Você alcançou o aproveitamento mínimo de 70%."
+            : "Continue estudando o conteúdo e tente novamente."}</p>
+    `;
+});
+
+/* =====================================================
+   DESAFIO DE SETE DIAS
+===================================================== */
+
+function atualizarProgresso() {
+    const checks = [...document.querySelectorAll(".dia")];
+    const concluidos = checks.filter(c => c.checked).length;
+    const percentual = Math.round(concluidos / 7 * 100);
+
+    document.getElementById("progressoTexto").textContent =
+        `${concluidos} de 7 dias concluídos — ${percentual}%`;
+
+    document.getElementById("barraProgresso").style.width =
+        percentual + "%";
+}
+
+document.addEventListener("change", event => {
+    if (event.target.classList.contains("dia")) atualizarProgresso();
+});
+
+/* =====================================================
+   CONSULTA BÍBLICA — MIDVASH / ALMEIDA 1911
+===================================================== */
+
+const modal = document.getElementById("modalBiblia");
+const modalTitulo = document.getElementById("modalTitulo");
+const estadoBiblia = document.getElementById("estadoBiblia");
+const textoBiblico = document.getElementById("textoBiblico");
+
+const livrosBiblia = {
+    "gênesis":"genesis","genesis":"genesis",
+    "êxodo":"exodo","exodo":"exodo",
+    "levítico":"levitico","levitico":"levitico",
+    "números":"numeros","numeros":"numeros",
+    "deuteronômio":"deuteronomio","deuteronomio":"deuteronomio",
+    "josué":"josue","josue":"josue",
+    "juízes":"juizes","juizes":"juizes",
+    "rute":"rute",
+    "1 samuel":"1-samuel","2 samuel":"2-samuel",
+    "1 reis":"1-reis","2 reis":"2-reis",
+    "1 crônicas":"1-cronicas","2 crônicas":"2-cronicas",
+    "esdras":"esdras","neemias":"neemias","ester":"ester",
+    "jó":"jo","jo":"jo","salmos":"salmos","salmo":"salmos",
+    "provérbios":"proverbios","proverbios":"proverbios",
+    "eclesiastes":"eclesiastes",
+    "cantares":"cantares",
+    "cântico dos cânticos":"cantares",
+    "isaías":"isaias","isaias":"isaias",
+    "jeremias":"jeremias","lamentações":"lamentacoes",
+    "ezequiel":"ezequiel","daniel":"daniel",
+    "oseias":"oseias","joel":"joel","amós":"amos","amos":"amos",
+    "obadias":"obadias","jonas":"jonas","miquéias":"miqueias",
+    "naum":"naum","habacuque":"habacuque","sofonias":"sofonias",
+    "ageu":"ageu","zacarias":"zacarias","malaquias":"malaquias",
+    "mateus":"mateus","marcos":"marcos","lucas":"lucas",
+    "joão":"joao","joao":"joao","atos":"atos",
+    "romanos":"romanos",
+    "1 coríntios":"1-corintios","2 coríntios":"2-corintios",
+    "gálatas":"galatas","efésios":"efesios",
+    "filipenses":"filipenses","colossenses":"colossenses",
+    "1 tessalonicenses":"1-tessalonicenses",
+    "2 tessalonicenses":"2-tessalonicenses",
+    "1 timóteo":"1-timoteo","2 timóteo":"2-timoteo",
+    "tito":"tito","filemom":"filemom","hebreus":"hebreus",
+    "tiago":"tiago","1 pedro":"1-pedro","2 pedro":"2-pedro",
+    "1 joão":"1-joao","2 joão":"2-joao","3 joão":"3-joao",
+    "judas":"judas","apocalipse":"apocalipse"
+};
+
+const nomesLivros = Object.keys(livrosBiblia)
+    .sort((a,b) => b.length - a.length)
+    .map(nome => nome.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("|");
+
+const regexReferencia = new RegExp(
+    `\\b(${nomesLivros})\\s+(\\d{1,3})(?::(\\d{1,3})(?:\\s*[-–]\\s*(\\d{1,3}))?)?`,
+    "gi"
+);
+
+function normalizarLivro(nome) {
+    return nome.toLowerCase().replace(/\s+/g," ").trim();
+}
+
+function prepararReferencias() {
+    document.querySelectorAll(".conteudo-pagina").forEach(conteudo => {
+        if (conteudo.dataset.referencias === "ok") return;
+
+        const walker = document.createTreeWalker(
+            conteudo,
+            NodeFilter.SHOW_TEXT,
+            {
+                acceptNode(node) {
+                    if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+                    if (node.parentElement.closest("a, button, script, style, input")) {
+                        return NodeFilter.FILTER_REJECT;
+                    }
+                    return NodeFilter.FILTER_ACCEPT;
+                }
+            }
+        );
+
+        const textos = [];
+        while (walker.nextNode()) textos.push(walker.currentNode);
+
+        textos.forEach(node => {
+            const texto = node.nodeValue;
+            regexReferencia.lastIndex = 0;
+
+            if (!regexReferencia.test(texto)) return;
+
+            regexReferencia.lastIndex = 0;
+            const fragmento = document.createDocumentFragment();
+            let ultimaPosicao = 0;
+            let match;
+
+            while ((match = regexReferencia.exec(texto)) !== null) {
+                fragmento.appendChild(
+                    document.createTextNode(texto.slice(ultimaPosicao, match.index))
+                );
+
+                const link = document.createElement("a");
+                link.href = "#consulta-biblica";
+                link.className = "referencia";
+                link.textContent = match[0];
+                link.dataset.livro = normalizarLivro(match[1]);
+                link.dataset.capitulo = match[2];
+                link.dataset.versiculo = match[3] || "";
+                link.dataset.fim = match[4] || "";
+                fragmento.appendChild(link);
+
+                ultimaPosicao = regexReferencia.lastIndex;
+            }
+
+            fragmento.appendChild(document.createTextNode(texto.slice(ultimaPosicao)));
+            node.parentNode.replaceChild(fragmento, node);
+        });
+
+        conteudo.dataset.referencias = "ok";
+    });
+}
+
+async function consultarReferencia(livro, capitulo, versiculo, fim) {
+    const idLivro = livrosBiblia[normalizarLivro(livro)];
+
+    if (!idLivro) throw new Error("Livro bíblico não reconhecido.");
+
+    let caminho = `https://api.midvash.com/v1/alm1911/${idLivro}/${capitulo}`;
+
+    if (versiculo) {
+        caminho += `/${versiculo}${fim ? "-" + fim : ""}`;
+    }
+
+    const resposta = await fetch(caminho);
+    if (!resposta.ok) throw new Error("Não foi possível consultar a API.");
+
+    const resultado = await resposta.json();
+
+    return {
+        texto: resultado.data && resultado.data.text
+            ? resultado.data.text
+            : "O texto bíblico não foi retornado pela API.",
+        copyright: resultado.meta && resultado.meta.copyright
+            ? resultado.meta.copyright
+            : ""
+    };
+}
+
+function abrirBiblia(referencia) {
+    const livro = referencia.dataset.livro;
+    const capitulo = referencia.dataset.capitulo;
+    const versiculo = referencia.dataset.versiculo;
+    const fim = referencia.dataset.fim;
+
+    const nomeExibido = referencia.textContent;
+
+    modalTitulo.textContent = nomeExibido;
+    estadoBiblia.textContent = "Buscando o texto bíblico online...";
+    textoBiblico.textContent = "";
+    document.getElementById("fonteBiblica").textContent =
+        "Fonte: API Midvash. Almeida 1911 — Texto histórico de consulta.";
+
+    const urlOnline = `https://www.bibliaonline.com.br/arc/${livro}/${capitulo}`;
+    document.getElementById("linkBiblia").href = urlOnline;
+
+    modal.classList.add("aberto");
+    modal.setAttribute("aria-hidden","false");
+    document.getElementById("fecharModal").focus();
+
+    consultarReferencia(livro, capitulo, versiculo, fim)
+        .then(resultado => {
+            estadoBiblia.textContent = "Almeida 1911 — Texto histórico de consulta";
+            textoBiblico.textContent = resultado.texto;
+            document.getElementById("fonteBiblica").textContent =
+                "Fonte: API Midvash. A edição Almeida 1911 é histórica e não deve ser confundida com revisões modernas da ARC. " +
+                (resultado.copyright || "");
+        })
+        .catch(() => {
+            estadoBiblia.textContent =
+                "Não foi possível carregar o texto bíblico pela API neste momento.";
+            textoBiblico.textContent =
+                "Você pode consultar esta referência diretamente na Bíblia online pelo botão abaixo.";
+        });
+}
+
+function fecharBiblia() {
+    modal.classList.remove("aberto");
+    modal.setAttribute("aria-hidden","true");
+}
+
+document.addEventListener("click", event => {
+    const referencia = event.target.closest("a.referencia");
+
+    if (referencia) {
+        event.preventDefault();
+        abrirBiblia(referencia);
+    }
+});
+
+document.getElementById("fecharModal").addEventListener("click", fecharBiblia);
+document.getElementById("fecharModal2").addEventListener("click", fecharBiblia);
+
+modal.addEventListener("click", event => {
+    if (event.target === modal) fecharBiblia();
+});
+
+/* =====================================================
+   INICIALIZAÇÃO
+===================================================== */
+
+renderizarLivro();
+atualizarNavegacao();
+prepararReferencias();
+atualizarProgresso();
+
+</script>
+
+</body>
+</html>

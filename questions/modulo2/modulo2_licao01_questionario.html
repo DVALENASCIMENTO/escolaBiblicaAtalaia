@@ -1,0 +1,1224 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avaliação Bíblica | Ministério Atalaia</title>
+
+<style>
+:root {
+    --azul: #061f39;
+    --azul2: #102f4e;
+    --dourado: #c9a45c;
+    --creme: #f7f2e8;
+    --texto: #263445;
+    --verde: #237a4b;
+    --vermelho: #a83232;
+    --branco: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #edf0f3;
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    background: linear-gradient(135deg, var(--azul), var(--azul2));
+    color: white;
+    text-align: center;
+    padding: 42px 20px;
+    border-bottom: 5px solid var(--dourado);
+}
+
+header .marca {
+    color: var(--dourado);
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 14px;
+}
+
+header h1 {
+    margin: 12px 0 4px;
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 5vw, 38px);
+    letter-spacing: 1px;
+}
+
+header p {
+    margin: 5px 0;
+    color: #e6eaf0;
+}
+
+main {
+    width: min(100% - 28px, 950px);
+    margin: 28px auto 60px;
+}
+
+.painel {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.06);
+}
+
+.painel h2 {
+    color: var(--azul);
+    font-family: Georgia, serif;
+    margin-top: 0;
+}
+
+.identificacao {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.identificacao div {
+    background: var(--creme);
+    padding: 13px;
+    border-left: 3px solid var(--dourado);
+}
+
+.identificacao strong {
+    display: block;
+    color: var(--azul);
+    font-size: 13px;
+}
+
+.versiculo {
+    background: var(--creme);
+    border-left: 4px solid var(--dourado);
+    padding: 20px;
+    margin-top: 18px;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-style: italic;
+}
+
+.versiculo small {
+    display: block;
+    margin-top: 10px;
+    font-family: Arial, sans-serif;
+    font-style: normal;
+    font-weight: bold;
+    color: var(--azul);
+}
+
+.progresso-area {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255,255,255,.97);
+    padding: 14px 18px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.1);
+    margin-bottom: 22px;
+}
+
+.progresso-texto {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-weight: bold;
+    color: var(--azul);
+    font-size: 14px;
+}
+
+.barra {
+    height: 10px;
+    background: #e3e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 9px;
+}
+
+.barra-preenchida {
+    height: 100%;
+    width: 0%;
+    background: var(--dourado);
+    transition: width .25s;
+}
+
+.questao {
+    background: white;
+    border: 1px solid #e0e4e8;
+    border-radius: 9px;
+    padding: 22px;
+    margin-bottom: 17px;
+    min-width: 0;
+}
+
+.questao legend {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 15px;
+    color: var(--azul);
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.numero {
+    display: inline-block;
+    color: #8a682c;
+    background: #f5ecd9;
+    padding: 3px 9px;
+    border-radius: 5px;
+    margin-right: 7px;
+    font-size: 13px;
+}
+
+.alternativa {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 13px;
+    border: 1px solid #e2e6e9;
+    border-radius: 6px;
+    margin: 8px 0;
+    cursor: pointer;
+    transition: background .15s, border .15s;
+}
+
+.alternativa:hover {
+    background: #f5f7f9;
+    border-color: var(--dourado);
+}
+
+.alternativa input {
+    margin-top: 5px;
+    accent-color: var(--azul);
+    flex-shrink: 0;
+}
+
+.alternativa.correta {
+    background: #e7f4eb;
+    border-color: var(--verde);
+    color: #155b35;
+}
+
+.alternativa.incorreta {
+    background: #faeaea;
+    border-color: var(--vermelho);
+    color: #862626;
+}
+
+.questao.corrigida {
+    border-left: 4px solid var(--verde);
+}
+
+.questao.corrigida.errou {
+    border-left-color: var(--vermelho);
+}
+
+button {
+    border: 0;
+    border-radius: 6px;
+    padding: 14px 22px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity .2s, transform .2s;
+}
+
+button:hover {
+    opacity: .9;
+    transform: translateY(-1px);
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--dourado);
+    outline-offset: 3px;
+}
+
+.botao-principal {
+    background: var(--azul);
+    color: white;
+}
+
+.botao-secundario {
+    background: #e8edf1;
+    color: var(--azul);
+}
+
+.botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+#resultado {
+    display: none;
+}
+
+.resultado-numero {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    color: var(--azul);
+    font-weight: bold;
+}
+
+.status-aprovado {
+    color: var(--verde);
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.status-reprovado {
+    color: var(--vermelho);
+    font-weight: bold;
+    font-size: 20px;
+}
+
+#certificado {
+    display: none;
+    background: #fffdf8;
+    border: 9px double var(--dourado);
+    padding: 35px;
+    text-align: center;
+    margin-top: 25px;
+    color: var(--azul);
+}
+
+.certificado-interior {
+    border: 1px solid #d8c28f;
+    padding: 30px 20px;
+}
+
+.certificado-marca {
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #8a682c;
+    font-size: 14px;
+}
+
+#certificado h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    letter-spacing: 4px;
+    margin: 22px 0 0;
+}
+
+#certificado h3 {
+    font-size: 15px;
+    letter-spacing: 2px;
+    margin-top: 0;
+}
+
+.nome-certificado {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: bold;
+    border-bottom: 1px solid var(--dourado);
+    padding: 10px;
+    margin: 15px auto;
+    max-width: 650px;
+    overflow-wrap: anywhere;
+}
+
+.detalhes-certificado {
+    margin: 20px auto;
+    line-height: 1.9;
+}
+
+.certificado-versiculo {
+    font-family: Georgia, serif;
+    font-style: italic;
+    margin: 20px auto;
+    max-width: 650px;
+}
+
+.rodape-certificado {
+    color: #8a682c;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-top: 25px;
+}
+
+footer {
+    text-align: center;
+    color: #687583;
+    font-size: 12px;
+    padding: 25px;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 30px 15px;
+    }
+
+    .painel {
+        padding: 18px;
+    }
+
+    .questao {
+        padding: 17px;
+    }
+
+    .botoes button {
+        width: 100%;
+    }
+
+    #certificado {
+        padding: 12px;
+        border-width: 5px;
+    }
+
+    .certificado-interior {
+        padding: 20px 10px;
+    }
+}
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 10mm;
+    }
+
+    body {
+        background: white;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #certificado,
+    #certificado * {
+        visibility: visible !important;
+    }
+
+    #certificado {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        border: 8px double var(--dourado);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .certificado-interior {
+        min-height: 175mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .nao-imprimir {
+        display: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="marca">MINISTÉRIO ATALAIA</div>
+    <h1>AVALIAÇÃO BÍBLICA</h1>
+    <p>Escola Bíblica Atalaia</p>
+    <p>Curso 2 — O Preço do Discipulado</p>
+</header>
+
+<main>
+
+<section class="painel">
+    <h2>O Chamado de Jesus: Segue-me!</h2>
+
+    <div class="identificacao">
+        <div>
+            <strong>CURSO</strong>
+            O Preço do Discipulado
+        </div>
+        <div>
+            <strong>MÓDULO</strong>
+            Módulo 2
+        </div>
+        <div>
+            <strong>LIÇÃO</strong>
+            Lição 1
+        </div>
+        <div>
+            <strong>REFERÊNCIA PRINCIPAL</strong>
+            Mateus 4:18-22
+        </div>
+        <div>
+            <strong>ESTUDO COMPLEMENTAR</strong>
+            Lucas 5:1-11
+        </div>
+        <div>
+            <strong>QUANTIDADE</strong>
+            40 questões
+        </div>
+    </div>
+
+    <div class="versiculo">
+        “E disse-lhes: Vinde após mim, e eu vos farei pescadores de homens.”
+        <small>Mateus 4:19 — ARC</small>
+    </div>
+</section>
+
+<section class="painel">
+    <h2>Orientações da avaliação</h2>
+    <p>
+        Esta avaliação tem como objetivo verificar a compreensão dos
+        ensinamentos apresentados na primeira lição do Módulo 2.
+        Leia cada pergunta com atenção e marque apenas uma alternativa.
+    </p>
+    <ul>
+        <li>São 40 questões de múltipla escolha.</li>
+        <li>Cada questão possui quatro alternativas.</li>
+        <li>Selecione somente uma resposta por questão.</li>
+        <li>É necessário responder a todas as questões para finalizar.</li>
+        <li>A aprovação exige aproveitamento superior a 70%.</li>
+        <li>O certificado será disponibilizado somente aos aprovados.</li>
+    </ul>
+</section>
+
+<div class="progresso-area">
+    <div class="progresso-texto">
+        <span>Progresso da avaliação</span>
+        <span id="contador">0 de 40 respondidas</span>
+    </div>
+    <div class="barra">
+        <div class="barra-preenchida" id="barraPreenchida"></div>
+    </div>
+</div>
+
+<form id="formulario">
+
+<!-- QUESTÃO 1 -->
+<fieldset class="questao" data-correct="B">
+<legend><span class="numero">01</span>Segundo Mateus 4:18-22, onde Jesus encontrou Simão Pedro e André?</legend>
+<label class="alternativa"><input type="radio" name="q1" value="A"> Em uma sinagoga, durante uma reunião.</label>
+<label class="alternativa"><input type="radio" name="q1" value="B"> Junto ao mar da Galileia, lançando a rede ao mar.</label>
+<label class="alternativa"><input type="radio" name="q1" value="C"> No templo de Jerusalém, oferecendo sacrifícios.</label>
+<label class="alternativa"><input type="radio" name="q1" value="D"> Em uma estrada, viajando para Jerusalém.</label>
+</fieldset>
+
+<!-- QUESTÃO 2 -->
+<fieldset class="questao" data-correct="C">
+<legend><span class="numero">02</span>Qual foi a ordem de Jesus aos primeiros discípulos chamados nessa passagem?</legend>
+<label class="alternativa"><input type="radio" name="q2" value="A"> Construí uma sinagoga para mim.</label>
+<label class="alternativa"><input type="radio" name="q2" value="B"> Voltai para vossas famílias.</label>
+<label class="alternativa"><input type="radio" name="q2" value="C"> Vinde após mim.</label>
+<label class="alternativa"><input type="radio" name="q2" value="D"> Permanecei em vossas profissões.</label>
+</fieldset>
+
+<!-- QUESTÃO 3 -->
+<fieldset class="questao" data-correct="A">
+<legend><span class="numero">03</span>De acordo com a lição, de quem parte o chamado para seguir a Cristo?</legend>
+<label class="alternativa"><input type="radio" name="q3" value="A"> Do próprio Jesus.</label>
+<label class="alternativa"><input type="radio" name="q3" value="B"> Exclusivamente da vontade humana.</label>
+<label class="alternativa"><input type="radio" name="q3" value="C"> Da aprovação da sociedade.</label>
+<label class="alternativa"><input type="radio" name="q3" value="D"> Da posição profissional da pessoa.</label>
+</fieldset>
+
+<!-- QUESTÃO 4 -->
+<fieldset class="questao" data-correct="D">
+<legend><span class="numero">04</span>O que significa reconhecer a autoridade de Jesus no chamado?</legend>
+<label class="alternativa"><input type="radio" name="q4" value="A"> Considerar Jesus apenas um conselheiro.</label>
+<label class="alternativa"><input type="radio" name="q4" value="B"> Seguir somente quando for conveniente.</label>
+<label class="alternativa"><input type="radio" name="q4" value="C"> Colocar as próprias opiniões acima de sua vontade.</label>
+<label class="alternativa"><input type="radio" name="q4" value="D"> Reconhecer que Ele tem autoridade para dirigir nossa vida.</label>
+</fieldset>
+
+<!-- QUESTÃO 5 -->
+<fieldset class="questao" data-correct="B">
+<legend><span class="numero">05</span>Qual era a atividade de Simão Pedro e André quando Jesus os chamou?</legend>
+<label class="alternativa"><input type="radio" name="q5" value="A"> Eram cobradores de impostos.</label>
+<label class="alternativa"><input type="radio" name="q5" value="B"> Eram pescadores.</label>
+<label class="alternativa"><input type="radio" name="q5" value="C"> Eram soldados romanos.</label>
+<label class="alternativa"><input type="radio" name="q5" value="D"> Eram sacerdotes do templo.</label>
+</fieldset>
+
+<!-- QUESTÃO 6 -->
+<fieldset class="questao" data-correct="C">
+<legend><span class="numero">06</span>O que a expressão “deixando as redes” representa no contexto da lição?</legend>
+<label class="alternativa"><input type="radio" name="q6" value="A"> A rejeição de toda atividade profissional.</label>
+<label class="alternativa"><input type="radio" name="q6" value="B"> A obrigação de abandonar todos os bens materiais.</label>
+<label class="alternativa"><input type="radio" name="q6" value="C"> A disposição de colocar o chamado de Jesus acima das antigas prioridades.</label>
+<label class="alternativa"><input type="radio" name="q6" value="D"> A necessidade de procurar uma profissão diferente.</label>
+</fieldset>
+
+<!-- QUESTÃO 7 -->
+<fieldset class="questao" data-correct="A">
+<legend><span class="numero">07</span>Segundo a lição, o chamado de Jesus está condicionado aos critérios humanos de capacidade e destaque?</legend>
+<label class="alternativa"><input type="radio" name="q7" value="A"> Não. Deus não chama as pessoas segundo os critérios humanos de destaque.</label>
+<label class="alternativa"><input type="radio" name="q7" value="B"> Sim. Somente pessoas famosas podem ser chamadas.</label>
+<label class="alternativa"><input type="radio" name="q7" value="C"> Sim. O chamado depende de posição social.</label>
+<label class="alternativa"><input type="radio" name="q7" value="D"> Sim. O chamado é reservado aos mais ricos.</label>
+</fieldset>
+
+<!-- QUESTÃO 8 -->
+<fieldset class="questao" data-correct="D">
+<legend><span class="numero">08</span>O que Jesus promete ao dizer: “Eu vos farei pescadores de homens”?</legend>
+<label class="alternativa"><input type="radio" name="q8" value="A"> Que os discípulos nunca enfrentariam dificuldades.</label>
+<label class="alternativa"><input type="radio" name="q8" value="B"> Que receberiam riqueza e reconhecimento público.</label>
+<label class="alternativa"><input type="radio" name="q8" value="C"> Que continuariam trabalhando somente com pesca.</label>
+<label class="alternativa"><input type="radio" name="q8" value="D"> Que seriam transformados e preparados para participar da missão de alcançar pessoas.</label>
+</fieldset>
+
+<!-- QUESTÃO 9 -->
+<fieldset class="questao" data-correct="B">
+<legend><span class="numero">09</span>Qual é a relação entre seguir Jesus e aprender com Ele?</legend>
+<label class="alternativa"><input type="radio" name="q9" value="A"> Seguir Jesus dispensa aprendizado.</label>
+<label class="alternativa"><input type="radio" name="q9" value="B"> O discípulo aprende com Jesus e permite que seus ensinamentos orientem sua vida.</label>
+<label class="alternativa"><input type="radio" name="q9" value="C"> O aprendizado acontece somente antes da conversão.</label>
+<label class="alternativa"><input type="radio" name="q9" value="D"> O discípulo deve aprender apenas com a sociedade.</label>
+</fieldset>
+
+<!-- QUESTÃO 10 -->
+<fieldset class="questao" data-correct="C">
+<legend><span class="numero">10</span>O que significa compreender o discipulado como um compromisso contínuo?</legend>
+<label class="alternativa"><input type="radio" name="q10" value="A"> Tomar uma decisão e nunca mais precisar obedecer.</label>
+<label class="alternativa"><input type="radio" name="q10" value="B"> Participar de uma atividade religiosa ocasional.</label>
+<label class="alternativa"><input type="radio" name="q10" value="C"> Continuar seguindo e obedecendo a Jesus ao longo da vida.</label>
+<label class="alternativa"><input type="radio" name="q10" value="D"> Seguir Jesus somente nos momentos favoráveis.</label>
+</fieldset>
+
+<!-- QUESTÃO 11 -->
+<fieldset class="questao" data-correct="A">
+<legend><span class="numero">11</span>Em Lucas 5:1-11, de quem era o barco utilizado por Jesus para ensinar a multidão?</legend>
+<label class="alternativa"><input type="radio" name="q11" value="A"> Simão Pedro.</label>
+<label class="alternativa"><input type="radio" name="q11" value="B"> Mateus.</label>
+<label class="alternativa"><input type="radio" name="q11" value="C"> João Batista.</label>
+<label class="alternativa"><input type="radio" name="q11" value="D"> Zaqueu.</label>
+</fieldset>
+
+<!-- QUESTÃO 12 -->
+<fieldset class="questao" data-correct="D">
+<legend><span class="numero">12</span>Depois de ensinar a multidão, qual orientação Jesus deu a Simão?</legend>
+<label class="alternativa"><input type="radio" name="q12" value="A"> Que retornasse imediatamente para casa.</label>
+<label class="alternativa"><input type="radio" name="q12" value="B"> Que vendesse o barco.</label>
+<label class="alternativa"><input type="radio" name="q12" value="C"> Que procurasse outros pescadores na cidade.</label>
+<label class="alternativa"><input type="radio" name="q12" value="D"> Que fosse para águas mais profundas e lançasse as redes para pescar.</label>
+</fieldset>
+
+<!-- QUESTÃO 13 -->
+<fieldset class="questao" data-correct="B">
+<legend><span class="numero">13</span>Como Simão respondeu inicialmente à orientação de Jesus em Lucas 5?</legend>
+<label class="alternativa"><input type="radio" name="q13" value="A"> Disse que nunca mais voltaria a pescar.</label>
+<label class="alternativa"><input type="radio" name="q13" value="B"> Relatou que haviam trabalhado durante toda a noite e nada haviam apanhado, mas lançaria a rede conforme a palavra de Jesus.</label>
+<label class="alternativa"><input type="radio" name="q13" value="C"> Recusou-se imediatamente a obedecer.</label>
+<label class="alternativa"><input type="radio" name="q13" value="D"> Pediu que Jesus esperasse até o dia seguinte.</label>
+</fieldset>
+
+<!-- QUESTÃO 14 -->
+<fieldset class="questao" data-correct="C">
+<legend><span class="numero">14</span>O que aconteceu quando os pescadores obedeceram à palavra de Jesus?</legend>
+<label class="alternativa"><input type="radio" name="q14" value="A"> As redes se romperam sem nenhum peixe.</label>
+<label class="alternativa"><input type="radio" name="q14" value="B"> O barco ficou sem condições de navegar.</label>
+<label class="alternativa"><input type="radio" name="q14" value="C"> Apanharam uma grande quantidade de peixes, a ponto de as redes começarem a romper-se.</label>
+<label class="alternativa"><input type="radio" name="q14" value="D"> Os pescadores decidiram abandonar a pesca imediatamente.</label>
+</fieldset>
+
+<!-- QUESTÃO 15 -->
+<fieldset class="questao" data-correct="A">
+<legend><span class="numero">15</span>Qual foi a reação de Pedro diante da pesca extraordinária?</legend>
+<label class="alternativa"><input type="radio" name="q15" value="A"> Reconheceu sua condição diante de Jesus, dizendo que era um homem pecador.</label>
+<label class="alternativa"><input type="radio" name="q15" value="B"> Afirmou que o resultado aconteceu por sua própria capacidade.</label>
+<label class="alternativa"><input type="radio" name="q15" value="C"> Pediu que Jesus deixasse o barco imediatamente.</label>
+<label class="alternativa"><input type="radio" name="q15" value="D"> Decidiu que não precisava mais aprender com Jesus.</label>
+</fieldset>
+
+<!-- QUESTÃO 16 -->
+<fieldset class="questao" data-correct="D">
+<legend><span class="numero">16</span>Qual palavra Jesus dirigiu a Simão depois de sua reação diante da pesca?</legend>
+<label class="alternativa"><input type="radio" name="q16" value="A"> Desiste.</label>
+<label class="alternativa"><input type="radio" name="q16" value="B"> Afasta-te.</label>
+<label class="alternativa"><input type="radio" name="q16" value="C"> Esconde-te.</label>
+<label class="alternativa"><input type="radio" name="q16" value="D"> Não temas.</label>
+</fieldset>
+
+<!-- QUESTÃO 17 -->
+<fieldset class="questao" data-correct="B">
+<legend><span class="numero">17</span>O que a reação de Pedro diante de Jesus ensina sobre o encontro com Cristo?</legend>
+<label class="alternativa"><input type="radio" name="q17" value="A"> Que o ser humano deve esconder suas limitações.</label>
+<label class="alternativa"><input type="radio" name="q17" value="B"> Que a presença de Jesus conduz ao reconhecimento da própria condição e à dependência dele.</label>
+<label class="alternativa"><input type="radio" name="q17" value="C"> Que somente pessoas sem falhas podem seguir Jesus.</label>
+<label class="alternativa"><input type="radio" name="q17" value="D"> Que o chamado depende de nunca ter cometido erros.</label>
+</fieldset>
+
+<!-- QUESTÃO 18 -->
+<fieldset class="questao" data-correct="C">
+<legend><span class="numero">18</span>Segundo Lucas 5:11, o que fizeram os pescadores depois de levar os barcos para terra?</legend>
+<label class="alternativa"><input type="radio" name="q18" value="A"> Voltaram ao trabalho habitual sem qualquer mudança.</label>
+<label class="alternativa"><input type="radio" name="q18" value="B"> Venderam todos os peixes no mercado.</label>
+<label class="alternativa"><input type="radio" name="q18" value="C"> Deixaram tudo e seguiram Jesus.</label>
+<label class="alternativa"><input type="radio" name="q18" value="D"> Retornaram para procurar outros barcos.</label>
+</fieldset>
+
+<!-- QUESTÃO 19 -->
+<fieldset class="questao" data-correct="A">
+<legend><span class="numero">19</span>Qual é o ensinamento principal da pesca extraordinária em relação à obediência?</legend>
+<label class="alternativa"><input type="radio" name="q19" value="A"> A palavra de Jesus deve ser obedecida mesmo quando a experiência humana parece indicar o contrário.</label>
+<label class="alternativa"><input type="radio" name="q19" value="B"> A experiência profissional sempre deve prevalecer sobre a palavra de Jesus.</label>
+<label class="alternativa"><input type="radio" name="q19" value="C"> A obediência só é necessária quando existe garantia de sucesso.</label>
+<label class="alternativa"><input type="radio" name="q19" value="D"> A fé elimina toda necessidade de trabalho.</label>
+</fieldset>
+
+<!-- QUESTÃO 20 -->
+<fieldset class="questao" data-correct="D">
+<legend><span class="numero">20</span>O que a expressão “não temas” demonstra no contexto do chamado de Pedro?</legend>
+<label class="alternativa"><input type="radio" name="q20" value="A"> Que Pedro nunca mais enfrentaria desafios.</label>
+<label class="alternativa"><input type="radio" name="q20" value="B"> Que o medo é sempre sinal de rejeição divina.</label>
+<label class="alternativa"><input type="radio" name="q20" value="C"> Que Pedro deveria abandonar imediatamente sua família.</label>
+<label class="alternativa"><input type="radio" name="q20" value="D"> Que Jesus o encorajava a prosseguir no chamado, apesar de sua percepção de indignidade.</label>
+</fieldset>
+
+<!-- QUESTÃO 21 -->
+<fieldset class="questao" data-correct="C">
+<legend><span class="numero">21</span>De acordo com a lição, o chamado de Jesus exige que a pessoa seja perfeita antes de começar a segui-lo?</legend>
+<label class="alternativa"><input type="radio" name="q21" value="A"> Sim. A perfeição deve ser alcançada antes do chamado.</label>
+<label class="alternativa"><input type="radio" name="q21" value="B"> Sim. Jesus chama apenas quem nunca pecou.</label>
+<label class="alternativa"><input type="radio" name="q21" value="C"> Não. Jesus chama pessoas que precisam aprender, crescer e ser transformadas.</label>
+<label class="alternativa"><input type="radio" name="q21" value="D"> Não. A transformação pessoal não tem relação com o discipulado.</label>
+</fieldset>
+
+<!-- QUESTÃO 22 -->
+<fieldset class="questao" data-correct="A">
+<legend><span class="numero">22</span>O que significa a transformação progressiva na vida do discípulo?</legend>
+<label class="alternativa"><input type="radio" name="q22" value="A"> Crescer continuamente na obediência e no caráter de Cristo.</label>
+<label class="alternativa"><input type="radio" name="q22" value="B"> Tornar-se perfeito imediatamente em todos os aspectos.</label>
+<label class="alternativa"><input type="radio" name="q22" value="C"> Abandonar o aprendizado depois da primeira decisão.</label>
+<label class="alternativa"><input type="radio" name="q22" value="D"> Mudar apenas a aparência exterior.</label>
+</fieldset>
+
+<!-- QUESTÃO 23 -->
+<fieldset class="questao" data-correct="B">
+<legend><span class="numero">23</span>Segundo a lição, para que Jesus prepara aqueles que chama?</legend>
+<label class="alternativa"><input type="radio" name="q23" value="A"> Para buscar exclusivamente reconhecimento pessoal.</label>
+<label class="alternativa"><input type="radio" name="q23" value="B"> Para participar de sua missão e servir segundo sua vontade.</label>
+<label class="alternativa"><input type="radio" name="q23" value="C"> Para viver sem responsabilidades.</label>
+<label class="alternativa"><input type="radio" name="q23" value="D"> Para competir por posições de destaque.</label>
+</fieldset>
+
+<!-- QUESTÃO 24 -->
+<fieldset class="questao" data-correct="D">
+<legend><span class="numero">24</span>O que significa ser “pescador de homens” no ensino de Jesus?</legend>
+<label class="alternativa"><input type="radio" name="q24" value="A"> Obrigar pessoas a aceitar uma religião.</label>
+<label class="alternativa"><input type="radio" name="q24" value="B"> Buscar vantagens financeiras por meio da fé.</label>
+<label class="alternativa"><input type="radio" name="q24" value="C"> Procurar seguidores para obter prestígio pessoal.</label>
+<label class="alternativa"><input type="radio" name="q24" value="D"> Participar da missão de anunciar o evangelho e conduzir pessoas ao conhecimento de Cristo.</label>
+</fieldset>
+
+<!-- QUESTÃO 25 -->
+<fieldset class="questao" data-correct="A">
+<legend><span class="numero">25</span>Qual deve ser a motivação do discípulo ao testemunhar de Cristo?</legend>
+<label class="alternativa"><input type="radio" name="q25" value="A"> Amor a Deus e ao próximo, fidelidade ao evangelho e compromisso com a missão.</label>
+<label class="alternativa"><input type="radio" name="q25" value="B"> Desejo de ser admirado pelas pessoas.</label>
+<label class="alternativa"><input type="radio" name="q25" value="C"> Busca de poder sobre os outros.</label>
+<label class="alternativa"><input type="radio" name="q25" value="D"> Interesse em receber recompensas humanas.</label>
+</fieldset>
+
+<!-- QUESTÃO 26 -->
+<fieldset class="questao" data-correct="C">
+<legend><span class="numero">26</span>Qual alternativa apresenta uma compreensão correta sobre o chamado e a profissão?</legend>
+<label class="alternativa"><input type="radio" name="q26" value="A"> Todo cristão precisa abandonar sua profissão imediatamente.</label>
+<label class="alternativa"><input type="radio" name="q26" value="B"> Ter uma profissão impede alguém de seguir Jesus.</label>
+<label class="alternativa"><input type="radio" name="q26" value="C"> Seguir Jesus não significa necessariamente abandonar a profissão; significa colocar Cristo em primeiro lugar.</label>
+<label class="alternativa"><input type="radio" name="q26" value="D"> O trabalho profissional deve ocupar sempre o primeiro lugar na vida.</label>
+</fieldset>
+
+<!-- QUESTÃO 27 -->
+<fieldset class="questao" data-correct="B">
+<legend><span class="numero">27</span>O chamado de Jesus exige que alguém abandone irresponsavelmente sua família?</legend>
+<label class="alternativa"><input type="radio" name="q27" value="A"> Sim. A fé exige negligenciar os familiares.</label>
+<label class="alternativa"><input type="radio" name="q27" value="B"> Não. O chamado não deve ser interpretado como autorização para abandonar irresponsavelmente as responsabilidades familiares.</label>
+<label class="alternativa"><input type="radio" name="q27" value="C"> Sim. O discipulado elimina todos os deveres familiares.</label>
+<label class="alternativa"><input type="radio" name="q27" value="D"> Não. A família deve ocupar o lugar de Jesus.</label>
+</fieldset>
+
+<!-- QUESTÃO 28 -->
+<fieldset class="questao" data-correct="D">
+<legend><span class="numero">28</span>Qual afirmação representa corretamente o ensino da lição sobre sofrimento?</legend>
+<label class="alternativa"><input type="radio" name="q28" value="A"> O discípulo deve procurar sofrimento para provar sua fé.</label>
+<label class="alternativa"><input type="radio" name="q28" value="B"> Todo sofrimento significa que a pessoa está fora da vontade de Deus.</label>
+<label class="alternativa"><input type="radio" name="q28" value="C"> Seguir Jesus garante ausência de dificuldades.</label>
+<label class="alternativa"><input type="radio" name="q28" value="D"> Seguir Jesus pode envolver dificuldades, mas não significa buscar sofrimento deliberadamente.</label>
+</fieldset>
+
+<!-- QUESTÃO 29 -->
+<fieldset class="questao" data-correct="A">
+<legend><span class="numero">29</span>O chamado de Jesus deve ser entendido como uma decisão limitada a momentos de culto?</legend>
+<label class="alternativa"><input type="radio" name="q29" value="A"> Não. É um compromisso para toda a vida, que envolve as decisões diárias.</label>
+<label class="alternativa"><input type="radio" name="q29" value="B"> Sim. A obediência é necessária apenas durante os cultos.</label>
+<label class="alternativa"><input type="radio" name="q29" value="C"> Sim. Fora da igreja não existem responsabilidades espirituais.</label>
+<label class="alternativa"><input type="radio" name="q29" value="D"> Não. O chamado exige somente uma decisão emocional.</label>
+</fieldset>
+
+<!-- QUESTÃO 30 -->
+<fieldset class="questao" data-correct="C">
+<legend><span class="numero">30</span>Qual atitude demonstra que alguém compreendeu o chamado para toda a vida?</legend>
+<label class="alternativa"><input type="radio" name="q30" value="A"> Obedecer somente quando não existe oposição.</label>
+<label class="alternativa"><input type="radio" name="q30" value="B"> Participar de atividades religiosas sem mudar suas atitudes.</label>
+<label class="alternativa"><input type="radio" name="q30" value="C"> Buscar diariamente viver de acordo com os ensinamentos de Jesus.</label>
+<label class="alternativa"><input type="radio" name="q30" value="D"> Considerar que o compromisso terminou após a conversão.</label>
+</fieldset>
+
+<!-- QUESTÃO 31 -->
+<fieldset class="questao" data-correct="D">
+<legend><span class="numero">31</span>O que o exemplo de Mateus, apresentado na lição, ilustra?</legend>
+<label class="alternativa"><input type="radio" name="q31" value="A"> Que Jesus chama somente pessoas que trabalham no templo.</label>
+<label class="alternativa"><input type="radio" name="q31" value="B"> Que a profissão determina quem pode ou não seguir Jesus.</label>
+<label class="alternativa"><input type="radio" name="q31" value="C"> Que o chamado de Jesus é destinado apenas aos pescadores.</label>
+<label class="alternativa"><input type="radio" name="q31" value="D"> Que Jesus chama pessoas de diferentes realidades e profissões para segui-lo.</label>
+</fieldset>
+
+<!-- QUESTÃO 32 -->
+<fieldset class="questao" data-correct="B">
+<legend><span class="numero">32</span>O que o exemplo do jovem rico ensina em relação ao discipulado?</legend>
+<label class="alternativa"><input type="radio" name="q32" value="A"> Que a riqueza garante a aprovação de Deus.</label>
+<label class="alternativa"><input type="radio" name="q32" value="B"> Que aquilo que ocupa o lugar de Deus no coração pode impedir uma resposta de entrega ao chamado.</label>
+<label class="alternativa"><input type="radio" name="q32" value="C"> Que pessoas ricas não podem receber a salvação.</label>
+<label class="alternativa"><input type="radio" name="q32" value="D"> Que seguir Jesus depende de possuir muitos bens.</label>
+</fieldset>
+
+<!-- QUESTÃO 33 -->
+<fieldset class="questao" data-correct="A">
+<legend><span class="numero">33</span>O exemplo de Zaqueu está relacionado a qual aspecto da resposta ao encontro com Jesus?</legend>
+<label class="alternativa"><input type="radio" name="q33" value="A"> A transformação demonstrada por atitudes concretas de arrependimento.</label>
+<label class="alternativa"><input type="radio" name="q33" value="B"> A manutenção de práticas injustas depois de conhecer Jesus.</label>
+<label class="alternativa"><input type="radio" name="q33" value="C"> A busca de reconhecimento político.</label>
+<label class="alternativa"><input type="radio" name="q33" value="D"> A ideia de que bens materiais são mais importantes que a obediência.</label>
+</fieldset>
+
+<!-- QUESTÃO 34 -->
+<fieldset class="questao" data-correct="C">
+<legend><span class="numero">34</span>O exemplo de Saulo, posteriormente conhecido como Paulo, aponta para qual verdade?</legend>
+<label class="alternativa"><input type="radio" name="q34" value="A"> Que ninguém pode mudar sua maneira de viver.</label>
+<label class="alternativa"><input type="radio" name="q34" value="B"> Que o passado de uma pessoa determina definitivamente seu futuro.</label>
+<label class="alternativa"><input type="radio" name="q34" value="C"> Que um encontro com Cristo pode transformar profundamente a vida e a direção de uma pessoa.</label>
+<label class="alternativa"><input type="radio" name="q34" value="D"> Que somente pessoas sem passado podem servir a Deus.</label>
+</fieldset>
+
+<!-- QUESTÃO 35 -->
+<fieldset class="questao" data-correct="D">
+<legend><span class="numero">35</span>Qual das alternativas expressa corretamente a relação entre salvação e esforço humano?</legend>
+<label class="alternativa"><input type="radio" name="q35" value="A"> A pessoa conquista a salvação por acumular boas obras.</label>
+<label class="alternativa"><input type="radio" name="q35" value="B"> A salvação é comprada por meio de sacrifícios pessoais.</label>
+<label class="alternativa"><input type="radio" name="q35" value="C"> A salvação depende de alcançar uma posição de destaque religioso.</label>
+<label class="alternativa"><input type="radio" name="q35" value="D"> A obediência é resposta ao chamado de Cristo, não uma forma de comprar ou merecer a salvação.</label>
+</fieldset>
+
+<!-- QUESTÃO 36 -->
+<fieldset class="questao" data-correct="B">
+<legend><span class="numero">36</span>Qual prática está de acordo com a aplicação proposta na lição?</legend>
+<label class="alternativa"><input type="radio" name="q36" value="A"> Adiar continuamente qualquer decisão de obediência.</label>
+<label class="alternativa"><input type="radio" name="q36" value="B"> Examinar as prioridades e buscar alinhar as escolhas diárias à vontade de Jesus.</label>
+<label class="alternativa"><input type="radio" name="q36" value="C"> Evitar aprender com outros cristãos.</label>
+<label class="alternativa"><input type="radio" name="q36" value="D"> Separar a fé das decisões pessoais.</label>
+</fieldset>
+
+<!-- QUESTÃO 37 -->
+<fieldset class="questao" data-correct="A">
+<legend><span class="numero">37</span>Qual é a importância da disposição para aprender no discipulado?</legend>
+<label class="alternativa"><input type="radio" name="q37" value="A"> Permite que o discípulo seja instruído por Jesus e amadureça na fé.</label>
+<label class="alternativa"><input type="radio" name="q37" value="B"> Demonstra que o discípulo não precisa praticar o que aprende.</label>
+<label class="alternativa"><input type="radio" name="q37" value="C"> Serve apenas para adquirir conhecimento intelectual.</label>
+<label class="alternativa"><input type="radio" name="q37" value="D"> Substitui a necessidade de obediência.</label>
+</fieldset>
+
+<!-- QUESTÃO 38 -->
+<fieldset class="questao" data-correct="C">
+<legend><span class="numero">38</span>Qual alternativa resume melhor a relação entre chamado e missão?</legend>
+<label class="alternativa"><input type="radio" name="q38" value="A"> O chamado tem como finalidade principal o benefício individual.</label>
+<label class="alternativa"><input type="radio" name="q38" value="B"> A missão é responsabilidade exclusiva dos primeiros discípulos.</label>
+<label class="alternativa"><input type="radio" name="q38" value="C"> Jesus chama pessoas para segui-lo e participar de sua missão.</label>
+<label class="alternativa"><input type="radio" name="q38" value="D"> O chamado não possui relação com o testemunho cristão.</label>
+</fieldset>
+
+<!-- QUESTÃO 39 -->
+<fieldset class="questao" data-correct="D">
+<legend><span class="numero">39</span>Qual atitude representa uma resposta de obediência diante do chamado de Jesus?</legend>
+<label class="alternativa"><input type="radio" name="q39" value="A"> Reconhecer o chamado, mas nunca tomar uma decisão.</label>
+<label class="alternativa"><input type="radio" name="q39" value="B"> Seguir Jesus apenas quando isso não exige mudança.</label>
+<label class="alternativa"><input type="radio" name="q39" value="C"> Colocar interesses pessoais acima de sua orientação.</label>
+<label class="alternativa"><input type="radio" name="q39" value="D"> Responder com fé, disposição e compromisso de viver segundo sua palavra.</label>
+</fieldset>
+
+<!-- QUESTÃO 40 -->
+<fieldset class="questao" data-correct="B">
+<legend><span class="numero">40</span>Qual afirmação apresenta a síntese central da Lição 1 — O Chamado de Jesus: Segue-me?</legend>
+<label class="alternativa"><input type="radio" name="q40" value="A"> Seguir Jesus significa apenas frequentar reuniões religiosas.</label>
+<label class="alternativa"><input type="radio" name="q40" value="B"> Seguir Jesus é reconhecer seu senhorio, responder ao seu chamado e assumir uma vida de aprendizado, obediência e missão.</label>
+<label class="alternativa"><input type="radio" name="q40" value="C"> Seguir Jesus significa buscar posição de destaque entre as pessoas.</label>
+<label class="alternativa"><input type="radio" name="q40" value="D"> Seguir Jesus é uma decisão sem consequências para as prioridades pessoais.</label>
+</fieldset>
+
+<div class="botoes">
+    <button type="button" class="botao-principal" id="finalizar">
+        Finalizar avaliação
+    </button>
+    <button type="button" class="botao-secundario" id="refazer">
+        Refazer avaliação
+    </button>
+</div>
+
+</form>
+
+<section class="painel" id="resultado" aria-live="polite">
+    <h2>Resultado da avaliação</h2>
+    <div class="resultado-numero" id="percentual">0%</div>
+    <p id="acertosTexto"></p>
+    <p id="statusResultado"></p>
+    <p id="mensagemResultado"></p>
+
+    <div id="areaCertificado" style="display:none;">
+        <hr>
+        <h2>Certificado de conclusão</h2>
+        <p>
+            Parabéns! Você alcançou o aproveitamento necessário.
+            Informe seu nome completo para emitir o certificado.
+        </p>
+
+        <label for="nomeParticipante"><strong>Nome completo</strong></label>
+        <input
+            type="text"
+            id="nomeParticipante"
+            maxlength="100"
+            autocomplete="name"
+            placeholder="Digite seu nome completo"
+            style="width:100%;padding:13px;margin:10px 0;border:1px solid #cbd2d9;border-radius:6px;font-size:16px;"
+        >
+
+        <button type="button" class="botao-principal" id="emitir">
+            Emitir certificado
+        </button>
+    </div>
+</section>
+
+<section id="certificado">
+    <div class="certificado-interior">
+        <div class="certificado-marca">MINISTÉRIO ATALAIA</div>
+        <p>Ensino e Formação Bíblica</p>
+
+        <h2>CERTIFICADO</h2>
+        <h3>DE CONCLUSÃO E APROVEITAMENTO</h3>
+
+        <p>Certificamos que</p>
+
+        <div class="nome-certificado" id="nomeImpresso"></div>
+
+        <p>
+            concluiu com aproveitamento a avaliação bíblica referente
+            à seguinte lição:
+        </p>
+
+        <h2 style="font-size:25px;letter-spacing:1px;">
+            O Chamado de Jesus: Segue-me!
+        </h2>
+
+        <div class="detalhes-certificado">
+            <strong>Curso:</strong> O Preço do Discipulado<br>
+            <strong>Módulo:</strong> 2 — Lição 1<br>
+            <strong>Aproveitamento:</strong> <span id="notaCertificado"></span><br>
+            <strong>Resultado:</strong> <span id="acertosCertificado"></span> de 40 questões corretas<br>
+            <strong>Data de emissão:</strong> <span id="dataCertificado"></span>
+        </div>
+
+        <div class="certificado-versiculo">
+            “E disse-lhes: Vinde após mim, e eu vos farei pescadores de homens.”
+            <br><strong>Mateus 4:19 — ARC</strong>
+        </div>
+
+        <div class="rodape-certificado">
+            PROCLAMANDO A VERDADE. FORMANDO DISCÍPULOS.
+        </div>
+    </div>
+</section>
+
+<div class="botoes nao-imprimir" id="botoesCertificado" style="display:none;">
+    <button type="button" class="botao-principal" id="imprimir">
+        Imprimir / Salvar em PDF
+    </button>
+    <button type="button" class="botao-secundario" id="voltar">
+        Voltar ao resultado
+    </button>
+</div>
+
+</main>
+
+<footer>
+    MINISTÉRIO ATALAIA • ESCOLA BÍBLICA ATALAIA
+</footer>
+
+<script>
+(function () {
+    "use strict";
+
+    const formulario = document.getElementById("formulario");
+    const questoes = Array.from(document.querySelectorAll(".questao"));
+    const contador = document.getElementById("contador");
+    const barra = document.getElementById("barraPreenchida");
+    const resultado = document.getElementById("resultado");
+
+    const totalQuestoes = 40;
+    const percentualAprovacao = 70;
+
+    let avaliacaoFinalizada = false;
+    let totalAcertos = 0;
+    let percentualFinal = 0;
+
+    function contarRespostas() {
+        let respondidas = 0;
+
+        for (let i = 1; i <= totalQuestoes; i++) {
+            if (document.querySelector('input[name="q' + i + '"]:checked')) {
+                respondidas++;
+            }
+        }
+
+        contador.textContent = respondidas + " de 40 respondidas";
+        barra.style.width = (respondidas / totalQuestoes * 100) + "%";
+
+        return respondidas;
+    }
+
+    formulario.addEventListener("change", function () {
+        if (!avaliacaoFinalizada) {
+            contarRespostas();
+        }
+    });
+
+    document.getElementById("finalizar").addEventListener("click", function () {
+        if (avaliacaoFinalizada) {
+            return;
+        }
+
+        const respondidas = contarRespostas();
+
+        if (respondidas !== totalQuestoes) {
+            const faltam = totalQuestoes - respondidas;
+
+            alert(
+                "Sua avaliação ainda não pode ser finalizada.\n\n" +
+                "Você respondeu " + respondidas + " de 40 questões.\n" +
+                "Faltam " + faltam + " questões."
+            );
+
+            const primeiraVazia = questoes.find(function (questao) {
+                return !questao.querySelector("input:checked");
+            });
+
+            if (primeiraVazia) {
+                primeiraVazia.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }
+
+            return;
+        }
+
+        totalAcertos = 0;
+
+        questoes.forEach(function (questao) {
+            const respostaCorreta = questao.dataset.correct;
+            const selecionada = questao.querySelector("input:checked");
+            const alternativaSelecionada = selecionada.value;
+
+            questao.classList.add("corrigida");
+
+            if (alternativaSelecionada === respostaCorreta) {
+                totalAcertos++;
+            } else {
+                questao.classList.add("errou");
+            }
+
+            questao.querySelectorAll("input").forEach(function (input) {
+                input.disabled = true;
+
+                const label = input.closest("label");
+
+                if (input.value === respostaCorreta) {
+                    label.classList.add("correta");
+                }
+
+                if (
+                    input.checked &&
+                    input.value !== respostaCorreta
+                ) {
+                    label.classList.add("incorreta");
+                }
+            });
+        });
+
+        avaliacaoFinalizada = true;
+
+        percentualFinal = (totalAcertos / totalQuestoes) * 100;
+
+        const aprovado = percentualFinal > percentualAprovacao;
+
+        document.getElementById("percentual").textContent =
+            percentualFinal.toFixed(1).replace(".", ",") + "%";
+
+        document.getElementById("acertosTexto").textContent =
+            "Você acertou " + totalAcertos + " de 40 questões.";
+
+        const statusElemento = document.getElementById("statusResultado");
+        const mensagemElemento = document.getElementById("mensagemResultado");
+
+        if (aprovado) {
+            statusElemento.textContent = "APROVADO!";
+            statusElemento.className = "status-aprovado";
+
+            mensagemElemento.textContent =
+                "Parabéns! Você alcançou aproveitamento superior a 70%. " +
+                "O certificado de conclusão está disponível para emissão.";
+
+            document.getElementById("areaCertificado").style.display = "block";
+        } else {
+            statusElemento.textContent = "NÃO APROVADO";
+            statusElemento.className = "status-reprovado";
+
+            mensagemElemento.textContent =
+                "O aproveitamento necessário não foi alcançado. " +
+                "Revise a lição e refaça a avaliação para buscar um resultado superior a 70%.";
+
+            document.getElementById("areaCertificado").style.display = "none";
+        }
+
+        resultado.style.display = "block";
+
+        document.getElementById("finalizar").disabled = true;
+        document.getElementById("finalizar").style.opacity = ".5";
+
+        resultado.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    });
+
+    document.getElementById("emitir").addEventListener("click", function () {
+        const nome = document.getElementById("nomeParticipante").value.trim();
+
+        if (!nome) {
+            alert("Informe seu nome completo para emitir o certificado.");
+            document.getElementById("nomeParticipante").focus();
+            return;
+        }
+
+        if (!avaliacaoFinalizada || percentualFinal <= percentualAprovacao) {
+            alert("O certificado está disponível somente para participantes aprovados.");
+            return;
+        }
+
+        document.getElementById("nomeImpresso").textContent = nome;
+
+        document.getElementById("notaCertificado").textContent =
+            percentualFinal.toFixed(1).replace(".", ",") + "%";
+
+        document.getElementById("acertosCertificado").textContent =
+            totalAcertos;
+
+        const data = new Date();
+
+        const dataFormatada = data.toLocaleDateString("pt-BR", {
+            day: "2-digit",
+            month: "long",
+            year: "numeric"
+        });
+
+        document.getElementById("dataCertificado").textContent = dataFormatada;
+
+        document.getElementById("certificado").style.display = "block";
+        document.getElementById("botoesCertificado").style.display = "flex";
+
+        document.getElementById("certificado").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    });
+
+    document.getElementById("imprimir").addEventListener("click", function () {
+        window.print();
+    });
+
+    document.getElementById("voltar").addEventListener("click", function () {
+        document.getElementById("certificado").style.display = "none";
+        document.getElementById("botoesCertificado").style.display = "none";
+
+        resultado.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    });
+
+    document.getElementById("refazer").addEventListener("click", function () {
+        const confirmar = confirm(
+            "Deseja realmente refazer a avaliação? " +
+            "Todas as respostas e o resultado atual serão apagados."
+        );
+
+        if (!confirmar) {
+            return;
+        }
+
+        formulario.reset();
+
+        avaliacaoFinalizada = false;
+        totalAcertos = 0;
+        percentualFinal = 0;
+
+        questoes.forEach(function (questao) {
+            questao.classList.remove("corrigida", "errou");
+
+            questao.querySelectorAll("input").forEach(function (input) {
+                input.disabled = false;
+            });
+
+            questao.querySelectorAll("label").forEach(function (label) {
+                label.classList.remove("correta", "incorreta");
+            });
+        });
+
+        resultado.style.display = "none";
+        document.getElementById("certificado").style.display = "none";
+        document.getElementById("botoesCertificado").style.display = "none";
+        document.getElementById("areaCertificado").style.display = "none";
+        document.getElementById("nomeParticipante").value = "";
+
+        document.getElementById("finalizar").disabled = false;
+        document.getElementById("finalizar").style.opacity = "1";
+
+        barra.style.width = "0%";
+        contador.textContent = "0 de 40 respondidas";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+
+    /* Verificação de segurança da estrutura da avaliação */
+    if (questoes.length !== totalQuestoes) {
+        alert(
+            "Atenção: foram encontradas " + questoes.length +
+            " questões. O esperado são 40."
+        );
+    }
+
+    contarRespostas();
+
+})();
+</script>
+
+</body>
+</html>

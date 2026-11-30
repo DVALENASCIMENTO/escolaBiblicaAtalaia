@@ -1,0 +1,1544 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061f39">
+<title>Roteiro de Pregação | O Chamado de Jesus: Segue-me! — Ministério Atalaia</title>
+
+<style>
+:root {
+    --azul: #061f39;
+    --azul-claro: #102f4d;
+    --azul-profundo: #071522;
+    --dourado: #c9a45c;
+    --creme: #f4efe3;
+    --texto: #e9e5dc;
+    --texto-suave: #c5cbd1;
+    --borda: rgba(201,164,92,.35);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 35px 16px 70px;
+    background: var(--azul-profundo);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.75;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: var(--azul);
+    border: 1px solid var(--borda);
+    box-shadow: 0 20px 65px rgba(0,0,0,.35);
+}
+
+.cabecalho {
+    text-align: center;
+    padding: 55px 45px 42px;
+    background: linear-gradient(145deg, #102f4d, #061f39 75%);
+    border-bottom: 2px solid var(--dourado);
+}
+
+.marca {
+    color: var(--dourado);
+    font-size: .85rem;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.lema {
+    color: var(--texto-suave);
+    font-size: .72rem;
+    letter-spacing: 2px;
+    margin-bottom: 38px;
+}
+
+.cabecalho h1 {
+    color: var(--creme);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.2;
+    margin: 0 auto 15px;
+    max-width: 760px;
+}
+
+.subtitulo {
+    color: var(--texto-suave);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.12rem;
+    max-width: 680px;
+    margin: 0 auto 28px;
+}
+
+.tipo {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 1px solid var(--dourado);
+    color: var(--dourado);
+    font-size: .76rem;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.conteudo {
+    padding: 35px 48px 55px;
+}
+
+h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+h2 {
+    color: var(--dourado);
+    font-size: 1.7rem;
+    margin: 0 0 20px;
+}
+
+h3 {
+    color: var(--creme);
+    font-size: 1.25rem;
+    margin: 25px 0 12px;
+}
+
+p {
+    margin: 0 0 17px;
+}
+
+.introducao {
+    color: var(--texto);
+    font-size: 1.02rem;
+    margin-bottom: 35px;
+}
+
+.informacoes {
+    background: var(--azul-claro);
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--dourado);
+    padding: 25px 28px;
+    margin: 28px 0 42px;
+    border-radius: 4px;
+}
+
+.informacoes h2 {
+    font-size: 1.35rem;
+    margin-bottom: 18px;
+}
+
+.info-item {
+    margin-bottom: 13px;
+}
+
+.info-item:last-child {
+    margin-bottom: 0;
+}
+
+.info-item strong {
+    display: block;
+    color: var(--dourado);
+    font-size: .82rem;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+
+.info-item span {
+    color: var(--creme);
+}
+
+.versiculo {
+    margin: 24px 0;
+    padding: 22px 25px;
+    background: rgba(201,164,92,.09);
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--dourado);
+    border-radius: 3px;
+    color: var(--creme);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.08rem;
+}
+
+.versiculo strong {
+    display: block;
+    color: var(--dourado);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: .8rem;
+    letter-spacing: 1px;
+    margin-top: 12px;
+}
+
+.referencia {
+    color: var(--dourado);
+    font-weight: bold;
+}
+
+.destaque {
+    background: rgba(201,164,92,.08);
+    border: 1px solid var(--borda);
+    padding: 20px 24px;
+    margin: 25px 0;
+    border-radius: 4px;
+    color: var(--creme);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.08rem;
+}
+
+.destaque strong {
+    color: var(--dourado);
+}
+
+.orientacao {
+    background: rgba(255,255,255,.045);
+    border-left: 3px solid #6f8ba2;
+    padding: 14px 19px;
+    margin: 20px 0 25px;
+    color: var(--texto-suave);
+    font-size: .91rem;
+}
+
+.orientacao strong {
+    color: #a9c7df;
+    text-transform: uppercase;
+    font-size: .75rem;
+    letter-spacing: 1px;
+}
+
+.slide {
+    padding: 32px 0 37px;
+    border-bottom: 1px solid rgba(201,164,92,.22);
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.slide:last-of-type {
+    border-bottom: none;
+}
+
+.slide-numero {
+    display: inline-block;
+    color: var(--dourado);
+    font-size: .76rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
+
+.slide h2 {
+    color: var(--creme);
+    font-size: 1.65rem;
+    line-height: 1.3;
+    margin-bottom: 17px;
+}
+
+.slide h2::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 2px;
+    background: var(--dourado);
+    margin-top: 13px;
+}
+
+.referencias {
+    margin-top: 23px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(201,164,92,.2);
+    font-size: .9rem;
+    color: var(--texto-suave);
+}
+
+.referencias strong {
+    color: var(--dourado);
+}
+
+.lista-reflexao {
+    padding-left: 22px;
+    margin: 15px 0;
+}
+
+.lista-reflexao li {
+    margin-bottom: 9px;
+}
+
+.oracao {
+    margin: 38px 0 15px;
+    padding: 30px;
+    background: linear-gradient(145deg, #102f4d, #0a2540);
+    border: 1px solid var(--dourado);
+    border-radius: 5px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.oracao h2 {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+}
+
+.oracao p {
+    color: var(--creme);
+}
+
+.encerramento {
+    text-align: center;
+    padding: 35px 20px;
+    border-top: 1px solid var(--borda);
+    color: var(--texto-suave);
+    font-size: .83rem;
+}
+
+.encerramento strong {
+    display: block;
+    color: var(--dourado);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.botoes-fixos {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 1000;
+}
+
+.botoes-fixos button {
+    border: 1px solid var(--dourado);
+    background: var(--azul-claro);
+    color: var(--creme);
+    padding: 12px 17px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: .85rem;
+    box-shadow: 0 5px 18px rgba(0,0,0,.25);
+    transition: .2s;
+}
+
+.botoes-fixos button:hover {
+    background: var(--dourado);
+    color: var(--azul-profundo);
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 0 0 90px;
+    }
+
+    .container {
+        border-left: 0;
+        border-right: 0;
+    }
+
+    .cabecalho {
+        padding: 42px 22px 32px;
+    }
+
+    .lema {
+        font-size: .65rem;
+        letter-spacing: 1px;
+    }
+
+    .conteudo {
+        padding: 28px 22px 40px;
+    }
+
+    .slide {
+        padding: 27px 0 30px;
+    }
+
+    .slide h2 {
+        font-size: 1.4rem;
+    }
+
+    .informacoes {
+        padding: 20px;
+    }
+
+    .oracao {
+        padding: 23px 19px;
+    }
+
+    .botoes-fixos {
+        right: 12px;
+        bottom: 12px;
+        flex-direction: row;
+    }
+
+    .botoes-fixos button {
+        padding: 11px 13px;
+        font-size: .76rem;
+    }
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 1.7cm 1.6cm;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    body {
+        background: #fff !important;
+        color: #222 !important;
+        padding: 0;
+        font-size: 10.5pt;
+        line-height: 1.55;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .container {
+        max-width: none;
+        border: none;
+        box-shadow: none;
+        background: #fff !important;
+    }
+
+    .botoes-fixos {
+        display: none !important;
+    }
+
+    .cabecalho {
+        background: #fff !important;
+        border-bottom: 2px solid #9a793e;
+        padding: 25px 15px;
+    }
+
+    .marca, .cabecalho h1, .subtitulo,
+    .lema, .tipo {
+        color: #222 !important;
+    }
+
+    .tipo {
+        border-color: #9a793e;
+    }
+
+    .conteudo {
+        padding: 15px 0;
+    }
+
+    h2, h3, .slide h2 {
+        color: #172d40 !important;
+    }
+
+    p, li, .info-item span, .introducao,
+    .referencias, .orientacao, .oracao p {
+        color: #222 !important;
+    }
+
+    .informacoes, .versiculo, .destaque,
+    .orientacao, .oracao {
+        background: #f5f5f5 !important;
+        border-color: #b69a62 !important;
+        color: #222 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .info-item strong, .versiculo strong,
+    .destaque strong, .referencias strong,
+    .oracao h2, .slide-numero {
+        color: #806329 !important;
+    }
+
+    .slide {
+        break-inside: auto;
+        page-break-inside: auto;
+    }
+
+    .slide h2 {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    .encerramento {
+        color: #444 !important;
+    }
+
+    .encerramento strong {
+        color: #806329 !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="botoes-fixos">
+    <button type="button" onclick="window.print()">▤ Imprimir roteiro</button>
+    <button type="button" onclick="voltarAoInicio()">↑ Início</button>
+</div>
+
+<main class="container" id="inicio">
+
+    <header class="cabecalho">
+        <div class="marca">MINISTÉRIO ATALAIA</div>
+        <div class="lema">PROCLAMANDO A VERDADE • FORMANDO DISCÍPULOS</div>
+
+        <h1>O Chamado de Jesus: Segue-me!</h1>
+
+        <p class="subtitulo">
+            O encontro com Cristo que transforma prioridades,
+            redefine caminhos e inicia uma vida de discipulado.
+        </p>
+
+        <div class="tipo">ROTEIRO DE PREGAÇÃO • APROXIMADAMENTE 10 MINUTOS</div>
+    </header>
+
+    <div class="conteudo">
+
+        <section class="introducao">
+            <h2>Apresentação da mensagem</h2>
+
+            <p>
+                Esta mensagem apresenta o chamado de Jesus aos primeiros
+                discípulos e nos conduz a compreender que seguir a Cristo
+                não é apenas admirar seus ensinamentos, frequentar reuniões
+                ou conhecer histórias bíblicas. É responder à sua voz,
+                reconhecer sua autoridade e permitir que Ele transforme
+                nossa maneira de viver.
+            </p>
+
+            <p>
+                O objetivo é levar a igreja a examinar sua resposta ao
+                chamado de Jesus: estamos apenas ouvindo a respeito de
+                Cristo ou estamos verdadeiramente caminhando após Ele?
+            </p>
+        </section>
+
+        <section class="informacoes">
+            <h2>Informações da pregação</h2>
+
+            <div class="info-item">
+                <strong>Tema</strong>
+                <span>O Chamado de Jesus: Segue-me!</span>
+            </div>
+
+            <div class="info-item">
+                <strong>Texto principal</strong>
+                <span>Mateus 4:18-22</span>
+            </div>
+
+            <div class="info-item">
+                <strong>Versículo-chave</strong>
+                <span>Mateus 4:19</span>
+            </div>
+
+            <div class="info-item">
+                <strong>Verdade central</strong>
+                <span>
+                    O chamado de Jesus exige uma resposta de fé,
+                    obediência e compromisso; Ele não apenas nos chama
+                    para acompanhá-lo, mas também nos transforma para
+                    cumprirmos sua missão.
+                </span>
+            </div>
+
+            <div class="info-item">
+                <strong>Tempo estimado</strong>
+                <span>Aproximadamente 10 minutos</span>
+            </div>
+        </section>
+
+        <div class="versiculo">
+            “E disse-lhes: Vinde após mim, e eu vos farei pescadores
+            de homens.”
+            <strong>MATEUS 4:19</strong>
+        </div>
+
+        <!-- SLIDE 1 -->
+        <section class="slide">
+            <span class="slide-numero">SLIDE 01</span>
+            <h2>O CHAMADO DE JESUS: SEGUE-ME!</h2>
+
+            <div class="orientacao">
+                <strong>Orientação ao pregador</strong>
+                Comece cumprimentando a igreja e apresente o tema.
+                Fale com serenidade, estabelecendo a importância do chamado
+                de Cristo para a vida cristã.
+            </div>
+
+            <p>
+                Graça e paz da parte de Deus, nosso Pai, e do Senhor Jesus
+                Cristo!
+            </p>
+
+            <p>
+                Amados irmãos, nesta oportunidade quero compartilhar uma
+                verdade fundamental para todos aqueles que desejam viver
+                uma vida com Deus: Jesus continua chamando pessoas para
+                segui-lo.
+            </p>
+
+            <p>
+                Quando lemos os Evangelhos, encontramos Jesus chamando
+                homens comuns, pessoas que tinham suas atividades,
+                responsabilidades, projetos e preocupações. Ele não
+                procurou somente pessoas importantes aos olhos da
+                sociedade. Ele chamou trabalhadores, homens simples,
+                e os convidou a caminhar com Ele.
+            </p>
+
+            <p>
+                A pergunta que precisamos considerar hoje não é apenas
+                se conhecemos a história dos primeiros discípulos.
+                A pergunta é: como temos respondido ao chamado de Jesus
+                em nossa própria vida?
+            </p>
+
+            <div class="destaque">
+                <strong>Ênfase:</strong> O chamado de Cristo não é um
+                convite para uma admiração distante, mas para uma vida
+                de relacionamento, aprendizado e obediência.
+            </div>
+
+            <div class="referencias">
+                <strong>Referências:</strong> Mateus 4:18-22; João 1:35-43.
+            </div>
+        </section>
+
+        <!-- SLIDE 2 -->
+        <section class="slide">
+            <span class="slide-numero">SLIDE 02</span>
+            <h2>O FUNDAMENTO BÍBLICO DO CHAMADO</h2>
+
+            <div class="orientacao">
+                <strong>Orientação ao pregador</strong>
+                Leia Mateus 4:18-22. Explique que o texto apresenta
+                o chamado de Pedro, André, Tiago e João.
+            </div>
+
+            <p>
+                O Evangelho de Mateus nos apresenta Jesus caminhando
+                junto ao mar da Galileia. Ali, Ele encontra Simão,
+                chamado Pedro, e André, seu irmão. Os dois estavam
+                lançando as redes ao mar, pois eram pescadores.
+            </p>
+
+            <p>
+                Jesus também encontra Tiago e João, filhos de Zebedeu,
+                que estavam no barco, consertando as redes com seu pai.
+                Eles estavam envolvidos em uma atividade profissional
+                conhecida e faziam parte de uma família que trabalhava
+                na pesca.
+            </p>
+
+            <p>
+                É nesse cenário cotidiano que Jesus dirige seu chamado.
+                Ele não espera que aqueles homens abandonem primeiro
+                suas atividades para depois falar com eles. O próprio
+                Jesus toma a iniciativa e os chama onde estavam.
+            </p>
+
+            <p>
+                O texto revela algo importante: o chamado de Cristo
+                alcança pessoas em sua realidade. Jesus conhece nossa
+                condição, nossa rotina e nossas limitações. Entretanto,
+                quando Ele nos chama, nossa resposta não pode permanecer
+                indiferente.
+            </p>
+
+            <div class="versiculo">
+                “E Jesus, andando junto ao mar da Galileia, viu a dois
+                irmãos, Simão, chamado Pedro, e André, os quais lançavam
+                as redes ao mar, porque eram pescadores.”
+                <strong>MATEUS 4:18</strong>
+            </div>
+
+            <div class="referencias">
+                <strong>Referências:</strong> Mateus 4:18-22; Marcos 1:16-20.
+            </div>
+        </section>
+
+        <!-- SLIDE 3 -->
+        <section class="slide">
+            <span class="slide-numero">SLIDE 03</span>
+            <h2>JESUS TOMA A INICIATIVA</h2>
+
+            <div class="orientacao">
+                <strong>Orientação ao pregador</strong>
+                Destaque que o chamado começa em Jesus. Não apresente
+                o discipulado como uma conquista humana, mas como
+                resposta à iniciativa de Cristo.
+            </div>
+
+            <p>
+                Observe que o texto diz que Jesus viu aqueles homens.
+                Antes que Pedro e André compreendessem plenamente o que
+                estava acontecendo, Jesus já havia se aproximado deles.
+                A iniciativa do chamado pertence ao Senhor.
+            </p>
+
+            <p>
+                Isso nos ensina que o discipulado cristão começa com
+                Cristo. Não somos nós que estabelecemos as condições
+                para que Ele se torne nosso Senhor. É Jesus quem nos
+                chama e nos convida a segui-lo.
+            </p>
+
+            <p>
+                Em João 15:16, Jesus declara aos seus discípulos:
+                “Não me escolhestes vós a mim, mas eu vos escolhi a vós”.
+                Nesse contexto, Ele está falando aos discípulos sobre
+                sua escolha e o propósito de produzirem fruto.
+            </p>
+
+            <p>
+                Portanto, não devemos tratar o chamado de Deus como
+                motivo de orgulho pessoal. Ser chamado por Cristo é
+                uma responsabilidade e uma oportunidade de servi-lo.
+                A resposta adequada é gratidão, humildade e obediência.
+            </p>
+
+            <div class="destaque">
+                <strong>Verdade central:</strong> Antes de pensarmos
+                no que faremos para Cristo, precisamos reconhecer
+                que é Ele quem nos chama para caminhar com Ele.
+            </div>
+
+            <div class="referencias">
+                <strong>Referências:</strong> João 15:16; Efésios 1:4-5;
+                Marcos 3:13-14.
+            </div>
+        </section>
+
+        <!-- SLIDE 4 -->
+        <section class="slide">
+            <span class="slide-numero">SLIDE 04</span>
+            <h2>O SIGNIFICADO DE “VINDE APÓS MIM”</h2>
+
+            <div class="orientacao">
+                <strong>Orientação ao pregador</strong>
+                Explique a expressão de Jesus. Enfatize que segui-lo
+                significa reconhecer sua autoridade e aprender
+                continuamente com Ele.
+            </div>
+
+            <p>
+                Jesus não disse simplesmente: “Escutem o que tenho
+                a ensinar”. Ele disse: “Vinde após mim”. Essa expressão
+                revela a essência do discipulado: caminhar atrás de
+                Cristo, reconhecendo que Ele é o Mestre e nós somos
+                seus discípulos.
+            </p>
+
+            <p>
+                Seguir Jesus significa aceitar sua direção. Não podemos
+                afirmar que somos discípulos se desejamos que Cristo
+                apenas confirme todas as nossas próprias decisões.
+                O discípulo aprende a submeter sua vontade à vontade
+                do Senhor.
+            </p>
+
+            <p>
+                Em Lucas 6:46, Jesus faz uma pergunta séria:
+                “E por que me chamais Senhor, Senhor, e não fazeis
+                o que eu digo?” Ele confronta a distância entre
+                a confissão dos lábios e a prática da obediência.
+            </p>
+
+            <p>
+                Portanto, seguir Jesus não é apenas utilizar seu nome,
+                cantar sobre Ele ou declarar que acreditamos nele.
+                É permitir que sua Palavra governe nossas escolhas,
+                atitudes, relacionamentos e prioridades.
+            </p>
+
+            <div class="destaque">
+                <strong>Ênfase:</strong> Não basta dizer que Jesus
+                é nosso Senhor. Nossa maneira de viver precisa
+                demonstrar que reconhecemos sua autoridade.
+            </div>
+
+            <div class="referencias">
+                <strong>Referências:</strong> Lucas 6:46; João 8:31;
+                Mateus 7:24-27.
+            </div>
+        </section>
+
+        <!-- SLIDE 5 -->
+        <section class="slide">
+            <span class="slide-numero">SLIDE 05</span>
+            <h2>SEGUIR JESUS É UMA DECISÃO</h2>
+
+            <div class="orientacao">
+                <strong>Orientação ao pregador</strong>
+                Mostre que o chamado exige resposta. Não transforme
+                a decisão em mero entusiasmo emocional; destaque
+                fé e obediência.
+            </div>
+
+            <p>
+                Quando Jesus chamou aqueles pescadores, eles precisaram
+                responder. O chamado não era uma informação para
+                simplesmente guardar na memória. Era um convite
+                que exigia uma decisão.
+            </p>
+
+            <p>
+                Mateus 4:20 registra que Pedro e André deixaram
+                imediatamente as redes e seguiram Jesus. O versículo
+                22 relata que Tiago e João também deixaram o barco
+                e seu pai, e o seguiram.
+            </p>
+
+            <p>
+                A resposta daqueles homens demonstra a seriedade
+                com que receberam a palavra de Cristo. Eles não
+                permaneceram apenas observando Jesus de longe.
+                Levantaram-se e começaram a caminhar com Ele.
+            </p>
+
+            <p>
+                Isso não significa que todo cristão precisa abandonar
+                sua profissão, sua família ou suas responsabilidades
+                para demonstrar fidelidade. A passagem trata do chamado
+                específico daqueles discípulos. O princípio é que
+                nenhuma ocupação ou interesse pode ocupar o lugar
+                que pertence ao Senhor.
+            </p>
+
+            <p>
+                Seguir Jesus exige que nossa decisão seja maior
+                do que uma emoção passageira. É um compromisso
+                que se manifesta diariamente.
+            </p>
+
+            <div class="referencias">
+                <strong>Referências:</strong> Mateus 4:20-22; Lucas 9:23;
+                João 12:26.
+            </div>
+        </section>
+
+        <!-- SLIDE 6 -->
+        <section class="slide">
+            <span class="slide-numero">SLIDE 06</span>
+            <h2>DEIXAR AS REDES: UMA NOVA PRIORIDADE</h2>
+
+            <div class="orientacao">
+                <strong>Orientação ao pregador</strong>
+                Explique o simbolismo das redes sem afirmar que
+                o trabalho ou a família sejam obstáculos à fé.
+                Fale sobre prioridades.
+            </div>
+
+            <p>
+                As redes faziam parte da vida daqueles homens.
+                Representavam seu trabalho, sua rotina e uma atividade
+                que conheciam muito bem. Quando responderam ao chamado,
+                deixaram para trás aquilo que até então ocupava grande
+                parte de seus dias.
+            </p>
+
+            <p>
+                A lição não é que o trabalho seja errado ou que
+                a família deva ser desprezada. A própria Escritura
+                ensina sobre responsabilidade, cuidado e sustento.
+                O que aprendemos é que Cristo precisa ocupar o primeiro
+                lugar.
+            </p>
+
+            <p>
+                Jesus ensinou em Mateus 6:33 que devemos buscar
+                primeiro o Reino de Deus e a sua justiça. Isso significa
+                que nossas decisões precisam ser orientadas por Deus,
+                e não apenas por interesses pessoais.
+            </p>
+
+            <p>
+                Talvez nossas redes hoje tenham outros nomes:
+                ambições, preocupações, vaidade, busca por reconhecimento,
+                apego ao dinheiro, ressentimentos ou hábitos que
+                enfraquecem nossa comunhão com Deus.
+            </p>
+
+            <p>
+                Precisamos perguntar: existe alguma coisa ocupando
+                em meu coração o lugar que pertence a Jesus?
+            </p>
+
+            <div class="destaque">
+                <strong>Ênfase:</strong> O problema não está em possuir
+                responsabilidades, mas em permitir que qualquer coisa
+                se torne mais importante do que obedecer a Cristo.
+            </div>
+
+            <div class="referencias">
+                <strong>Referências:</strong> Mateus 6:33; Colossenses 3:1-2;
+                Mateus 10:37-39.
+            </div>
+        </section>
+
+        <!-- SLIDE 7 -->
+        <section class="slide">
+            <span class="slide-numero">SLIDE 07</span>
+            <h2>“E EU VOS FAREI”: CRISTO NOS TRANSFORMA</h2>
+
+            <div class="orientacao">
+                <strong>Orientação ao pregador</strong>
+                Dê ênfase à promessa de Jesus. O discipulado não depende
+                somente da capacidade natural do discípulo; Cristo
+                trabalha na formação de seus seguidores.
+            </div>
+
+            <p>
+                A segunda parte da declaração de Jesus é extraordinária:
+                “E eu vos farei”. Ele não apenas chama aqueles homens
+                para uma caminhada. Ele também anuncia que fará algo
+                na vida deles.
+            </p>
+
+            <p>
+                Pedro e André eram pescadores. Tiago e João também
+                trabalhavam com pesca. Eles tinham uma experiência
+                profissional, mas ainda precisavam ser formados
+                para a missão que receberiam.
+            </p>
+
+            <p>
+                Jesus não os chamou porque já estavam completamente
+                preparados. Ao longo do Evangelho, vemos esses homens
+                aprendendo, sendo corrigidos, confrontados e ensinados.
+                O discipulado foi um processo.
+            </p>
+
+            <p>
+                Isso deve trazer esperança à igreja. Não precisamos
+                fingir que já sabemos tudo ou que não temos limitações.
+                Precisamos estar dispostos a aprender com Cristo.
+            </p>
+
+            <p>
+                Em Filipenses 1:6, Paulo expressa confiança de que
+                aquele que começou a boa obra nos crentes a aperfeiçoará
+                até ao Dia de Jesus Cristo. O contexto fala da confiança
+                na obra de Deus entre os irmãos.
+            </p>
+
+            <div class="destaque">
+                <strong>Verdade central:</strong> Jesus não chama
+                apenas pessoas prontas; Ele forma aqueles que
+                se dispõem a segui-lo.
+            </div>
+
+            <div class="referencias">
+                <strong>Referências:</strong> Mateus 4:19; Marcos 3:14;
+                Filipenses 1:6; 2 Coríntios 3:18.
+            </div>
+        </section>
+
+        <!-- SLIDE 8 -->
+        <section class="slide">
+            <span class="slide-numero">SLIDE 08</span>
+            <h2>O DISCÍPULO PRECISA APRENDER COM O MESTRE</h2>
+
+            <div class="orientacao">
+                <strong>Orientação ao pregador</strong>
+                Relacione o chamado com o processo de formação.
+                Mostre que o discípulo não escolhe apenas uma missão:
+                ele também aprende o caráter e os ensinamentos de Jesus.
+            </div>
+
+            <p>
+                Durante o ministério de Jesus, os discípulos tiveram
+                a oportunidade de ouvir seus ensinamentos, observar
+                suas atitudes e aprender com sua maneira de tratar
+                as pessoas.
+            </p>
+
+            <p>
+                Eles viram Jesus ensinar às multidões, acolher
+                necessitados, confrontar a hipocrisia religiosa
+                e demonstrar compaixão. Também testemunharam sua
+                dependência do Pai em oração.
+            </p>
+
+            <p>
+                Em Mateus 11:29, Jesus convida seus ouvintes a tomar
+                sobre si o seu jugo e aprender dele, porque Ele é
+                manso e humilde de coração. O convite aponta para
+                a aprendizagem sob sua autoridade e para o descanso
+                que Ele oferece.
+            </p>
+
+            <p>
+                A igreja precisa compreender que discipulado não
+                é apenas acumular informações bíblicas. Conhecer
+                a Palavra é indispensável, mas esse conhecimento
+                deve produzir uma vida de obediência.
+            </p>
+
+            <p>
+                Um discípulo verdadeiro deseja conhecer mais
+                profundamente o seu Mestre e demonstrar esse
+                aprendizado por meio de suas atitudes.
+            </p>
+
+            <div class="referencias">
+                <strong>Referências:</strong> Mateus 11:28-30;
+                João 13:12-15; João 15:10.
+            </div>
+        </section>
+
+        <!-- SLIDE 9 -->
+        <section class="slide">
+            <span class="slide-numero">SLIDE 09</span>
+            <h2>PESCADORES DE HOMENS: UMA NOVA MISSÃO</h2>
+
+            <div class="orientacao">
+                <strong>Orientação ao pregador</strong>
+                Explique a figura utilizada por Jesus. Relacione
+                a experiência dos pescadores com a missão de anunciar
+                o Evangelho e alcançar pessoas.
+            </div>
+
+            <p>
+                Jesus conclui sua declaração dizendo:
+                “E eu vos farei pescadores de homens”.
+                Ele utiliza uma linguagem que aqueles homens
+                compreendiam. Eles conheciam a pesca, sabiam
+                o que significava lançar redes e trabalhar
+                para alcançar os peixes.
+            </p>
+
+            <p>
+                Agora, porém, receberiam uma missão diferente:
+                participariam da obra de anunciar o Reino de Deus
+                e chamar pessoas ao arrependimento e à fé.
+            </p>
+
+            <p>
+                A missão dos discípulos não seria baseada em força
+                humana, manipulação ou domínio sobre as pessoas.
+                Eles deveriam anunciar a mensagem de Cristo,
+                testemunhando o que haviam aprendido com Ele.
+            </p>
+
+            <p>
+                Em Mateus 28:19-20, depois de sua ressurreição,
+                Jesus ordena aos discípulos que façam discípulos
+                de todas as nações, batizando-os e ensinando-os
+                a guardar tudo o que Ele havia ordenado.
+            </p>
+
+            <p>
+                Portanto, o chamado de Jesus está ligado à missão.
+                Quem segue a Cristo também é chamado a testemunhar
+                sobre Ele.
+            </p>
+
+            <div class="destaque">
+                <strong>Ênfase:</strong> O discípulo não vive somente
+                para receber; ele também participa da missão de
+                anunciar Cristo e fazer discípulos.
+            </div>
+
+            <div class="referencias">
+                <strong>Referências:</strong> Mateus 4:19; Mateus 28:18-20;
+                Atos 1:8; Romanos 10:13-15.
+            </div>
+        </section>
+
+        <!-- SLIDE 10 -->
+        <section class="slide">
+            <span class="slide-numero">SLIDE 10</span>
+            <h2>O EXEMPLO DE MATEUS: JESUS CHAMA O PUBLICANO</h2>
+
+            <div class="orientacao">
+                <strong>Orientação ao pregador</strong>
+                Utilize Mateus como exemplo de que o chamado
+                de Jesus alcança pessoas de diferentes realidades.
+            </div>
+
+            <p>
+                Em Mateus 9:9, encontramos outro chamado marcante.
+                Jesus vê um homem chamado Mateus sentado na coletoria
+                e lhe diz: “Segue-me”. O texto registra que ele
+                se levantou e o seguiu.
+            </p>
+
+            <p>
+                Mateus trabalhava como publicano, atividade associada
+                à arrecadação de impostos. Os publicanos eram
+                frequentemente desprezados pelo povo judeu,
+                especialmente por sua ligação com o sistema
+                tributário romano.
+            </p>
+
+            <p>
+                Entretanto, Jesus olha para Mateus e o chama.
+                A graça de Cristo alcança alguém que muitos poderiam
+                rejeitar. O chamado do Senhor não está limitado
+                à reputação que uma pessoa possui diante da sociedade.
+            </p>
+
+            <p>
+                Isso não significa que Jesus aprove qualquer prática
+                pecaminosa. Significa que Ele chama pessoas ao
+                arrependimento e a uma nova vida.
+            </p>
+
+            <p>
+                A história de Mateus nos lembra que ninguém deve
+                considerar-se distante demais para responder
+                ao chamado de Cristo.
+            </p>
+
+            <div class="referencias">
+                <strong>Referências:</strong> Mateus 9:9-13; Lucas 5:27-32.
+            </div>
+        </section>
+
+        <!-- SLIDE 11 -->
+        <section class="slide">
+            <span class="slide-numero">SLIDE 11</span>
+            <h2>O CONTRASTE: O JOVEM RICO</h2>
+
+            <div class="orientacao">
+                <strong>Orientação ao pregador</strong>
+                Apresente o contraste com cuidado. Mostre que
+                conhecer os mandamentos e desejar a vida eterna
+                não substitui a entrega a Cristo.
+            </div>
+
+            <p>
+                Em Mateus 19:16-22, encontramos um jovem que se aproxima
+                de Jesus perguntando o que deveria fazer para alcançar
+                a vida eterna.
+            </p>
+
+            <p>
+                Durante a conversa, Jesus trata da relação daquele
+                homem com seus bens. O Senhor lhe apresenta um desafio
+                que revela onde estava seu coração. O jovem, porém,
+                retira-se triste, porque possuía muitas propriedades.
+            </p>
+
+            <p>
+                O problema não era simplesmente possuir recursos.
+                A questão revelada pelo encontro era o lugar que
+                aqueles bens ocupavam em sua vida. Quando a palavra
+                de Jesus confrontou sua prioridade, ele não conseguiu
+                responder com entrega.
+            </p>
+
+            <p>
+                Esse episódio nos ensina que podemos demonstrar
+                interesse religioso e, ainda assim, resistir
+                à autoridade de Cristo em determinadas áreas.
+            </p>
+
+            <p>
+                O chamado de Jesus exige que examinemos o coração.
+                Existe algo que sabemos que precisa ser colocado
+                diante do Senhor, mas continuamos protegendo?
+            </p>
+
+            <div class="destaque">
+                <strong>Confronto:</strong> Não basta aproximar-se
+                de Jesus com perguntas. Precisamos estar dispostos
+                a obedecer quando sua Palavra confronta nossas
+                prioridades.
+            </div>
+
+            <div class="referencias">
+                <strong>Referências:</strong> Mateus 19:16-22;
+                Mateus 6:21; Lucas 12:15.
+            </div>
+        </section>
+
+        <!-- SLIDE 12 -->
+        <section class="slide">
+            <span class="slide-numero">SLIDE 12</span>
+            <h2>SEGUIR JESUS ENVOLVE RENÚNCIA</h2>
+
+            <div class="orientacao">
+                <strong>Orientação ao pregador</strong>
+                Explique a renúncia bíblica sem associá-la a uma
+                tentativa de comprar a salvação. A obediência
+                é resposta ao senhorio de Cristo.
+            </div>
+
+            <p>
+                Em Lucas 9:23, Jesus declara que, se alguém quiser
+                vir após Ele, deve negar-se a si mesmo, tomar
+                diariamente a sua cruz e segui-lo.
+            </p>
+
+            <p>
+                Essas palavras mostram que o discipulado não é
+                um caminho de satisfação de todos os desejos
+                pessoais. Seguir Jesus envolve submeter nossa
+                vontade à vontade de Deus.
+            </p>
+
+            <p>
+                Negar-se a si mesmo não significa desprezar
+                a própria existência ou deixar de cumprir
+                responsabilidades. Significa renunciar à pretensão
+                de viver como se fôssemos senhores absolutos
+                de nossa própria vida.
+            </p>
+
+            <p>
+                Tomar a cruz diariamente aponta para o compromisso
+                contínuo com Cristo. Não se trata de um entusiasmo
+                de um único dia, mas de uma disposição perseverante
+                de obedecer ao Senhor.
+            </p>
+
+            <p>
+                A salvação é pela graça de Deus, mediante a fé,
+                e não é conquistada por nossas obras. Contudo,
+                a fé verdadeira produz uma vida que busca obedecer
+                a Cristo.
+            </p>
+
+            <div class="referencias">
+                <strong>Referências:</strong> Lucas 9:23-26;
+                Efésios 2:8-10; Tiago 2:17-18.
+            </div>
+        </section>
+
+        <!-- SLIDE 13 -->
+        <section class="slide">
+            <span class="slide-numero">SLIDE 13</span>
+            <h2>O CHAMADO PRECISA PRODUZIR FRUTO</h2>
+
+            <div class="orientacao">
+                <strong>Orientação ao pregador</strong>
+                Mostre que o relacionamento com Cristo deve
+                produzir transformação visível. Evite apresentar
+                fruto como mérito para obter salvação.
+            </div>
+
+            <p>
+                Jesus não chamou os discípulos para uma caminhada
+                sem propósito. Ele os chamou para aprenderem com Ele
+                e participarem de sua missão.
+            </p>
+
+            <p>
+                Em João 15, Jesus utiliza a figura da videira
+                e dos ramos para ensinar sobre a necessidade
+                de permanecer nele. O ramo não produz fruto
+                separado da videira. Da mesma forma, o discípulo
+                precisa permanecer em Cristo.
+            </p>
+
+            <p>
+                O fruto da vida cristã não nasce apenas de esforço
+                exterior ou de aparência religiosa. Ele está ligado
+                à comunhão com Cristo e à ação de Deus na vida
+                daquele que permanece em sua Palavra.
+            </p>
+
+            <p>
+                Gálatas 5:22-23 apresenta o fruto do Espírito:
+                amor, alegria, paz, longanimidade, benignidade,
+                bondade, fé, mansidão e temperança.
+            </p>
+
+            <p>
+                Precisamos examinar se nossa caminhada com Jesus
+                está produzindo transformação em nosso caráter.
+                Estamos crescendo em amor? Temos demonstrado
+                domínio próprio? Nossa maneira de tratar as pessoas
+                revela que estamos aprendendo com Cristo?
+            </p>
+
+            <div class="destaque">
+                <strong>Ênfase:</strong> O discipulado verdadeiro
+                não permanece apenas nas palavras; ele se manifesta
+                em uma vida transformada pela comunhão com Cristo.
+            </div>
+
+            <div class="referencias">
+                <strong>Referências:</strong> João 15:1-8; Gálatas 5:22-23;
+                Colossenses 1:10.
+            </div>
+        </section>
+
+        <!-- SLIDE 14 -->
+        <section class="slide">
+            <span class="slide-numero">SLIDE 14</span>
+            <h2>EXAMINANDO NOSSA RESPOSTA AO CHAMADO</h2>
+
+            <div class="orientacao">
+                <strong>Orientação ao pregador</strong>
+                Faça uma pausa. Convide os ouvintes a refletirem
+                honestamente. Não apresse este momento.
+            </div>
+
+            <p>
+                Chegamos a um momento em que precisamos deixar
+                a história dos primeiros discípulos e olhar
+                para nossa própria caminhada.
+            </p>
+
+            <p>
+                Pedro, André, Tiago e João ouviram a voz de Jesus
+                e responderam. Mateus também se levantou quando
+                foi chamado. O jovem rico, por outro lado,
+                foi confrontado em sua prioridade e retirou-se triste.
+            </p>
+
+            <p>
+                Essas histórias nos levam a refletir sobre
+                a nossa resposta ao Senhor.
+            </p>
+
+            <ul class="lista-reflexao">
+                <li>Tenho colocado Jesus em primeiro lugar?</li>
+                <li>Minha vida demonstra que reconheço sua autoridade?</li>
+                <li>Tenho obedecido à Palavra mesmo quando sou confrontado?</li>
+                <li>Estou permitindo que Cristo transforme meu caráter?</li>
+                <li>Tenho participado da missão de anunciar o Evangelho?</li>
+            </ul>
+
+            <p>
+                Não devemos responder a essas perguntas pensando
+                na aparência que apresentamos diante das pessoas.
+                Precisamos permitir que a Palavra examine nosso
+                coração diante de Deus.
+            </p>
+
+            <div class="versiculo">
+                “Examinai-vos a vós mesmos se permaneceis na fé;
+                provai-vos a vós mesmos.”
+                <strong>2 CORÍNTIOS 13:5</strong>
+            </div>
+
+            <div class="referencias">
+                <strong>Referências:</strong> 2 Coríntios 13:5;
+                Salmos 139:23-24; Tiago 1:22-25.
+            </div>
+        </section>
+
+        <!-- SLIDE 15 -->
+        <section class="slide">
+            <span class="slide-numero">SLIDE 15</span>
+            <h2>O CHAMADO À OBEDIÊNCIA</h2>
+
+            <div class="orientacao">
+                <strong>Orientação ao pregador</strong>
+                Conduza a mensagem para uma decisão prática.
+                Não faça um apelo genérico: relacione a resposta
+                diretamente ao chamado de Jesus.
+            </div>
+
+            <p>
+                Amados irmãos, Jesus continua sendo o Senhor
+                que chama pessoas para segui-lo. A questão
+                não é se o chamado é importante, pois a Palavra
+                já nos mostrou sua importância. A questão é
+                como responderemos.
+            </p>
+
+            <p>
+                Talvez alguém precise reorganizar suas prioridades.
+                Outro precisa abandonar uma prática contrária
+                à Palavra de Deus. Alguém pode precisar perdoar,
+                buscar reconciliação, voltar à comunhão ou assumir
+                com seriedade o compromisso de servir ao Senhor.
+            </p>
+
+            <p>
+                A resposta não deve ficar somente no campo das
+                intenções. A obediência precisa alcançar a vida
+                cotidiana.
+            </p>
+
+            <p>
+                Tiago 1:22 nos ensina a sermos cumpridores da Palavra,
+                e não apenas ouvintes. O ensino bíblico precisa
+                ser colocado em prática.
+            </p>
+
+            <p>
+                Portanto, não saia desta mensagem apenas dizendo
+                que foi uma palavra bonita. Pergunte ao Senhor
+                o que precisa ser transformado em sua caminhada
+                e esteja disposto a obedecer.
+            </p>
+
+            <div class="destaque">
+                <strong>Declaração:</strong> O chamado de Jesus
+                exige uma resposta. Quem ouve sua voz deve
+                caminhar em obediência.
+            </div>
+
+            <div class="referencias">
+                <strong>Referências:</strong> Tiago 1:22-25;
+                João 14:21; Romanos 12:1-2.
+            </div>
+        </section>
+
+        <!-- SLIDE 16 -->
+        <section class="slide">
+            <span class="slide-numero">SLIDE 16</span>
+            <h2>CONCLUSÃO: VINDE APÓS MIM!</h2>
+
+            <div class="orientacao">
+                <strong>Orientação ao pregador</strong>
+                Conclua retomando Mateus 4:19. Fale com convicção,
+                mas sem pressa. Convide a igreja a responder
+                ao chamado de Cristo.
+            </div>
+
+            <p>
+                Hoje aprendemos que Jesus chamou homens comuns
+                e os convidou a segui-lo. Eles tinham uma profissão,
+                uma rotina e responsabilidades. Entretanto, quando
+                ouviram o chamado, compreenderam que precisavam
+                responder ao Senhor.
+            </p>
+
+            <p>
+                Vimos que seguir Jesus significa reconhecer sua
+                autoridade, aprender com Ele, reorganizar nossas
+                prioridades e permitir que sua Palavra transforme
+                nosso caráter.
+            </p>
+
+            <p>
+                Também aprendemos que Cristo não nos chama apenas
+                para recebermos suas bênçãos. Ele nos chama para
+                participarmos de sua missão, anunciando o Evangelho
+                e testemunhando de sua graça.
+            </p>
+
+            <p>
+                A frase de Jesus permanece como o centro desta
+                mensagem: “Vinde após mim”. Não é um convite
+                para uma fé superficial, mas para uma vida
+                de compromisso com o Senhor.
+            </p>
+
+            <p>
+                Que nossa resposta não seja como a daquele jovem
+                que se retirou triste, mas como a dos discípulos
+                que se levantaram e seguiram Jesus.
+            </p>
+
+            <p>
+                Que cada um de nós possa dizer, com sinceridade:
+                Senhor, quero seguir-te. Ensina-me, transforma-me
+                e conduz minha vida segundo a tua Palavra.
+            </p>
+
+            <div class="versiculo">
+                “E disse-lhes: Vinde após mim, e eu vos farei
+                pescadores de homens.”
+                <strong>MATEUS 4:19</strong>
+            </div>
+
+            <div class="destaque">
+                <strong>Verdade final:</strong> Jesus nos chama
+                para segui-lo, nos transforma durante a caminhada
+                e nos envia para participar de sua missão.
+            </div>
+
+            <div class="referencias">
+                <strong>Referências:</strong> Mateus 4:19-20;
+                Mateus 28:19-20; João 12:26.
+            </div>
+        </section>
+
+        <!-- ORAÇÃO FINAL -->
+        <section class="oracao">
+            <h2>ORAÇÃO FINAL</h2>
+
+            <p>
+                Senhor nosso Deus e nosso Pai, nós te agradecemos
+                por tua Palavra e pelo chamado de Jesus Cristo
+                para que o sigamos.
+            </p>
+
+            <p>
+                Reconhecemos que muitas vezes permitimos que
+                preocupações, interesses pessoais, desejos e
+                prioridades ocupem um lugar que pertence somente
+                ao Senhor. Perdoa-nos quando ouvimos tua Palavra,
+                mas resistimos à obediência.
+            </p>
+
+            <p>
+                Ensina-nos a seguir Jesus com sinceridade.
+                Dá-nos um coração disposto a aprender, a renunciar
+                ao que não te agrada e a colocar o teu Reino
+                em primeiro lugar.
+            </p>
+
+            <p>
+                Transforma nosso caráter. Que o fruto do Espírito
+                seja manifestado em nossa vida. Ajuda-nos a viver
+                em amor, santidade, humildade, fidelidade e
+                obediência à tua Palavra.
+            </p>
+
+            <p>
+                Capacita-nos também para cumprir a missão que
+                recebemos. Que não sejamos apenas ouvintes,
+                mas testemunhas fiéis de Jesus Cristo. Dá-nos
+                coragem para anunciar o Evangelho, sabedoria
+                para ensinar tua Palavra e amor pelas pessoas
+                que precisam conhecer a salvação.
+            </p>
+
+            <p>
+                Que nossa resposta ao chamado seja verdadeira,
+                constante e demonstrada por nossas atitudes.
+                Conduze nossos passos e ajuda-nos a permanecer
+                firmes em Cristo.
+            </p>
+
+            <p>
+                Nós te agradecemos e entregamos nossa vida
+                em tuas mãos. Em nome de Jesus Cristo,
+                nosso Senhor e Salvador.
+            </p>
+
+            <p><strong>Amém!</strong></p>
+        </section>
+
+    </div>
+
+    <footer class="encerramento">
+        <strong>MINISTÉRIO ATALAIA</strong>
+        PROCLAMANDO A VERDADE • FORMANDO DISCÍPULOS.
+        <p>Escola Bíblica Atalaia • Curso 2 — O Preço do Discipulado</p>
+    </footer>
+
+</main>
+
+<script>
+function voltarAoInicio() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1656 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061f39">
+
+<title>Avaliação — O Custo de Seguir a Cristo | Ministério Atalaia</title>
+
+<style>
+:root {
+    --azul: #061f39;
+    --azul2: #102f4e;
+    --dourado: #c9a45c;
+    --creme: #f7f2e8;
+    --branco: #ffffff;
+    --texto: #263445;
+    --verde: #d9f2df;
+    --verde-texto: #176b35;
+    --vermelho: #fbe0e0;
+    --vermelho-texto: #a32222;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #edf0f3;
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+.topo {
+    background: var(--azul);
+    color: white;
+    padding: 34px 20px;
+    text-align: center;
+    border-bottom: 5px solid var(--dourado);
+}
+
+.topo .ministerio {
+    color: var(--dourado);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.topo h1 {
+    margin: 12px auto 8px;
+    max-width: 850px;
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 5vw, 38px);
+    line-height: 1.2;
+}
+
+.topo p {
+    margin: 8px auto;
+    max-width: 700px;
+    color: #e5eaf0;
+}
+
+.referencia {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 7px 18px;
+    border: 1px solid var(--dourado);
+    color: #f1d9a5;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+.container {
+    width: min(950px, 94%);
+    margin: 30px auto 60px;
+}
+
+.apresentacao,
+.questao,
+.resultado,
+.identificacao {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.07);
+}
+
+.apresentacao {
+    padding: 25px;
+    margin-bottom: 22px;
+    border-left: 5px solid var(--dourado);
+}
+
+.apresentacao h2 {
+    color: var(--azul);
+    margin-top: 0;
+    font-family: Georgia, serif;
+}
+
+.dados {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.dado {
+    background: var(--creme);
+    padding: 13px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.dado strong {
+    display: block;
+    color: var(--azul);
+    font-size: 20px;
+}
+
+.dado span {
+    font-size: 12px;
+    color: #586575;
+}
+
+.progresso-area {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #edf0f3;
+    padding: 12px 0;
+}
+
+.progresso-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--azul);
+    margin-bottom: 7px;
+}
+
+.progresso-fundo {
+    width: 100%;
+    height: 9px;
+    background: #d6dce3;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progresso-barra {
+    width: 0%;
+    height: 100%;
+    background: var(--dourado);
+    transition: width .3s ease;
+}
+
+.questao {
+    margin: 20px 0;
+    padding: 23px;
+    border-left: 5px solid var(--dourado);
+}
+
+.questao-numero {
+    color: #9a783d;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.questao h3 {
+    color: var(--azul);
+    font-size: 17px;
+    margin: 8px 0 18px;
+    line-height: 1.5;
+}
+
+.alternativa {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 10px 0;
+    padding: 12px 14px;
+    border: 1px solid #dce1e7;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: .2s;
+    background: #fff;
+}
+
+.alternativa:hover {
+    border-color: var(--dourado);
+    background: #fbf8f1;
+}
+
+.alternativa input {
+    margin-top: 5px;
+    accent-color: var(--azul);
+    flex-shrink: 0;
+}
+
+.alternativa.selecionada {
+    border-color: var(--azul);
+    background: #edf3f8;
+}
+
+.alternativa.correta {
+    background: var(--verde);
+    border-color: #62a876;
+    color: var(--verde-texto);
+    font-weight: bold;
+}
+
+.alternativa.errada {
+    background: var(--vermelho);
+    border-color: #d77a7a;
+    color: var(--vermelho-texto);
+    font-weight: bold;
+}
+
+.alternativa.bloqueada {
+    cursor: default;
+}
+
+.feedback {
+    display: none;
+    margin-top: 13px;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.feedback.mostrar {
+    display: block;
+}
+
+.feedback.acerto {
+    background: var(--verde);
+    color: var(--verde-texto);
+}
+
+.feedback.erro {
+    background: var(--vermelho);
+    color: var(--vermelho-texto);
+}
+
+.acoes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.botao {
+    border: none;
+    border-radius: 5px;
+    padding: 14px 24px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.botao:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.botao-principal {
+    background: var(--azul);
+    color: white;
+}
+
+.botao-secundario {
+    background: var(--dourado);
+    color: var(--azul);
+}
+
+.botao:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.resultado {
+    display: none;
+    padding: 28px;
+    margin-top: 30px;
+    text-align: center;
+    border-top: 5px solid var(--dourado);
+}
+
+.resultado h2 {
+    color: var(--azul);
+    font-family: Georgia, serif;
+}
+
+.pontuacao {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: bold;
+    color: var(--azul);
+    margin: 10px;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+    margin: 8px;
+}
+
+.status.aprovado {
+    color: #176b35;
+    background: var(--verde);
+}
+
+.status.reprovado {
+    color: #a32222;
+    background: var(--vermelho);
+}
+
+.identificacao {
+    display: none;
+    margin-top: 25px;
+    padding: 25px;
+    text-align: left;
+    border-left: 5px solid var(--dourado);
+}
+
+.identificacao h3 {
+    color: var(--azul);
+    margin-top: 0;
+}
+
+.identificacao label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 6px;
+}
+
+.identificacao input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #bdc7d1;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.certificado {
+    display: none;
+    margin: 35px auto;
+    padding: 12px;
+    background: var(--creme);
+    border: 7px double var(--dourado);
+    text-align: center;
+    color: var(--azul);
+}
+
+.certificado-interior {
+    border: 1px solid #c9a45c;
+    padding: 35px 25px;
+}
+
+.certificado .marca {
+    color: #98753a;
+    font-weight: bold;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.certificado h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 6vw, 45px);
+    margin: 22px 0 0;
+    letter-spacing: 3px;
+}
+
+.certificado h3 {
+    color: #98753a;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.certificado .apresentacao-certificado {
+    max-width: 650px;
+    margin: 25px auto;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.nome-certificado {
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 5vw, 36px);
+    color: #98753a;
+    border-bottom: 1px solid var(--dourado);
+    display: inline-block;
+    padding: 0 20px 8px;
+    margin: 15px auto;
+    overflow-wrap: anywhere;
+}
+
+.detalhes-certificado {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.detalhe-certificado {
+    min-width: 120px;
+}
+
+.detalhe-certificado strong {
+    display: block;
+    font-size: 22px;
+    color: #98753a;
+}
+
+.versiculo-certificado {
+    max-width: 600px;
+    margin: 25px auto;
+    padding: 15px;
+    border-top: 1px solid var(--dourado);
+    border-bottom: 1px solid var(--dourado);
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+
+.assinatura {
+    margin-top: 35px;
+    font-family: Georgia, serif;
+}
+
+.assinatura strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.rodape-certificado {
+    margin-top: 30px;
+    color: #98753a;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.rodape {
+    text-align: center;
+    padding: 25px;
+    background: var(--azul);
+    color: #dce4ed;
+    border-top: 4px solid var(--dourado);
+    font-size: 12px;
+}
+
+.rodape strong {
+    color: var(--dourado);
+    letter-spacing: 2px;
+}
+
+@media(max-width:650px) {
+    .dados {
+        grid-template-columns: 1fr;
+    }
+
+    .questao {
+        padding: 17px;
+    }
+
+    .apresentacao {
+        padding: 19px;
+    }
+
+    .certificado-interior {
+        padding: 25px 12px;
+    }
+
+    .progresso-info {
+        font-size: 11px;
+    }
+}
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 10mm;
+    }
+
+    body {
+        background: white;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #certificado,
+    #certificado * {
+        visibility: visible !important;
+    }
+
+    #certificado {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        box-shadow: none;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .certificado-interior {
+        min-height: 175mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .nao-imprimir {
+        display: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topo">
+    <div class="ministerio">Ministério Atalaia</div>
+
+    <h1>O Custo de Seguir a Cristo</h1>
+
+    <p>
+        Avaliação bíblica • Curso 2 — O Preço do Discipulado
+    </p>
+
+    <div class="referencia">Lucas 14:25–33</div>
+</header>
+
+<main class="container">
+
+    <section class="apresentacao">
+        <h2>Apresentação da Avaliação</h2>
+
+        <p>
+            Seguir a Cristo é uma decisão que envolve fé, compromisso,
+            renúncia e obediência. Jesus ensinou que ninguém deve iniciar
+            uma construção sem antes calcular o custo. Da mesma forma,
+            o discípulo precisa compreender a seriedade de reconhecer
+            Jesus como Senhor de sua vida.
+        </p>
+
+        <p>
+            Esta avaliação tem como finalidade verificar a compreensão
+            dos ensinamentos bíblicos estudados nesta lição, especialmente
+            sobre as prioridades do Reino, a renúncia, o discipulado e
+            a perseverança na caminhada cristã.
+        </p>
+
+        <p>
+            Leia cada questão com atenção e escolha somente uma alternativa.
+            Ao finalizar, o sistema apresentará sua pontuação e, caso
+            alcance o aproveitamento exigido, permitirá emitir seu certificado.
+        </p>
+
+        <div class="dados">
+            <div class="dado">
+                <strong>40</strong>
+                <span>Questões</span>
+            </div>
+
+            <div class="dado">
+                <strong>70%</strong>
+                <span>Critério mínimo: acima de 70%</span>
+            </div>
+
+            <div class="dado">
+                <strong>29</strong>
+                <span>Acertos necessários</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="progresso-area">
+        <div class="progresso-info">
+            <span id="progressoTexto">Questões respondidas: 0 de 40</span>
+            <span id="progressoPercentual">0%</span>
+        </div>
+
+        <div class="progresso-fundo">
+            <div class="progresso-barra" id="progressoBarra"></div>
+        </div>
+    </div>
+
+    <form id="formulario">
+        <div id="areaQuestoes"></div>
+
+        <div class="acoes nao-imprimir">
+            <button type="button" class="botao botao-principal" id="finalizar">
+                Finalizar avaliação
+            </button>
+
+            <button type="button" class="botao botao-secundario" id="limpar">
+                Limpar respostas
+            </button>
+        </div>
+    </form>
+
+    <section class="resultado" id="resultado" aria-live="polite">
+        <h2>Resultado da Avaliação</h2>
+
+        <div class="pontuacao" id="pontuacao">0/40</div>
+
+        <p id="mensagemResultado"></p>
+
+        <div id="statusResultado"></div>
+
+        <p id="detalheResultado"></p>
+    </section>
+
+    <section class="identificacao" id="identificacao">
+        <h3>Emissão do Certificado</h3>
+
+        <p>
+            Parabéns pelo aproveitamento! Informe seu nome completo
+            para gerar o certificado de conclusão desta lição.
+        </p>
+
+        <label for="nomeAluno">Nome completo do aluno</label>
+
+        <input
+            type="text"
+            id="nomeAluno"
+            maxlength="100"
+            placeholder="Digite seu nome completo"
+            autocomplete="name"
+            required
+        >
+
+        <div class="acoes">
+            <button type="button" class="botao botao-principal" id="gerarCertificado">
+                Gerar certificado
+            </button>
+        </div>
+    </section>
+
+    <section class="certificado" id="certificado">
+        <div class="certificado-interior">
+
+            <div class="marca">MINISTÉRIO ATALAIA</div>
+
+            <p>Ensino e Formação Bíblica</p>
+
+            <h2>CERTIFICADO</h2>
+
+            <h3>DE CONCLUSÃO E APROVEITAMENTO</h3>
+
+            <div class="apresentacao-certificado">
+                Certificamos que
+            </div>
+
+            <div class="nome-certificado" id="nomeNoCertificado">
+                Nome do Aluno
+            </div>
+
+            <div class="apresentacao-certificado">
+                concluiu com aproveitamento a avaliação bíblica da
+                <strong>Lição 02 — O Custo de Seguir a Cristo</strong>,
+                integrante do curso <strong>O Preço do Discipulado</strong>,
+                demonstrando compreensão dos princípios bíblicos
+                relacionados ao compromisso, à renúncia e à perseverança
+                no discipulado de Jesus Cristo.
+            </div>
+
+            <div class="detalhes-certificado">
+                <div class="detalhe-certificado">
+                    <strong id="percentualCertificado">0%</strong>
+                    <span>Aproveitamento</span>
+                </div>
+
+                <div class="detalhe-certificado">
+                    <strong id="acertosCertificado">0/40</strong>
+                    <span>Acertos</span>
+                </div>
+
+                <div class="detalhe-certificado">
+                    <strong id="dataCertificado">--/--/----</strong>
+                    <span>Data de conclusão</span>
+                </div>
+            </div>
+
+            <div class="versiculo-certificado">
+                “Assim, pois, qualquer de vós que não renuncia a tudo
+                quanto tem não pode ser meu discípulo.”
+                <br>
+                <strong>Lucas 14:33</strong>
+            </div>
+
+            <div class="assinatura">
+                <strong>MINISTÉRIO ATALAIA</strong>
+                Ensino e Formação Bíblica
+            </div>
+
+            <div class="rodape-certificado">
+                PROCLAMANDO A VERDADE. FORMANDO DISCÍPULOS.
+            </div>
+
+        </div>
+    </section>
+
+    <div class="acoes nao-imprimir" id="acoesCertificado" style="display:none">
+        <button class="botao botao-principal" id="imprimirCertificado">
+            Imprimir / Salvar em PDF
+        </button>
+
+        <button class="botao botao-secundario" id="refazer">
+            Refazer avaliação
+        </button>
+    </div>
+
+</main>
+
+<footer class="rodape">
+    <strong>MINISTÉRIO ATALAIA</strong>
+    <p>Proclamando a Verdade. Formando Discípulos.</p>
+    <p>Escola Bíblica Atalaia — EBA</p>
+</footer>
+
+<script>
+/* =====================================================
+   BANCO DE QUESTÕES
+   LIÇÃO 02 — O CUSTO DE SEGUIR A CRISTO
+===================================================== */
+
+const questoes = [
+
+{
+    pergunta: "Qual é a passagem bíblica principal estudada nesta lição?",
+    alternativas: [
+        "Mateus 4:18–22",
+        "Lucas 14:25–33",
+        "João 3:1–16",
+        "Romanos 8:1–11"
+    ],
+    correta: 1,
+    explicacao: "Lucas 14:25–33 apresenta os ensinamentos de Jesus sobre as exigências e o custo do discipulado."
+},
+
+{
+    pergunta: "Por que Jesus falou sobre o custo de segui-lo quando grandes multidões o acompanhavam?",
+    alternativas: [
+        "Para afastar todas as pessoas de sua mensagem",
+        "Para ensinar que somente pessoas ricas poderiam segui-lo",
+        "Para esclarecer a seriedade do compromisso de ser discípulo",
+        "Para estabelecer uma contribuição financeira obrigatória"
+    ],
+    correta: 2,
+    explicacao: "Jesus queria que as pessoas compreendessem que segui-lo exige compromisso verdadeiro, e não apenas entusiasmo momentâneo."
+},
+
+{
+    pergunta: "Em Lucas 14:26, Jesus ensina que o discípulo deve colocá-lo acima de quem?",
+    alternativas: [
+        "Somente dos líderes religiosos",
+        "De seus familiares e até da própria vida",
+        "Apenas de seus amigos",
+        "Somente de seus bens materiais"
+    ],
+    correta: 1,
+    explicacao: "Jesus exige lealdade suprema. Nenhum relacionamento ou interesse pessoal deve ocupar o lugar que pertence a Ele."
+},
+
+{
+    pergunta: "Como deve ser compreendida a expressão de Jesus sobre 'odiar' pai, mãe e familiares?",
+    alternativas: [
+        "Como uma ordem para tratar os familiares com desprezo",
+        "Como uma autorização para abandonar as responsabilidades familiares",
+        "Como uma exigência de romper todos os relacionamentos",
+        "Como uma expressão de prioridade e lealdade suprema a Cristo"
+    ],
+    correta: 3,
+    explicacao: "A expressão estabelece uma comparação de prioridades. Cristo deve ocupar o primeiro lugar, sem anular o mandamento de honrar pai e mãe."
+},
+
+{
+    pergunta: "Qual mandamento bíblico ensina a honrar pai e mãe?",
+    alternativas: [
+        "Êxodo 20:12",
+        "Gênesis 1:1",
+        "Salmos 23:1",
+        "Apocalipse 1:8"
+    ],
+    correta: 0,
+    explicacao: "Êxodo 20:12 apresenta o mandamento de honrar pai e mãe."
+},
+
+{
+    pergunta: "Segundo Mateus 10:37, quem é digno de Cristo?",
+    alternativas: [
+        "Aquele que nunca enfrenta dificuldades",
+        "Aquele que possui muitos bens",
+        "Aquele que ama pai ou mãe mais do que a Cristo",
+        "Aquele que ama Cristo acima de pai, mãe e outras prioridades"
+    ],
+    correta: 3,
+    explicacao: "Mateus 10:37 ensina que o amor e a lealdade a Cristo devem estar acima de qualquer outro relacionamento."
+},
+
+{
+    pergunta: "O que significa colocar Jesus acima de todas as prioridades?",
+    alternativas: [
+        "Ignorar todas as responsabilidades da vida",
+        "Reconhecer seu senhorio e submeter a Ele todas as áreas da vida",
+        "Abandonar obrigatoriamente toda atividade profissional",
+        "Viver sem qualquer relacionamento humano"
+    ],
+    correta: 1,
+    explicacao: "O senhorio de Cristo alcança a família, o trabalho, os relacionamentos, os recursos e as decisões."
+},
+
+{
+    pergunta: "Em Lucas 14:27, o que Jesus exige daquele que deseja ser seu discípulo?",
+    alternativas: [
+        "Que acumule riquezas",
+        "Que conquiste reconhecimento público",
+        "Que leve sua cruz e o siga",
+        "Que nunca enfrente oposição"
+    ],
+    correta: 2,
+    explicacao: "Jesus ensina que o discipulado envolve tomar a cruz e segui-lo, assumindo o compromisso de obedecer."
+},
+
+{
+    pergunta: "O que representa tomar a cruz no contexto do discipulado?",
+    alternativas: [
+        "Aceitar apenas pequenos desconfortos cotidianos",
+        "Assumir o compromisso de seguir Jesus mesmo diante de sofrimento e oposição",
+        "Buscar sofrimento sem propósito",
+        "Abandonar toda responsabilidade pessoal"
+    ],
+    correta: 1,
+    explicacao: "Tomar a cruz significa identificar-se com Cristo e permanecer fiel, mesmo quando isso envolve sacrifício."
+},
+
+{
+    pergunta: "Qual passagem apresenta o chamado de Jesus para negar a si mesmo, tomar a cruz diariamente e segui-lo?",
+    alternativas: [
+        "Lucas 9:23",
+        "Gênesis 12:1",
+        "Salmos 91:1",
+        "Atos 1:8"
+    ],
+    correta: 0,
+    explicacao: "Lucas 9:23 apresenta o chamado diário ao discipulado, envolvendo renúncia e seguimento de Jesus."
+},
+
+{
+    pergunta: "Qual é a primeira comparação utilizada por Jesus em Lucas 14:28–30?",
+    alternativas: [
+        "Um agricultor preparando a colheita",
+        "Um pastor procurando uma ovelha",
+        "Um construtor que calcula o custo de uma torre",
+        "Um pescador lançando as redes"
+    ],
+    correta: 2,
+    explicacao: "Jesus utiliza a imagem de alguém que deseja construir uma torre e primeiro calcula as despesas."
+},
+
+{
+    pergunta: "Qual é a principal lição da comparação do construtor que calcula o custo?",
+    alternativas: [
+        "Toda construção precisa ser feita com luxo",
+        "O discipulado deve ser assumido com consciência e responsabilidade",
+        "Somente pessoas ricas podem construir",
+        "O discípulo deve evitar qualquer planejamento"
+    ],
+    correta: 1,
+    explicacao: "Assim como o construtor avalia o custo antes de começar, o discípulo precisa compreender a seriedade de seguir Jesus."
+},
+
+{
+    pergunta: "O que acontece, segundo a ilustração de Lucas 14:29–30, quando alguém começa a construir e não consegue terminar?",
+    alternativas: [
+        "A construção é automaticamente concluída",
+        "O construtor recebe uma recompensa",
+        "Ninguém percebe o que aconteceu",
+        "As pessoas podem zombar dele por não ter concluído a obra"
+    ],
+    correta: 3,
+    explicacao: "A ilustração mostra a vergonha de iniciar uma obra sem avaliar se há condições de concluí-la."
+},
+
+{
+    pergunta: "A comparação do construtor ensina que a salvação pode ser comprada por sacrifícios humanos?",
+    alternativas: [
+        "Sim, porque cada renúncia compra uma parte da salvação",
+        "Sim, desde que a pessoa faça boas obras suficientes",
+        "Não, a salvação é pela graça, mas o discípulo deve assumir seriamente o compromisso com Cristo",
+        "Não, porque o discipulado não exige compromisso"
+    ],
+    correta: 2,
+    explicacao: "Efésios 2:8–10 ensina que a salvação é pela graça, mediante a fé, e que as boas obras são fruto da nova vida."
+},
+
+{
+    pergunta: "Qual é a segunda comparação utilizada por Jesus em Lucas 14:31–32?",
+    alternativas: [
+        "Um rei que avalia se pode enfrentar outro rei em guerra",
+        "Um semeador que lança sementes",
+        "Um homem que encontra um tesouro",
+        "Um servo que administra uma vinha"
+    ],
+    correta: 0,
+    explicacao: "Jesus apresenta um rei que considera suas condições antes de enfrentar outro rei em batalha."
+},
+
+{
+    pergunta: "Qual princípio é destacado pela comparação dos dois reis?",
+    alternativas: [
+        "A importância de confiar somente na força humana",
+        "A necessidade de avaliar seriamente a situação e reconhecer as exigências do compromisso",
+        "A obrigação de procurar conflitos",
+        "A superioridade dos governantes sobre Deus"
+    ],
+    correta: 1,
+    explicacao: "A comparação reforça a necessidade de uma decisão consciente diante da seriedade do discipulado."
+},
+
+{
+    pergunta: "Segundo Lucas 14:33, o que Jesus declara sobre aquele que não renuncia a tudo quanto tem?",
+    alternativas: [
+        "Não pode ser seu discípulo",
+        "Será automaticamente rico",
+        "Receberá autoridade sobre os outros",
+        "Não precisará obedecer aos mandamentos"
+    ],
+    correta: 0,
+    explicacao: "Lucas 14:33 encerra o ensino afirmando a necessidade de renunciar a tudo para ser discípulo de Jesus."
+},
+
+{
+    pergunta: "O que significa renunciar aos bens materiais no contexto do discipulado?",
+    alternativas: [
+        "Considerar que todo bem material é necessariamente pecaminoso",
+        "Desprezar qualquer responsabilidade financeira",
+        "Reconhecer que os bens não podem ocupar o lugar de Deus e viver como mordomo do que possui",
+        "Concluir que todo cristão deve obrigatoriamente viver sem moradia"
+    ],
+    correta: 2,
+    explicacao: "A renúncia envolve entregar a Deus a prioridade sobre os bens e administrá-los segundo sua vontade."
+},
+
+{
+    pergunta: "Qual ensinamento de Jesus em Mateus 6:21 está relacionado às prioridades do coração?",
+    alternativas: [
+        "Onde estiver o tesouro, aí estará também o coração",
+        "O homem deve confiar somente nas riquezas",
+        "A oração deve ser feita apenas em público",
+        "A vida depende da quantidade de bens acumulados"
+    ],
+    correta: 0,
+    explicacao: "Mateus 6:21 ensina que o coração acompanha aquilo que a pessoa considera seu tesouro."
+},
+
+{
+    pergunta: "Em Mateus 6:24, Jesus ensina que ninguém pode servir a dois senhores. Quais exemplos Ele apresenta?",
+    alternativas: [
+        "Pai e mãe",
+        "Deus e Mamom",
+        "Mestre e discípulo",
+        "Rei e soldado"
+    ],
+    correta: 1,
+    explicacao: "Jesus apresenta a impossibilidade de servir a Deus e às riquezas como senhores concorrentes."
+},
+
+{
+    pergunta: "Qual passagem ensina que o amor ao dinheiro é raiz de toda espécie de males?",
+    alternativas: [
+        "1 Timóteo 6:10",
+        "João 1:1",
+        "Gênesis 2:7",
+        "Salmos 121:1"
+    ],
+    correta: 0,
+    explicacao: "1 Timóteo 6:10 alerta para os perigos do amor ao dinheiro."
+},
+
+{
+    pergunta: "Qual foi uma demonstração prática de mudança na vida de Zaqueu?",
+    alternativas: [
+        "Ele abandonou toda responsabilidade com as pessoas",
+        "Ele passou a acumular ainda mais riquezas",
+        "Ele decidiu repartir seus bens e restituir aqueles a quem havia prejudicado",
+        "Ele recusou receber Jesus em sua casa"
+    ],
+    correta: 2,
+    explicacao: "Lucas 19:1–10 mostra a transformação de Zaqueu, incluindo generosidade e restituição."
+},
+
+{
+    pergunta: "Segundo Romanos 12:1, como os cristãos devem apresentar seus corpos a Deus?",
+    alternativas: [
+        "Como sacrifício vivo, santo e agradável a Deus",
+        "Como instrumento de vaidade",
+        "Como propriedade sem responsabilidade",
+        "Como oferta destinada à exaltação humana"
+    ],
+    correta: 0,
+    explicacao: "Romanos 12:1 apresenta a entrega da vida a Deus como culto racional."
+},
+
+{
+    pergunta: "O que Paulo declara em Gálatas 2:20 sobre sua vida?",
+    alternativas: [
+        "Que sua própria vontade deve governar todas as coisas",
+        "Que Cristo vive nele e que sua vida é vivida pela fé no Filho de Deus",
+        "Que a vida cristã dispensa a fé",
+        "Que o sofrimento é o objetivo final da existência"
+    ],
+    correta: 1,
+    explicacao: "Gálatas 2:20 descreve a vida transformada pela união com Cristo e pela fé nele."
+},
+
+{
+    pergunta: "Qual é a relação entre graça e discipulado?",
+    alternativas: [
+        "A graça elimina toda necessidade de obediência",
+        "O discipulado compra a graça de Deus",
+        "A graça salva e transforma, conduzindo o cristão a uma vida de boas obras e obediência",
+        "A obediência torna desnecessária a fé"
+    ],
+    correta: 2,
+    explicacao: "Efésios 2:8–10 ensina que somos salvos pela graça e criados em Cristo para boas obras."
+},
+
+{
+    pergunta: "Segundo João 14:15, qual deve ser a relação entre amor a Jesus e obediência?",
+    alternativas: [
+        "Quem ama Jesus guarda os seus mandamentos",
+        "O amor a Jesus dispensa seus ensinamentos",
+        "A obediência é necessária somente para os apóstolos",
+        "Os mandamentos são opcionais para o discípulo"
+    ],
+    correta: 0,
+    explicacao: "Jesus relaciona o amor por Ele à disposição de guardar seus mandamentos."
+},
+
+{
+    pergunta: "O que Jesus questiona em Lucas 6:46?",
+    alternativas: [
+        "Por que as pessoas não constroem casas?",
+        "Por que alguém o chama de Senhor, mas não faz o que Ele diz?",
+        "Por que os discípulos pescam durante a noite?",
+        "Por que as multidões procuram alimento?"
+    ],
+    correta: 1,
+    explicacao: "Lucas 6:46 confronta a incoerência entre declarar Jesus como Senhor e não obedecer à sua palavra."
+},
+
+{
+    pergunta: "Qual é a principal característica de um verdadeiro discípulo apresentada em João 8:31?",
+    alternativas: [
+        "Ter reconhecimento social",
+        "Possuir grande quantidade de bens",
+        "Permanecer na palavra de Jesus",
+        "Nunca enfrentar oposição"
+    ],
+    correta: 2,
+    explicacao: "João 8:31 ensina que os verdadeiros discípulos permanecem na palavra de Cristo."
+},
+
+{
+    pergunta: "Em João 15:5, Jesus utiliza qual imagem para ensinar sobre a dependência espiritual?",
+    alternativas: [
+        "O soldado e sua armadura",
+        "O pastor e a ovelha",
+        "A casa e seus fundamentos",
+        "A videira e os ramos"
+    ],
+    correta: 3,
+    explicacao: "Jesus é a videira e seus discípulos são os ramos. A vida frutífera depende da permanência nele."
+},
+
+{
+    pergunta: "Qual é o ensino de Mateus 6:33 sobre as prioridades do discípulo?",
+    alternativas: [
+        "Buscar primeiro o Reino de Deus e a sua justiça",
+        "Buscar primeiro o reconhecimento humano",
+        "Buscar primeiro as riquezas",
+        "Buscar primeiro o conforto pessoal"
+    ],
+    correta: 0,
+    explicacao: "Mateus 6:33 ensina a colocar o Reino de Deus e sua justiça em primeiro lugar."
+},
+
+{
+    pergunta: "Segundo Filipenses 3:7–8, como Paulo passou a considerar as coisas que antes eram lucro para ele?",
+    alternativas: [
+        "Como seu maior motivo de orgulho",
+        "Como perda por causa da excelência do conhecimento de Cristo",
+        "Como mais importantes do que o evangelho",
+        "Como garantia de salvação"
+    ],
+    correta: 1,
+    explicacao: "Paulo considera todas as coisas como perda diante da excelência de conhecer Cristo Jesus."
+},
+
+{
+    pergunta: "O que Romanos 6:16 ensina sobre a obediência?",
+    alternativas: [
+        "A obediência nunca influencia a vida espiritual",
+        "O ser humano não precisa escolher a quem obedecer",
+        "A quem alguém se apresenta para obedecer, desse é servo",
+        "A obediência é apenas uma tradição religiosa"
+    ],
+    correta: 2,
+    explicacao: "Romanos 6:16 apresenta a relação entre obediência e senhorio, contrastando pecado e justiça."
+},
+
+{
+    pergunta: "Qual atitude caracteriza a perseverança cristã segundo Hebreus 12:1–2?",
+    alternativas: [
+        "Desistir diante de qualquer dificuldade",
+        "Viver buscando a aprovação das pessoas",
+        "Abandonar a fé quando surgem obstáculos",
+        "Correr com perseverança a carreira proposta, olhando para Jesus"
+    ],
+    correta: 3,
+    explicacao: "Hebreus 12:1–2 chama o cristão a perseverar, mantendo os olhos em Jesus."
+},
+
+{
+    pergunta: "Segundo Lucas 8:13, o que caracteriza aqueles representados pela semente que caiu sobre a pedra?",
+    alternativas: [
+        "Recebem a palavra com alegria, mas não têm raiz e não permanecem diante da provação",
+        "Produzem fruto com perseverança",
+        "Nunca ouvem a palavra",
+        "São aqueles que repartem todos os seus bens"
+    ],
+    correta: 0,
+    explicacao: "Na parábola do semeador, alguns recebem a palavra com alegria, mas não possuem raiz e desistem no tempo da provação."
+},
+
+{
+    pergunta: "Qual é o ensino de 1 João 2:15 sobre o relacionamento do cristão com o mundo?",
+    alternativas: [
+        "O cristão deve amar os valores contrários a Deus",
+        "Não se deve amar o mundo nem as coisas que nele há",
+        "A vontade do mundo deve governar o discípulo",
+        "A amizade com Deus depende das riquezas"
+    ],
+    correta: 1,
+    explicacao: "1 João 2:15 adverte contra o amor ao sistema de valores contrário a Deus."
+},
+
+{
+    pergunta: "O que significa ser mordomo dos recursos que Deus concede?",
+    alternativas: [
+        "Considerar que tudo pertence exclusivamente ao ser humano",
+        "Usar os recursos sem prestar contas a ninguém",
+        "Administrar os recursos com responsabilidade, generosidade e fidelidade a Deus",
+        "Acumular bens como finalidade principal da vida"
+    ],
+    correta: 2,
+    explicacao: "A mordomia cristã reconhece que os recursos devem ser administrados de acordo com a vontade de Deus."
+},
+
+{
+    pergunta: "Qual passagem ensina que devemos fazer tudo para a glória de Deus?",
+    alternativas: [
+        "1 Coríntios 10:31",
+        "Gênesis 4:1",
+        "Mateus 2:1",
+        "Apocalipse 3:20"
+    ],
+    correta: 0,
+    explicacao: "1 Coríntios 10:31 orienta que todas as coisas sejam feitas para a glória de Deus."
+},
+
+{
+    pergunta: "O que Jesus ensina sobre aquele que deseja salvar sua vida, mas a perde por causa dele?",
+    alternativas: [
+        "Que jamais terá qualquer recompensa",
+        "Que a verdadeira vida é encontrada quando a pessoa entrega sua vida por amor a Cristo",
+        "Que deve abandonar a fé",
+        "Que a vida eterna depende de riquezas"
+    ],
+    correta: 1,
+    explicacao: "Lucas 9:24 ensina o paradoxo do discipulado: perder a vida por Cristo é encontrar a verdadeira vida."
+},
+
+{
+    pergunta: "Qual é a atitude correta diante de oposição por causa da fidelidade a Cristo?",
+    alternativas: [
+        "Negar a fé para evitar qualquer desconforto",
+        "Responder com vingança",
+        "Permanecer fiel a Cristo, com perseverança e confiança em Deus",
+        "Abandonar todos os ensinamentos bíblicos"
+    ],
+    correta: 2,
+    explicacao: "Mateus 5:10–12 e 1 Pedro 4:12–16 ensinam sobre a perseverança diante das dificuldades por causa da fé."
+},
+
+{
+    pergunta: "Qual é a finalidade principal de calcular o custo do discipulado?",
+    alternativas: [
+        "Descobrir quanto dinheiro será necessário para comprar a salvação",
+        "Garantir que o cristão nunca terá problemas",
+        "Escolher somente os mandamentos mais fáceis",
+        "Compreender conscientemente o compromisso de seguir Jesus e permanecer fiel a Ele"
+    ],
+    correta: 3,
+    explicacao: "Calcular o custo significa reconhecer a seriedade do chamado e assumir o compromisso de seguir Jesus."
+},
+
+{
+    pergunta: "Qual deve ser a resposta do discípulo diante do senhorio de Jesus?",
+    alternativas: [
+        "Submeter sua vida a Cristo em fé, amor, renúncia e obediência",
+        "Seguir Jesus somente quando for conveniente",
+        "Colocar os interesses pessoais acima da vontade de Deus",
+        "Aceitar apenas os ensinamentos que não exigem mudança"
+    ],
+    correta: 0,
+    explicacao: "O discipulado envolve reconhecer Jesus como Senhor e responder com uma vida de fé, entrega e obediência."
+}
+
+];
+
+
+/* =====================================================
+   ELEMENTOS DA PÁGINA
+===================================================== */
+
+const areaQuestoes = document.getElementById("areaQuestoes");
+const progressoTexto = document.getElementById("progressoTexto");
+const progressoPercentual = document.getElementById("progressoPercentual");
+const progressoBarra = document.getElementById("progressoBarra");
+
+const botaoFinalizar = document.getElementById("finalizar");
+const botaoLimpar = document.getElementById("limpar");
+
+let finalizada = false;
+let respostas = new Array(questoes.length).fill(null);
+let resultadoAtual = null;
+
+
+/* =====================================================
+   RENDERIZAÇÃO DAS QUESTÕES
+===================================================== */
+
+function renderizarQuestoes() {
+
+    areaQuestoes.innerHTML = "";
+
+    questoes.forEach((questao, indice) => {
+
+        const bloco = document.createElement("section");
+        bloco.className = "questao";
+        bloco.id = "questao-" + indice;
+
+        const numero = document.createElement("div");
+        numero.className = "questao-numero";
+        numero.textContent = "Questão " + String(indice + 1).padStart(2, "0");
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = questao.pergunta;
+
+        bloco.appendChild(numero);
+        bloco.appendChild(titulo);
+
+        questao.alternativas.forEach((alternativa, alternativaIndice) => {
+
+            const label = document.createElement("label");
+            label.className = "alternativa";
+
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = "questao-" + indice;
+            input.value = alternativaIndice;
+
+            input.addEventListener("change", () => {
+
+                if (finalizada) return;
+
+                respostas[indice] = alternativaIndice;
+
+                atualizarProgresso();
+
+                bloco.querySelectorAll(".alternativa").forEach(item => {
+                    item.classList.remove("selecionada");
+                });
+
+                label.classList.add("selecionada");
+
+            });
+
+            const texto = document.createElement("span");
+            texto.textContent = alternativa;
+
+            label.appendChild(input);
+            label.appendChild(texto);
+
+            bloco.appendChild(label);
+
+        });
+
+        const feedback = document.createElement("div");
+        feedback.className = "feedback";
+        feedback.id = "feedback-" + indice;
+
+        bloco.appendChild(feedback);
+        areaQuestoes.appendChild(bloco);
+
+    });
+
+    atualizarProgresso();
+}
+
+
+/* =====================================================
+   PROGRESSO
+===================================================== */
+
+function atualizarProgresso() {
+
+    const respondidas = respostas.filter(resposta => resposta !== null).length;
+    const percentual = Math.round((respondidas / questoes.length) * 100);
+
+    progressoTexto.textContent =
+        "Questões respondidas: " + respondidas + " de " + questoes.length;
+
+    progressoPercentual.textContent = percentual + "%";
+
+    progressoBarra.style.width = percentual + "%";
+
+}
+
+
+/* =====================================================
+   FINALIZAÇÃO E CORREÇÃO
+===================================================== */
+
+function finalizarAvaliacao() {
+
+    if (finalizada) return;
+
+    const respondidas = respostas.filter(resposta => resposta !== null).length;
+
+    if (respondidas < questoes.length) {
+
+        const faltam = questoes.length - respondidas;
+
+        alert(
+            "Você ainda não respondeu todas as questões.\n\n" +
+            "Questões pendentes: " + faltam
+        );
+
+        const primeiraPendente = respostas.findIndex(resposta => resposta === null);
+
+        if (primeiraPendente >= 0) {
+            document.getElementById("questao-" + primeiraPendente)
+                .scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        return;
+    }
+
+    finalizada = true;
+
+    let acertos = 0;
+
+    questoes.forEach((questao, indice) => {
+
+        const bloco = document.getElementById("questao-" + indice);
+        const alternativas = bloco.querySelectorAll(".alternativa");
+        const feedback = document.getElementById("feedback-" + indice);
+
+        alternativas.forEach((label, alternativaIndice) => {
+
+            const input = label.querySelector("input");
+
+            input.disabled = true;
+            label.classList.add("bloqueada");
+
+            if (alternativaIndice === questao.correta) {
+                label.classList.add("correta");
+            }
+
+            if (
+                alternativaIndice === respostas[indice] &&
+                alternativaIndice !== questao.correta
+            ) {
+                label.classList.add("errada");
+            }
+
+        });
+
+        if (respostas[indice] === questao.correta) {
+
+            acertos++;
+
+            feedback.className = "feedback mostrar acerto";
+            feedback.textContent = "Resposta correta! " + questao.explicacao;
+
+        } else {
+
+            feedback.className = "feedback mostrar erro";
+            feedback.textContent =
+                "Resposta incorreta. Resposta correta: " +
+                questao.alternativas[questao.correta] +
+                ". " + questao.explicacao;
+
+        }
+
+    });
+
+    const percentual = (acertos / questoes.length) * 100;
+
+    /*
+       O critério é estritamente superior a 70%.
+       Com 40 questões, são necessários pelo menos 29 acertos.
+    */
+
+    const aprovado = percentual > 70;
+
+    resultadoAtual = {
+        acertos,
+        percentual,
+        aprovado
+    };
+
+    mostrarResultado(resultadoAtual);
+
+    botaoFinalizar.disabled = true;
+    botaoFinalizar.textContent = "Avaliação finalizada";
+
+    botaoLimpar.disabled = true;
+
+}
+
+
+/* =====================================================
+   RESULTADO
+===================================================== */
+
+function mostrarResultado(resultado) {
+
+    const caixa = document.getElementById("resultado");
+    const pontuacao = document.getElementById("pontuacao");
+    const mensagem = document.getElementById("mensagemResultado");
+    const status = document.getElementById("statusResultado");
+    const detalhe = document.getElementById("detalheResultado");
+
+    caixa.style.display = "block";
+
+    pontuacao.textContent =
+        resultado.acertos + " / " + questoes.length;
+
+    if (resultado.aprovado) {
+
+        mensagem.textContent =
+            "Parabéns! Você demonstrou bom aproveitamento no estudo desta lição.";
+
+        status.innerHTML =
+            '<span class="status aprovado">APROVADO</span>';
+
+        detalhe.textContent =
+            "Seu aproveitamento foi de " +
+            resultado.percentual.toFixed(1).replace(".", ",") +
+            "%. Você atingiu o critério necessário para receber o certificado.";
+
+        document.getElementById("identificacao").style.display = "block";
+
+    } else {
+
+        mensagem.textContent =
+            "Você ainda não alcançou o aproveitamento necessário para a conclusão desta avaliação.";
+
+        status.innerHTML =
+            '<span class="status reprovado">NÃO APROVADO</span>';
+
+        detalhe.textContent =
+            "Seu aproveitamento foi de " +
+            resultado.percentual.toFixed(1).replace(".", ",") +
+            "%. É necessário obter mais de 70% de acertos. Revise o conteúdo e tente novamente.";
+
+        document.getElementById("identificacao").style.display = "none";
+
+    }
+
+    caixa.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+
+/* =====================================================
+   GERAÇÃO DO CERTIFICADO
+===================================================== */
+
+function gerarCertificado() {
+
+    if (!resultadoAtual || !resultadoAtual.aprovado) {
+        alert("O certificado está disponível somente para alunos aprovados.");
+        return;
+    }
+
+    const campoNome = document.getElementById("nomeAluno");
+    const nome = campoNome.value.trim();
+
+    if (nome.length < 3) {
+        alert("Digite seu nome completo para gerar o certificado.");
+        campoNome.focus();
+        return;
+    }
+
+    document.getElementById("nomeNoCertificado").textContent = nome;
+
+    document.getElementById("percentualCertificado").textContent =
+        resultadoAtual.percentual.toFixed(1).replace(".", ",") + "%";
+
+    document.getElementById("acertosCertificado").textContent =
+        resultadoAtual.acertos + "/40";
+
+    const hoje = new Date();
+
+    const data = hoje.toLocaleDateString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+    });
+
+    document.getElementById("dataCertificado").textContent = data;
+
+    document.getElementById("certificado").style.display = "block";
+    document.getElementById("acoesCertificado").style.display = "flex";
+
+    document.getElementById("certificado").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+
+/* =====================================================
+   LIMPAR E REINICIAR
+===================================================== */
+
+function limparAvaliacao() {
+
+    if (finalizada) return;
+
+    const confirmar = confirm(
+        "Deseja realmente apagar todas as respostas?"
+    );
+
+    if (!confirmar) return;
+
+    respostas = new Array(questoes.length).fill(null);
+
+    renderizarQuestoes();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =====================================================
+   REFAZER A AVALIAÇÃO
+===================================================== */
+
+function refazerAvaliacao() {
+
+    const confirmar = confirm(
+        "Deseja iniciar uma nova tentativa? O resultado anterior será apagado."
+    );
+
+    if (!confirmar) return;
+
+    respostas = new Array(questoes.length).fill(null);
+    finalizada = false;
+    resultadoAtual = null;
+
+    document.getElementById("resultado").style.display = "none";
+    document.getElementById("identificacao").style.display = "none";
+    document.getElementById("certificado").style.display = "none";
+    document.getElementById("acoesCertificado").style.display = "none";
+    document.getElementById("nomeAluno").value = "";
+
+    botaoFinalizar.disabled = false;
+    botaoFinalizar.textContent = "Finalizar avaliação";
+
+    botaoLimpar.disabled = false;
+
+    renderizarQuestoes();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =====================================================
+   EVENTOS
+===================================================== */
+
+botaoFinalizar.addEventListener("click", finalizarAvaliacao);
+
+botaoLimpar.addEventListener("click", limparAvaliacao);
+
+document.getElementById("gerarCertificado")
+    .addEventListener("click", gerarCertificado);
+
+document.getElementById("imprimirCertificado")
+    .addEventListener("click", () => {
+        window.print();
+    });
+
+document.getElementById("refazer")
+    .addEventListener("click", refazerAvaliacao);
+
+
+/* =====================================================
+   INICIALIZAÇÃO
+===================================================== */
+
+renderizarQuestoes();
+
+</script>
+
+</body>
+</html>
